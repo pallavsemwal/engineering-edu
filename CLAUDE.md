@@ -50,8 +50,6 @@ A guardian pays and consents. The goal is to serve lakhs of students on cheap in
 - Stateless API; all state in Postgres or Redis. Anything over 300 ms goes to an Arq job.
 - Every list endpoint is paginated. No unbounded queries. Watch for N+1 (query-count tests).
 - Plan for monthly partitioning of session_events and other high-volume tables.
-- Cache approved content in Redis. Idempotency keys on write endpoints that clients retry.
-- Rate-limit per student and per IP. Log LLM tokens and cost per request.
 
 ## Code conventions
 - Layering: api/ (routers) -> services/ (logic) -> repositories/ (DB). No DB calls in routers.
@@ -72,3 +70,4 @@ A guardian pays and consents. The goal is to serve lakhs of students on cheap in
 - docs/adr/ — numbered decision records
 - docs/architecture.md — system map
 - docs/compliance.md — DPDP rules in detail
+- .claude/commands/ — /start-ticket, /wrap-up, /new-spec, /new-adr
