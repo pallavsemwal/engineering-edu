@@ -50,8 +50,6 @@ A guardian pays and consents. The goal is to serve lakhs of students on cheap in
 - Stateless API; all state in Postgres or Redis. Anything over 300 ms goes to an Arq job.
 - Every list endpoint is paginated. No unbounded queries. Watch for N+1 (query-count tests).
 - Plan for monthly partitioning of session_events and other high-volume tables.
-- Cache approved content in Redis. Idempotency keys on write endpoints that clients retry.
-- Rate-limit per student and per IP. Log LLM tokens and cost per request.
 
 ## Code conventions
 - Layering: api/ (routers) -> services/ (logic) -> repositories/ (DB). No DB calls in routers.
@@ -59,6 +57,16 @@ A guardian pays and consents. The goal is to serve lakhs of students on cheap in
 - Migrations are reviewed by a human. Never edit an applied migration.
 - Feature flags for anything experimental.
 - Tests: unit tests for services, API tests for endpoints, one happy path plus edge cases.
+
+## Quality and security gates (CI blocks the merge if any fail)
+- Every change ships with tests. A bug fix starts with a failing test that reproduces it.
+- Coverage: 90% branch coverage, backend and frontend. Never lower the gate to get green.
+- Never skip, xfail or delete a test to get green. Fix the code or ask.
+- Security: ruff `S` (Bandit) rules, pip-audit, pnpm audit, gitleaks. No secrets in code; use env vars.
+- Validate all input at the boundary; parameterised queries only; authz check on every student-data endpoint.
+- Hooks in .claude/settings.json lint after each edit, run tests before you stop, and block edits to committed migrations.
+- Full local check: `cd backend && uv run ruff check . && uv run mypy . && uv run pytest`;
+  `cd frontend && pnpm lint && pnpm test:coverage && pnpm build`.
 
 ## Working style
 - Spec first, then code. Intuition before maths in docs.
@@ -72,3 +80,4 @@ A guardian pays and consents. The goal is to serve lakhs of students on cheap in
 - docs/adr/ — numbered decision records
 - docs/architecture.md — system map
 - docs/compliance.md — DPDP rules in detail
+- .claude/commands/ — /start-ticket, /wrap-up, /new-spec, /new-adr
