@@ -29,6 +29,10 @@ Hot paths, anything over 300 ms moved to a job, caching, query counts.
 
 ## Edge cases
 
+## Tests
+Unit tests for each service rule, API tests per endpoint (happy path, edge cases, authz and
+consent failures), and a query-count test for each list endpoint.
+
 ## Acceptance criteria
 - [ ]
 
