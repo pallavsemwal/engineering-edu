@@ -10,6 +10,7 @@ from fastapi.testclient import TestClient
 from app.core.config import LLM_JOBS, ModelSettings, settings
 from app.main import create_app
 from tests.databases import migrated_database
+from tests.google import CLIENT_ID, FakeGoogle, fake_google
 
 StartApp = Callable[..., TestClient]
 
@@ -65,3 +66,19 @@ def database() -> Iterator[str]:
     """One migrated database for the whole run. Tests use new accounts, so they don't clash."""
     with migrated_database() as url:
         yield url
+
+
+@pytest.fixture(scope="session")
+def google() -> Iterator[FakeGoogle]:
+    with fake_google() as google:
+        yield google
+
+
+@pytest.fixture
+def client(
+    start_app: StartApp, database: str, google: FakeGoogle, monkeypatch: pytest.MonkeyPatch
+) -> TestClient:
+    """The app with a migrated database and Google sign-in."""
+    monkeypatch.setattr(settings, "google_client_id", CLIENT_ID)
+    monkeypatch.setattr(settings, "google_keys_url", google.keys_url)
+    return start_app(database_url=database)

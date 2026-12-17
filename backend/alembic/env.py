@@ -9,7 +9,7 @@ from sqlmodel import SQLModel
 from app.core.config import settings
 
 # Import table models here as they are added, so autogenerate can see them.
-from app.models import accounts, llm  # noqa: F401
+from app.models import accounts, llm, staff  # noqa: F401
 
 config = context.config
 config.set_main_option("sqlalchemy.url", settings.database_url)

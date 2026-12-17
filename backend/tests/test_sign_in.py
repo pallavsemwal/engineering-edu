@@ -1,6 +1,5 @@
 import time
 import uuid
-from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 from typing import Any
@@ -11,35 +10,8 @@ from fastapi.testclient import TestClient
 from httpx import Response
 
 from app.core.config import settings
-from tests.conftest import StartApp
-from tests.google import CLIENT_ID, FakeGoogle, fake_google
-
-
-@pytest.fixture(scope="module")
-def google() -> Iterator[FakeGoogle]:
-    with fake_google() as google:
-        yield google
-
-
-@pytest.fixture
-def client(
-    start_app: StartApp, database: str, google: FakeGoogle, monkeypatch: pytest.MonkeyPatch
-) -> TestClient:
-    monkeypatch.setattr(settings, "google_client_id", CLIENT_ID)
-    monkeypatch.setattr(settings, "google_keys_url", google.keys_url)
-    return start_app(database_url=database)
-
-
-def sign_in(client: TestClient, token: str) -> Response:
-    response: Response = client.post("/v1/auth/google", json={"id_token": token})
-    return response
-
-
-def as_student(client: TestClient, google: FakeGoogle, **claims: Any) -> dict[str, str]:
-    """Sign in and return the headers that prove it."""
-    response = sign_in(client, google.token(**claims))
-    assert response.status_code == 200, response.text
-    return {"authorization": f"Bearer {response.json()['session_token']}"}
+from tests.google import FakeGoogle
+from tests.signing_in import as_student, sign_in
 
 
 def birthday(age: int, *, days: int = 0) -> str:

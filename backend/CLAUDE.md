@@ -13,6 +13,8 @@ Run everything from `backend/` with uv. Never `pip install`.
   bodies, real addresses, headers or exception messages. `app/core/logs.py` enforces most of this.
 - Signed-in endpoints take `SignedIn` from `app/api/signed_in.py`, and only ever use that account's own data.
   Anything personal must also check `next_step(account) is None`.
+- Staff endpoints go under `/v1/staff` on a router with `needs_role(...)` from `app/api/staff_access.py`. A test finds
+  every one and checks that students are refused.
 - Database: repositories get the request's session. Services call `commit()`; anything else is undone.
 - Errors: raise `HTTPException` with a message that is safe to show. Every error leaves as code, message and request ID.
 - Jobs: write an async function, then add `job(function)` to `JOBS` in `app/jobs/__main__.py`. Jobs can run up to
