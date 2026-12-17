@@ -1,0 +1,760 @@
+# Exported from rotational-motion-question-research.xlsx, sheet 'Problem types'.
+# Research data, not part of the content format yet.
+sheet: Problem types
+rows:
+- problem_type_id: P01
+  concept_code: PHY.ROT.ANG_KINEMATICS
+  problem_type: Wheel with constant α
+  what_is_given_and_asked: Speeds and times given; find α, angle, revolutions
+  key_method: Treat like 1-D kinematics with θ, ω, α
+  common_trap: Forgetting rpm → rad/s conversion
+  lowest_level: L1 Understand
+  highest_level: L3 Practise
+  where_in_books: NCERT; HCV Ex 1–5
+  jee_main_pyqs: 0
+  jee_adv_pyqs: 0
+  total_pyqs: 0
+- problem_type_id: P02
+  concept_code: PHY.ROT.ANG_KINEMATICS
+  problem_type: Angle in the nth second, ratio of angles
+  what_is_given_and_asked: Angles in successive intervals
+  key_method: θ_n = ω₀ + α(n − ½)
+  common_trap: Using total angle instead of angle in that second
+  lowest_level: L3 Practise
+  highest_level: L4 JEE Main
+  where_in_books: HCV Ex 1–5
+  jee_main_pyqs: 2
+  jee_adv_pyqs: 0
+  total_pyqs: 2
+- problem_type_id: P03
+  concept_code: PHY.ROT.ANG_KIN_CALCULUS
+  problem_type: α as a function of t, ω or θ
+  what_is_given_and_asked: α(t), α(ω) or α(θ) given; find ω, θ or stopping time
+  key_method: Separate variables; α = ω dω/dθ
+  common_trap: Using constant-α equations
+  lowest_level: L4 JEE Main
+  highest_level: L5 JEE Advanced
+  where_in_books: Irodov §1.5 (braking ∝ √ω)
+  jee_main_pyqs: 1
+  jee_adv_pyqs: 0
+  total_pyqs: 1
+- problem_type_id: P04
+  concept_code: PHY.ROT.LINEAR_ANGULAR
+  problem_type: Speed and acceleration of points on a spinning body
+  what_is_given_and_asked: Point at radius r; find v, a_t, a_c, total a; object leaving the rim
+  key_method: v = ωr; a_t = αr; a_c = ω²r
+  common_trap: Missing the centripetal part
+  lowest_level: L1 Understand
+  highest_level: L4 JEE Main
+  where_in_books: HCV Ex 6–8
+  jee_main_pyqs: 0
+  jee_adv_pyqs: 2
+  total_pyqs: 2
+- problem_type_id: P05
+  concept_code: PHY.ROT.LINEAR_ANGULAR
+  problem_type: Relative velocity of points on rotating bodies
+  what_is_given_and_asked: Two discs or circles; relative speed of facing points
+  key_method: Vector subtraction of ω × r
+  common_trap: Adding speeds as scalars
+  lowest_level: L4 JEE Main
+  highest_level: L5 JEE Advanced
+  where_in_books: ''
+  jee_main_pyqs: 1
+  jee_adv_pyqs: 1
+  total_pyqs: 2
+- problem_type_id: P06
+  concept_code: PHY.ROT.CM_DISCRETE
+  problem_type: CM of particles and simple shapes
+  what_is_given_and_asked: Masses at positions; find CM
+  key_method: Mass-weighted average; symmetry
+  common_trap: Ignoring that CM can be outside the body
+  lowest_level: L1 Understand
+  highest_level: L3 Practise
+  where_in_books: NCERT
+  jee_main_pyqs: 0
+  jee_adv_pyqs: 0
+  total_pyqs: 0
+- problem_type_id: P07
+  concept_code: PHY.ROT.CM_CONTINUOUS
+  problem_type: CM of continuous or hollowed bodies
+  what_is_given_and_asked: Non-uniform rod, arc, cone, plate with cavity
+  key_method: Integrate x dm; treat cavity as negative mass
+  common_trap: Sign of removed mass
+  lowest_level: L3 Practise
+  highest_level: L5 JEE Advanced
+  where_in_books: NCERT; Cengage
+  jee_main_pyqs: 0
+  jee_adv_pyqs: 0
+  total_pyqs: 0
+- problem_type_id: P08
+  concept_code: PHY.ROT.CM_MOTION
+  problem_type: CM stays put
+  what_is_given_and_asked: Man walks on boat/plank; explosion; internal forces
+  key_method: Σm Δx = 0 when F_ext = 0
+  common_trap: Measuring displacement in the moving frame
+  lowest_level: L3 Practise
+  highest_level: L4 JEE Main
+  where_in_books: NCERT
+  jee_main_pyqs: 0
+  jee_adv_pyqs: 0
+  total_pyqs: 0
+- problem_type_id: P09
+  concept_code: PHY.ROT.MOI_POINT
+  problem_type: I of particle arrangements
+  what_is_given_and_asked: Masses at corners of squares, triangles, rods
+  key_method: Σmr² with perpendicular distance to axis
+  common_trap: Using distance to a point, not to the axis
+  lowest_level: L1 Understand
+  highest_level: L3 Practise
+  where_in_books: HCV Ex 9–16
+  jee_main_pyqs: 1
+  jee_adv_pyqs: 0
+  total_pyqs: 1
+- problem_type_id: P10
+  concept_code: PHY.ROT.MOI_STANDARD
+  problem_type: Recall and compare standard I and k
+  what_is_given_and_asked: Match list; ratios of I or k; which body has largest I
+  key_method: Know the table; compare k²/R²
+  common_trap: Thinking I depends only on mass
+  lowest_level: L1 Understand
+  highest_level: L4 JEE Main
+  where_in_books: NCERT table; HCV
+  jee_main_pyqs: 6
+  jee_adv_pyqs: 0
+  total_pyqs: 6
+- problem_type_id: P11
+  concept_code: PHY.ROT.MOI_PARALLEL
+  problem_type: Parallel axis on shifted axes
+  what_is_given_and_asked: Tangent, edge, off-centre axes; spheres at corners; rods in frames
+  key_method: I = I_cm + Md² (only from the CM axis)
+  common_trap: Shifting from a non-CM axis directly
+  lowest_level: L2 Apply
+  highest_level: L5 JEE Advanced
+  where_in_books: HCV Ex 9–16
+  jee_main_pyqs: 9
+  jee_adv_pyqs: 3
+  total_pyqs: 12
+- problem_type_id: P12
+  concept_code: PHY.ROT.MOI_PERPENDICULAR
+  problem_type: Perpendicular axis on flat bodies
+  what_is_given_and_asked: Disc about diameter; square plate about corner or diagonal
+  key_method: I_z = I_x + I_y, then parallel axis
+  common_trap: Applying to 3-D bodies
+  lowest_level: L2 Apply
+  highest_level: L4 JEE Main
+  where_in_books: HCV; Irodov §1.5 prob 7
+  jee_main_pyqs: 3
+  jee_adv_pyqs: 0
+  total_pyqs: 3
+- problem_type_id: P13
+  concept_code: PHY.ROT.MOI_COMPOSITE
+  problem_type: Composite and cut-out bodies
+  what_is_given_and_asked: Disc with hole; lamina minus triangle; quarter disc
+  key_method: I_total = I_whole − I_removed, all about the same axis
+  common_trap: Removed mass from area ratio
+  lowest_level: L3 Practise
+  highest_level: L5 JEE Advanced
+  where_in_books: Irodov §1.5 prob 8
+  jee_main_pyqs: 3
+  jee_adv_pyqs: 2
+  total_pyqs: 5
+- problem_type_id: P14
+  concept_code: PHY.ROT.MOI_INTEGRATION
+  problem_type: I by integration, variable density
+  what_is_given_and_asked: Density ∝ r or r²; arcs, cones, shells
+  key_method: Slice into rings/rods/shells; integrate r² dm
+  common_trap: Wrong dm element
+  lowest_level: L4 JEE Main
+  highest_level: L5 JEE Advanced
+  where_in_books: Irodov §1.5 probs 5–9; HCV Ex 16
+  jee_main_pyqs: 7
+  jee_adv_pyqs: 1
+  total_pyqs: 8
+- problem_type_id: P15
+  concept_code: PHY.ROT.MOI_STANDARD
+  problem_type: Reshape, melt, cut and rejoin, scaling
+  what_is_given_and_asked: Sphere melted into disc; rod bent into ring; same thickness discs
+  key_method: Conserve mass or volume; I ∝ MR²
+  common_trap: Assuming radius unchanged
+  lowest_level: L3 Practise
+  highest_level: L4 JEE Main
+  where_in_books: ''
+  jee_main_pyqs: 5
+  jee_adv_pyqs: 1
+  total_pyqs: 6
+- problem_type_id: P16
+  concept_code: PHY.ROT.MOI_INTEGRATION
+  problem_type: Optimise I
+  what_is_given_and_asked: Fixed mass cylinder; L/R for least I
+  key_method: Write I(L,R) with constraint; differentiate
+  common_trap: ''
+  lowest_level: L4 JEE Main
+  highest_level: L5 JEE Advanced
+  where_in_books: ''
+  jee_main_pyqs: 1
+  jee_adv_pyqs: 0
+  total_pyqs: 1
+- problem_type_id: P17
+  concept_code: PHY.ROT.TORQUE_VECTOR
+  problem_type: Torque from vectors
+  what_is_given_and_asked: r and F in components; find τ, unknown component, angle
+  key_method: Determinant cross product
+  common_trap: Order r × F reversed
+  lowest_level: L2 Apply
+  highest_level: L4 JEE Main
+  where_in_books: NCERT; HCV Ex 17–21
+  jee_main_pyqs: 6
+  jee_adv_pyqs: 0
+  total_pyqs: 6
+- problem_type_id: P18
+  concept_code: PHY.ROT.TORQUE_LEVER
+  problem_type: Torque about different points
+  what_is_given_and_asked: Force on plate or frame; torque about O and Q
+  key_method: Perpendicular distance to line of action
+  common_trap: Using distance to the point of application
+  lowest_level: L2 Apply
+  highest_level: L4 JEE Main
+  where_in_books: HCV Ex 17–21
+  jee_main_pyqs: 1
+  jee_adv_pyqs: 0
+  total_pyqs: 1
+- problem_type_id: P19
+  concept_code: PHY.ROT.TORQUE_VECTOR
+  problem_type: Torque on a moving particle about a point
+  what_is_given_and_asked: Projectile or accelerating particle; τ about origin over time
+  key_method: τ = r × F with r(t)
+  common_trap: Assuming τ = 0 because F is constant
+  lowest_level: L3 Practise
+  highest_level: L5 JEE Advanced
+  where_in_books: ''
+  jee_main_pyqs: 0
+  jee_adv_pyqs: 1
+  total_pyqs: 1
+- problem_type_id: P20
+  concept_code: PHY.ROT.EQUILIBRIUM
+  problem_type: Beams, metre rules and levers
+  what_is_given_and_asked: Masses on a rod; find unknown mass, support force, balance point
+  key_method: Take torques about an unknown force
+  common_trap: Forgetting the beam's own weight
+  lowest_level: L2 Apply
+  highest_level: L4 JEE Main
+  where_in_books: NCERT; HCV Ex 40–45
+  jee_main_pyqs: 3
+  jee_adv_pyqs: 0
+  total_pyqs: 3
+- problem_type_id: P21
+  concept_code: PHY.ROT.EQUILIBRIUM
+  problem_type: Hinged beams with ropes and cables
+  what_is_given_and_asked: Hinge reaction components; tension limits
+  key_method: Three equations; torque about hinge
+  common_trap: Hinge force assumed along the beam
+  lowest_level: L3 Practise
+  highest_level: L5 JEE Advanced
+  where_in_books: HCV Ex 40–45
+  jee_main_pyqs: 1
+  jee_adv_pyqs: 1
+  total_pyqs: 2
+- problem_type_id: P22
+  concept_code: PHY.ROT.LADDER_FRICTION
+  problem_type: Ladders and sticks against walls
+  what_is_given_and_asked: Smooth or rough wall/floor; reaction ratio; limiting angle; climber
+  key_method: Torque about base; friction ≤ μN
+  common_trap: Friction set to μN when not limiting
+  lowest_level: L3 Practise
+  highest_level: L5 JEE Advanced
+  where_in_books: HCV Ex 40–45
+  jee_main_pyqs: 1
+  jee_adv_pyqs: 3
+  total_pyqs: 4
+- problem_type_id: P23
+  concept_code: PHY.ROT.TOPPLING
+  problem_type: Toppling versus sliding; cylinder over a step
+  what_is_given_and_asked: Block pushed at height; ball on tilted plank; minimum force over step
+  key_method: Compare torques about the tipping edge
+  common_trap: Ignoring normal force shift
+  lowest_level: L4 JEE Main
+  highest_level: L5 JEE Advanced
+  where_in_books: Cengage
+  jee_main_pyqs: 1
+  jee_adv_pyqs: 1
+  total_pyqs: 2
+- problem_type_id: P24
+  concept_code: PHY.ROT.EQUILIBRIUM
+  problem_type: Carrying a bar or plank
+  what_is_given_and_asked: Bar on shoulder or ground; weight felt; force by person
+  key_method: Torque about one support
+  common_trap: ''
+  lowest_level: L3 Practise
+  highest_level: L4 JEE Main
+  where_in_books: ''
+  jee_main_pyqs: 2
+  jee_adv_pyqs: 0
+  total_pyqs: 2
+- problem_type_id: P25
+  concept_code: PHY.ROT.FIXED_AXIS_DYNAMICS
+  problem_type: Constant torque spin-up or braking
+  what_is_given_and_asked: Torque, time, revolutions, final ω
+  key_method: τ = Iα then kinematics
+  common_trap: Mixing rpm and rad/s
+  lowest_level: L2 Apply
+  highest_level: L3 Practise
+  where_in_books: HCV Ex 22–30
+  jee_main_pyqs: 2
+  jee_adv_pyqs: 0
+  total_pyqs: 2
+- problem_type_id: P26
+  concept_code: PHY.ROT.FIXED_AXIS_DYNAMICS
+  problem_type: Several forces on a rotating body
+  what_is_given_and_asked: Forces at points of a disc or rod; net α
+  key_method: Sum torques with signs
+  common_trap: ''
+  lowest_level: L3 Practise
+  highest_level: L5 JEE Advanced
+  where_in_books: HCV Ex 22–30
+  jee_main_pyqs: 1
+  jee_adv_pyqs: 1
+  total_pyqs: 2
+- problem_type_id: P27
+  concept_code: PHY.ROT.PULLEY_SYSTEMS
+  problem_type: Atwood and table-pulley systems with massive pulley
+  what_is_given_and_asked: Find a, tensions, or the pulley's I
+  key_method: F = ma for blocks + τ = Iα for pulley + a = αR
+  common_trap: Equal tensions on both sides
+  lowest_level: L3 Practise
+  highest_level: L5 JEE Advanced
+  where_in_books: HCV Ex 31–39; Irodov §1.5 probs 10, 13, 14
+  jee_main_pyqs: 3
+  jee_adv_pyqs: 0
+  total_pyqs: 3
+- problem_type_id: P28
+  concept_code: PHY.ROT.PULLEY_SYSTEMS
+  problem_type: Mass falling from string wound on a wheel
+  what_is_given_and_asked: ω or v after falling h; tension; Maxwell disc / yo-yo
+  key_method: Energy conservation or τ = Iα
+  common_trap: Missing rotational KE
+  lowest_level: L3 Practise
+  highest_level: L4 JEE Main
+  where_in_books: HCV Ex 65–69; Irodov §1.5 probs 11, 20
+  jee_main_pyqs: 2
+  jee_adv_pyqs: 0
+  total_pyqs: 2
+- problem_type_id: P29
+  concept_code: PHY.ROT.PIVOTED_BODIES
+  problem_type: Pivoted rod or body released
+  what_is_given_and_asked: Initial α, hinge force, ω at an angle; body tipping off an edge
+  key_method: τ = Iα about pivot; energy for ω
+  common_trap: Hinge force taken as mg
+  lowest_level: L3 Practise
+  highest_level: L5 JEE Advanced
+  where_in_books: HCV Ex 65–69
+  jee_main_pyqs: 4
+  jee_adv_pyqs: 1
+  total_pyqs: 5
+- problem_type_id: P30
+  concept_code: PHY.ROT.PIVOTED_BODIES
+  problem_type: Instant after a string is cut
+  what_is_given_and_asked: Rod on two strings, one cut; new tension or acceleration
+  key_method: τ = Iα and F = ma at that instant (ω = 0)
+  common_trap: Using old equilibrium tension
+  lowest_level: L4 JEE Main
+  highest_level: L5 JEE Advanced
+  where_in_books: ''
+  jee_main_pyqs: 1
+  jee_adv_pyqs: 0
+  total_pyqs: 1
+- problem_type_id: P31
+  concept_code: PHY.ROT.FRICTION_TORQUE
+  problem_type: Distributed friction torque
+  what_is_given_and_asked: Disc on table, mop pressed, braking; stopping time
+  key_method: dτ = μ(N/A) r dA, integrate
+  common_trap: Using μN × R
+  lowest_level: L4 JEE Main
+  highest_level: L5 JEE Advanced
+  where_in_books: Irodov §1.5 probs 15–17
+  jee_main_pyqs: 1
+  jee_adv_pyqs: 0
+  total_pyqs: 1
+- problem_type_id: P32
+  concept_code: PHY.ROT.ROT_WORK_ENERGY
+  problem_type: Work, KE and power in rotation
+  what_is_given_and_asked: KE as a function of θ; power at an instant; time to reach a KE
+  key_method: W = ∫τ dθ; P = τω
+  common_trap: ''
+  lowest_level: L2 Apply
+  highest_level: L4 JEE Main
+  where_in_books: HCV Ex 46–58
+  jee_main_pyqs: 4
+  jee_adv_pyqs: 0
+  total_pyqs: 4
+- problem_type_id: P33
+  concept_code: PHY.ROT.ANGMOM_PARTICLE
+  problem_type: L of a particle about a point
+  what_is_given_and_asked: Circular motion; straight-line motion; projectile at max height; pendulum jerk
+  key_method: L = m(r × v); perpendicular distance
+  common_trap: Thinking straight-line motion has no L
+  lowest_level: L2 Apply
+  highest_level: L5 JEE Advanced
+  where_in_books: HCV Ex 46–58
+  jee_main_pyqs: 5
+  jee_adv_pyqs: 3
+  total_pyqs: 8
+- problem_type_id: P34
+  concept_code: PHY.ROT.ANGMOM_RIGID
+  problem_type: L of rigid bodies and assemblies
+  what_is_given_and_asked: Rod plus spinning disc; masses on rotating rod; L about different points
+  key_method: L = Iω or L_cm + r × Mv
+  common_trap: Adding L about different points
+  lowest_level: L3 Practise
+  highest_level: L5 JEE Advanced
+  where_in_books: HCV Ex 46–58
+  jee_main_pyqs: 4
+  jee_adv_pyqs: 2
+  total_pyqs: 6
+- problem_type_id: P35
+  concept_code: PHY.ROT.ANGULAR_IMPULSE
+  problem_type: τ = dL/dt from motion data
+  what_is_given_and_asked: Position vector given; check p, F, L, τ
+  key_method: Differentiate; compare τ with dL/dt
+  common_trap: ''
+  lowest_level: L3 Practise
+  highest_level: L5 JEE Advanced
+  where_in_books: ''
+  jee_main_pyqs: 4
+  jee_adv_pyqs: 2
+  total_pyqs: 6
+- problem_type_id: P36
+  concept_code: PHY.ROT.ANGMOM_CONSERVATION
+  problem_type: Changing moment of inertia
+  what_is_given_and_asked: Skater; beads sliding out; masses added to ring; person walking on platform; internal motor
+  key_method: I₁ω₁ = I₂ω₂ about the axis
+  common_trap: Assuming KE also conserved
+  lowest_level: L2 Apply
+  highest_level: L4 JEE Main
+  where_in_books: HCV Ex 46–58
+  jee_main_pyqs: 4
+  jee_adv_pyqs: 3
+  total_pyqs: 7
+- problem_type_id: P37
+  concept_code: PHY.ROT.ROT_COLLISIONS
+  problem_type: Coupled discs
+  what_is_given_and_asked: Two discs pressed together; common ω; KE lost; friction torque and time
+  key_method: Conserve L; KE loss = ½(I₁I₂/(I₁+I₂))Δω²
+  common_trap: Conserving KE
+  lowest_level: L3 Practise
+  highest_level: L5 JEE Advanced
+  where_in_books: HCV Ex 46–58
+  jee_main_pyqs: 5
+  jee_adv_pyqs: 3
+  total_pyqs: 8
+- problem_type_id: P38
+  concept_code: PHY.ROT.ROT_COLLISIONS
+  problem_type: Particle hits a pivoted rod or disc
+  what_is_given_and_asked: Bullet or ball sticks or rebounds; ω, swing height, energy lost, best impact point
+  key_method: Conserve L about the pivot (pivot force has no torque)
+  common_trap: Conserving linear momentum with a pivot
+  lowest_level: L3 Practise
+  highest_level: L5 JEE Advanced
+  where_in_books: HCV Ex 59–64
+  jee_main_pyqs: 3
+  jee_adv_pyqs: 5
+  total_pyqs: 8
+- problem_type_id: P39
+  concept_code: PHY.ROT.ANGULAR_IMPULSE
+  problem_type: Impulse on a free body
+  what_is_given_and_asked: Rod on smooth table struck; coin tossed; sliding bar
+  key_method: J = Mv_cm and J·d = I_cm ω
+  common_trap: Assuming rotation about the end
+  lowest_level: L4 JEE Main
+  highest_level: L5 JEE Advanced
+  where_in_books: HCV Ex 59–64
+  jee_main_pyqs: 0
+  jee_adv_pyqs: 2
+  total_pyqs: 2
+- problem_type_id: P40
+  concept_code: PHY.ROT.ANGMOM_CONSERVATION
+  problem_type: Guns or balls fired from a platform
+  what_is_given_and_asked: Platform recoils in spin
+  key_method: L of balls about axis = −Iω
+  common_trap: ''
+  lowest_level: L4 JEE Main
+  highest_level: L5 JEE Advanced
+  where_in_books: ''
+  jee_main_pyqs: 0
+  jee_adv_pyqs: 1
+  total_pyqs: 1
+- problem_type_id: P41
+  concept_code: PHY.ROT.ANGMOM_PARTICLE
+  problem_type: Central forces and orbits
+  what_is_given_and_asked: Gravitating masses; circular orbits from a potential
+  key_method: L conserved under central force
+  common_trap: ''
+  lowest_level: L4 JEE Main
+  highest_level: L5 JEE Advanced
+  where_in_books: Gravitation link
+  jee_main_pyqs: 1
+  jee_adv_pyqs: 1
+  total_pyqs: 2
+- problem_type_id: P42
+  concept_code: PHY.ROT.ROLL_KINEMATICS
+  problem_type: Velocities of points on a rolling wheel
+  what_is_given_and_asked: Top point, point at centre height, contact point; displacement after half turn; instantaneous axis
+  key_method: v_P = v_cm + ω × r; contact point at rest
+  common_trap: Thinking all points move at v
+  lowest_level: L1 Understand
+  highest_level: L5 JEE Advanced
+  where_in_books: HCV Ex 70–75
+  jee_main_pyqs: 2
+  jee_adv_pyqs: 4
+  total_pyqs: 6
+- problem_type_id: P43
+  concept_code: PHY.ROT.ROLL_ENERGY
+  problem_type: Splitting KE in rolling
+  what_is_given_and_asked: KE of rolling body; identify body from KE ratio
+  key_method: KE_rot/KE_trans = k²/R²
+  common_trap: ''
+  lowest_level: L1 Understand
+  highest_level: L3 Practise
+  where_in_books: HCV Ex 70–75
+  jee_main_pyqs: 4
+  jee_adv_pyqs: 1
+  total_pyqs: 5
+- problem_type_id: P44
+  concept_code: PHY.ROT.ROLL_DYNAMICS
+  problem_type: Rolling race down an incline
+  what_is_given_and_asked: Compare a, t, v for ring, disc, sphere; statements
+  key_method: a = g sinθ/(1 + k²/R²)
+  common_trap: Thinking mass matters
+  lowest_level: L2 Apply
+  highest_level: L4 JEE Main
+  where_in_books: NCERT; HCV Ex 70–75
+  jee_main_pyqs: 5
+  jee_adv_pyqs: 4
+  total_pyqs: 9
+- problem_type_id: P45
+  concept_code: PHY.ROT.ROLL_ENERGY
+  problem_type: Rolling up an incline or curve
+  what_is_given_and_asked: Max height; identify body; time to return; distance up
+  key_method: Energy with rotational KE
+  common_trap: Dropping rotational KE when friction is present
+  lowest_level: L3 Practise
+  highest_level: L4 JEE Main
+  where_in_books: HCV Ex 70–75
+  jee_main_pyqs: 5
+  jee_adv_pyqs: 1
+  total_pyqs: 6
+- problem_type_id: P46
+  concept_code: PHY.ROT.ROLL_ENERGY
+  problem_type: Rough then smooth surfaces
+  what_is_given_and_asked: Rolling body enters frictionless incline; spin unchanged
+  key_method: Only translational KE converts on smooth part
+  common_trap: Converting all KE to height
+  lowest_level: L4 JEE Main
+  highest_level: L5 JEE Advanced
+  where_in_books: ''
+  jee_main_pyqs: 1
+  jee_adv_pyqs: 1
+  total_pyqs: 2
+- problem_type_id: P47
+  concept_code: PHY.ROT.ROLL_DYNAMICS
+  problem_type: Minimum friction for pure rolling
+  what_is_given_and_asked: Find least μ on an incline
+  key_method: f = Mg sinθ·k²/(R² + k²) ≤ μN
+  common_trap: ''
+  lowest_level: L3 Practise
+  highest_level: L5 JEE Advanced
+  where_in_books: HCV Ex 76–79; Irodov §1.5 prob 19
+  jee_main_pyqs: 0
+  jee_adv_pyqs: 1
+  total_pyqs: 1
+- problem_type_id: P48
+  concept_code: PHY.ROT.ROLL_DYNAMICS
+  problem_type: Applied force on a rolling body
+  what_is_given_and_asked: Force at centre, top, via string, or offset; friction size and direction; acceleration
+  key_method: Write F = ma, τ = Iα, a = αR; torque about contact point
+  common_trap: Assuming friction always backwards
+  lowest_level: L3 Practise
+  highest_level: L5 JEE Advanced
+  where_in_books: HCV Ex 76–86
+  jee_main_pyqs: 5
+  jee_adv_pyqs: 3
+  total_pyqs: 8
+- problem_type_id: P49
+  concept_code: PHY.ROT.ROLL_TRANSITION
+  problem_type: Sliding turns into rolling
+  what_is_given_and_asked: Ball launched sliding; spinning ring placed down; time and final speed
+  key_method: Conserve L about contact point, or kinetic friction equations
+  common_trap: Using static friction while slipping
+  lowest_level: L4 JEE Main
+  highest_level: L5 JEE Advanced
+  where_in_books: HCV Ex 80–86
+  jee_main_pyqs: 1
+  jee_adv_pyqs: 0
+  total_pyqs: 1
+- problem_type_id: P50
+  concept_code: PHY.ROT.ROLL_TRANSITION
+  problem_type: Impulse that starts pure rolling
+  what_is_given_and_asked: Cue strike height; impulse above centre; ball hits rolling ring
+  key_method: J·h = I_cm ω with v = Rω
+  common_trap: ''
+  lowest_level: L4 JEE Main
+  highest_level: L5 JEE Advanced
+  where_in_books: HCV Ex 80–86
+  jee_main_pyqs: 0
+  jee_adv_pyqs: 2
+  total_pyqs: 2
+- problem_type_id: P51
+  concept_code: PHY.ROT.ROLL_ANGMOM
+  problem_type: L of a rolling body about a point
+  what_is_given_and_asked: L about contact or ground point; assemblies rolling
+  key_method: L = L_cm + R × Mv_cm
+  common_trap: ''
+  lowest_level: L4 JEE Main
+  highest_level: L5 JEE Advanced
+  where_in_books: ''
+  jee_main_pyqs: 1
+  jee_adv_pyqs: 1
+  total_pyqs: 2
+- problem_type_id: P52
+  concept_code: PHY.ROT.ROLL_ADVANCED
+  problem_type: Rolling on curved tracks and loops
+  what_is_given_and_asked: Min speed to loop; normal force in bowl; ring stability
+  key_method: Energy + radial equation with rolling KE
+  common_trap: Using point-mass loop condition
+  lowest_level: L4 JEE Main
+  highest_level: L5 JEE Advanced
+  where_in_books: HCV Ex 76–79
+  jee_main_pyqs: 0
+  jee_adv_pyqs: 1
+  total_pyqs: 1
+- problem_type_id: P53
+  concept_code: PHY.ROT.ROLL_ADVANCED
+  problem_type: Rolling over an edge or step
+  what_is_given_and_asked: Leaving contact at an edge; climbing a step; torque about step
+  key_method: Rotation about edge; N = 0 condition
+  common_trap: ''
+  lowest_level: L5 JEE Advanced
+  highest_level: L5 JEE Advanced
+  where_in_books: ''
+  jee_main_pyqs: 0
+  jee_adv_pyqs: 2
+  total_pyqs: 2
+- problem_type_id: P54
+  concept_code: PHY.ROT.ROLL_ADVANCED
+  problem_type: Rolling relative to moving surfaces
+  what_is_given_and_asked: Disc rolling on a fixed or moving disc; plank under cylinder; bearings
+  key_method: No-slip at contact in relative terms
+  common_trap: Using ground-frame v = Rω
+  lowest_level: L5 JEE Advanced
+  highest_level: L5 JEE Advanced
+  where_in_books: ''
+  jee_main_pyqs: 0
+  jee_adv_pyqs: 3
+  total_pyqs: 3
+- problem_type_id: P55
+  concept_code: PHY.ROT.ROLL_ADVANCED
+  problem_type: Rolling with springs (rolling SHM)
+  what_is_given_and_asked: Disc on spring rolling; ω of oscillation; max speed for pure rolling
+  key_method: Energy method with k²/R² factor
+  common_trap: ''
+  lowest_level: L5 JEE Advanced
+  highest_level: L5 JEE Advanced
+  where_in_books: ''
+  jee_main_pyqs: 0
+  jee_adv_pyqs: 3
+  total_pyqs: 3
+- problem_type_id: P56
+  concept_code: PHY.ROT.ROLL_ADVANCED
+  problem_type: Rolling polygons
+  what_is_given_and_asked: Regular polygon rolling about vertex; CM rise
+  key_method: Geometry of rotation about vertex
+  common_trap: ''
+  lowest_level: L5 JEE Advanced
+  highest_level: L5 JEE Advanced
+  where_in_books: ''
+  jee_main_pyqs: 0
+  jee_adv_pyqs: 1
+  total_pyqs: 1
+- problem_type_id: P57
+  concept_code: PHY.ROT.ROTATING_FRAME
+  problem_type: Rotating frames and rods
+  what_is_given_and_asked: Block in rotating slot; insect on rod; tension along rotating rod
+  key_method: Centrifugal (and Coriolis) in rotating frame
+  common_trap: ''
+  lowest_level: L4 JEE Main
+  highest_level: L5 JEE Advanced
+  where_in_books: ''
+  jee_main_pyqs: 1
+  jee_adv_pyqs: 2
+  total_pyqs: 3
+- problem_type_id: P58
+  concept_code: PHY.ROT.PHYSICAL_PENDULUM
+  problem_type: Physical and torsional pendulums
+  what_is_given_and_asked: Rod-disc pendulum; torsion rod with masses
+  key_method: T = 2π√(I/mgd); T = 2π√(I/κ)
+  common_trap: Using simple pendulum formula
+  lowest_level: L4 JEE Main
+  highest_level: L5 JEE Advanced
+  where_in_books: Oscillations link
+  jee_main_pyqs: 0
+  jee_adv_pyqs: 2
+  total_pyqs: 2
+- problem_type_id: P59
+  concept_code: PHY.ROT.ROTATING_FRAME
+  problem_type: Rotating fluids
+  what_is_given_and_asked: Gas or liquid in rotating tube; pressure difference
+  key_method: dP/dr = ρω²r
+  common_trap: ''
+  lowest_level: L4 JEE Main
+  highest_level: L5 JEE Advanced
+  where_in_books: ''
+  jee_main_pyqs: 1
+  jee_adv_pyqs: 0
+  total_pyqs: 1
+- problem_type_id: P60
+  concept_code: PHY.ROT.ANG_VARIABLES
+  problem_type: Vector nature of rotation
+  what_is_given_and_asked: Which vectors flip; direction of ω, τ, L
+  key_method: Right-hand rule; axial vectors
+  common_trap: ''
+  lowest_level: L1 Understand
+  highest_level: L3 Practise
+  where_in_books: NCERT
+  jee_main_pyqs: 1
+  jee_adv_pyqs: 0
+  total_pyqs: 1
+- problem_type_id: P61
+  concept_code: PHY.ROT.RIGID_BODY
+  problem_type: Concept statements and assertion–reason
+  what_is_given_and_asked: Fan after switch-off; conservation statements; zero torque meanings
+  key_method: Reason from definitions
+  common_trap: ''
+  lowest_level: L1 Understand
+  highest_level: L3 Practise
+  where_in_books: NCERT
+  jee_main_pyqs: 1
+  jee_adv_pyqs: 2
+  total_pyqs: 3
+- problem_type_id: P62
+  concept_code: PHY.ROT.MOI_PARALLEL
+  problem_type: Graph reading
+  what_is_given_and_asked: I versus axis offset; other rotation graphs
+  key_method: Shape of I = I_cm + Md²
+  common_trap: ''
+  lowest_level: L3 Practise
+  highest_level: L4 JEE Main
+  where_in_books: ''
+  jee_main_pyqs: 1
+  jee_adv_pyqs: 0
+  total_pyqs: 1
+- problem_type_id: P63
+  concept_code: PHY.ROT.RIGID_BODY
+  problem_type: Constrained falling or sliding rods
+  what_is_given_and_asked: Bar slipping on smooth floor or wall; CM path
+  key_method: Constraints + energy; CM moves vertically
+  common_trap: ''
+  lowest_level: L5 JEE Advanced
+  highest_level: L5 JEE Advanced
+  where_in_books: ''
+  jee_main_pyqs: 0
+  jee_adv_pyqs: 1
+  total_pyqs: 1

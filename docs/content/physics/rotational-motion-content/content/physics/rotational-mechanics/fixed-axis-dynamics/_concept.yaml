@@ -1,0 +1,18 @@
+# Rotational dynamics · Main
+# A student can: Apply τ = Iα with constant torque; spin-up, braking, multiple forces
+concept: PHY.ROT.FIXED_AXIS_DYNAMICS
+name: τ = Iα about a fixed axis
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.ROT.MOI_STANDARD
+- PHY.ROT.TORQUE_LEVER
+misconceptions:
+- code: CONST_TORQUE_CONST_OMEGA
+  label: Thinks a constant torque gives a constant angular velocity
+- code: RPM_NOT_CONVERTED
+  label: Uses rpm or revolutions directly instead of rad/s or radians
+review:
+  status: draft
+  author: ''
+  reviewer: ''

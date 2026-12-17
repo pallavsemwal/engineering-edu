@@ -1,0 +1,17 @@
+# Foundations · Main
+# A student can: v = ωr, tangential and centripetal acceleration of points; relative velocity of points
+concept: PHY.ROT.LINEAR_ANGULAR
+name: Linking linear and angular motion
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.ROT.ANG_KINEMATICS
+misconceptions:
+- code: CENTRIPETAL_MISSED
+  label: Leaves out the centripetal acceleration of a point
+- code: RELATIVE_SPEED_SCALAR
+  label: Adds or subtracts speeds as numbers, ignoring directions
+review:
+  status: draft
+  author: ''
+  reviewer: ''

@@ -1,0 +1,20 @@
+# Moment of inertia · Main + Adv
+# A student can: Add and subtract parts; disc with hole; lamina minus triangle
+concept: PHY.ROT.MOI_COMPOSITE
+name: Composite and cut-out bodies
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.ROT.MOI_PARALLEL
+- PHY.ROT.MOI_PERPENDICULAR
+misconceptions:
+- code: CAVITY_SIGN
+  label: Adds a cavity's mass instead of subtracting it
+- code: REMOVED_MASS_WRONG
+  label: Finds the removed mass wrongly from the area or volume ratio
+- code: MIXED_AXES
+  label: Adds parts' moments of inertia taken about different axes
+review:
+  status: draft
+  author: ''
+  reviewer: ''

@@ -1,0 +1,18 @@
+# Angular momentum · Main + Adv
+# A student can: L = Iω about a fixed axis; L = L_cm + r_cm × Mv for translating, spinning bodies
+concept: PHY.ROT.ANGMOM_RIGID
+name: Angular momentum of a rigid body
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.ROT.ANGMOM_PARTICLE
+- PHY.ROT.MOI_PARALLEL
+misconceptions:
+- code: L_ADDED_DIFFERENT_POINTS
+  label: Adds angular momenta taken about different points
+- code: SPIN_ONLY
+  label: Leaves out the orbital term of a moving, spinning body
+review:
+  status: draft
+  author: ''
+  reviewer: ''

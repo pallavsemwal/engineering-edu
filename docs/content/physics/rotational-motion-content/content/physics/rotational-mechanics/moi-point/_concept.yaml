@@ -1,0 +1,17 @@
+# Moment of inertia · Main
+# A student can: I = Σmr² for arrangements of particles about any axis
+concept: PHY.ROT.MOI_POINT
+name: Moment of inertia of point masses
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.ROT.ANG_VARIABLES
+misconceptions:
+- code: DISTANCE_TO_POINT
+  label: Uses distance to a point instead of perpendicular distance to the axis
+- code: R_NOT_SQUARED
+  label: Uses the sum of m r instead of m r squared
+review:
+  status: draft
+  author: ''
+  reviewer: ''

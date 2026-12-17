@@ -1,0 +1,18 @@
+# Moment of inertia · Main + Adv
+# A student can: Derive I by slicing; non-uniform density; arcs, cones, shells; optimisation
+concept: PHY.ROT.MOI_INTEGRATION
+name: Moment of inertia by integration
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.ROT.MOI_POINT
+- MATH.CALC.INTEGRATION
+misconceptions:
+- code: DM_ELEMENT_WRONG
+  label: Chooses a mass element that does not fit the geometry
+- code: DENSITY_ASSUMED_UNIFORM
+  label: Treats a non-uniform density as uniform
+review:
+  status: draft
+  author: ''
+  reviewer: ''

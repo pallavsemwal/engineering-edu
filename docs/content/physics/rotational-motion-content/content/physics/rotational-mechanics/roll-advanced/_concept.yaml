@@ -1,0 +1,18 @@
+# Rolling · Adv
+# A student can: Curved tracks and loops, edges and steps, rolling on moving planks or other discs, rolling SHM, polygons
+concept: PHY.ROT.ROLL_ADVANCED
+name: Rolling in complex settings
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.ROT.ROLL_DYNAMICS
+- PHY.ROT.ROLL_ENERGY
+misconceptions:
+- code: LOOP_POINT_MASS
+  label: Uses the point-mass loop condition for a rolling body
+- code: GROUND_FRAME_NO_SLIP
+  label: Applies v = R omega in the ground frame when the surface itself moves
+review:
+  status: draft
+  author: ''
+  reviewer: ''

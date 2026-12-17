@@ -1,0 +1,17 @@
+# Angular momentum · Main + Adv
+# A student can: No external torque about an axis ⇒ L fixed; changing I; internal motors; guns on platforms
+concept: PHY.ROT.ANGMOM_CONSERVATION
+name: Conservation of angular momentum
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.ROT.ANGMOM_RIGID
+misconceptions:
+- code: ANGMOM_KE_CONSERVED
+  label: Assumes kinetic energy is conserved whenever angular momentum is
+- code: EXTERNAL_TORQUE_IGNORED
+  label: Conserves angular momentum about an axis where an external torque acts
+review:
+  status: draft
+  author: ''
+  reviewer: ''

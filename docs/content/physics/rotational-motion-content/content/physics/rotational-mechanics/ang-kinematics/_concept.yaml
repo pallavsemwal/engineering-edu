@@ -1,0 +1,17 @@
+# Foundations · Main
+# A student can: Use ω = ω₀ + αt, θ = ω₀t + ½αt², ω² = ω₀² + 2αθ; revolutions; angle in nth second
+concept: PHY.ROT.ANG_KINEMATICS
+name: Rotation with constant angular acceleration
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.ROT.ANG_VARIABLES
+misconceptions:
+- code: RPM_NOT_CONVERTED
+  label: Uses rpm or revolutions directly instead of rad/s or radians
+- code: NTH_SECOND_TOTAL_ANGLE
+  label: Uses the total angle instead of the angle turned in that second
+review:
+  status: draft
+  author: ''
+  reviewer: ''

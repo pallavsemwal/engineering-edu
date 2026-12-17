@@ -1,0 +1,18 @@
+# Extensions · Adv
+# A student can: Centrifugal and Coriolis effects for slots and rods; tension along a rotating rod; pressure in rotating tubes
+concept: PHY.ROT.ROTATING_FRAME
+name: Rotating frames and rotating fluids
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.KIN.CIRCULAR_MOTION
+- PHY.ROT.LINEAR_ANGULAR
+misconceptions:
+- code: CENTRIFUGAL_IN_GROUND_FRAME
+  label: Adds centrifugal force while working in the ground frame
+- code: TENSION_UNIFORM_ROD
+  label: Thinks tension is the same all along a rotating rod
+review:
+  status: draft
+  author: ''
+  reviewer: ''

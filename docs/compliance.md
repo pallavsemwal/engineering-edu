@@ -1,6 +1,6 @@
 # Compliance (DPDP Act, India)
 
-Our users are mostly minors. A guardian pays and consents. These rules are not optional;
+Our users are mostly minors. For students under 18, a guardian consents and pays. Adult students do both themselves. These rules are not optional;
 a PR that breaks one is not merged. When in doubt, ask before building.
 
 ## Data residency
@@ -9,9 +9,10 @@ a PR that breaks one is not merged. When in doubt, ask before building.
   the task needs it.
 
 ## Consent
-- Before processing a student's data, check for active guardian consent in the consent ledger.
+- Before processing data of a student under 18, check for active guardian consent in the consent ledger.
+- Adult students give their own consent, recorded in the same ledger.
 - The ledger is append-only: grants and withdrawals are events with timestamps.
-- Withdrawal stops processing; deletion follows the retention rules below.
+- Withdrawal or account deletion stops access immediately. Data is deleted within 7 days, except records the law requires, such as payments.
 
 ## What we never do
 - Profiling for ads, behavioural tracking for marketing, biometrics.
@@ -28,10 +29,12 @@ a PR that breaks one is not merged. When in doubt, ask before building.
 | Tutor messages | Deleted after 90 days |
 | Unfinished problems | Read-only after 30 days of inactivity |
 
-Retention is enforced by scheduled jobs, not by hand.
+Retention is enforced by scheduled jobs, not by hand. Periods are settings, and the legal team confirms them before real students join.
+Visitor chats are deleted within 24 hours.
 
 ## Guardian visibility
-Guardians see aggregate and chapter-level progress only. Never transcripts, rough work or mistakes.
+Guardians see only the Overview: rough overall and chapter progress. Never transcripts, photos, rough work or mistakes.
+Adult students have no guardian view.
 
 ## Checklist for every spec
 - [ ] Does this touch a student's data? Where is the consent check?

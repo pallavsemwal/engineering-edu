@@ -1,0 +1,109 @@
+# Exported from rotational-motion-question-research.xlsx, sheet 'Book map'.
+# Research data, not part of the content format yet.
+sheet: Book map
+rows:
+- book: HC Verma Vol 1, Ch 10
+  exercises: Exercises 1–5
+  topic: Angular kinematics
+  problem_types: P01, P02
+  level_band: L2–L3
+- book: HC Verma Vol 1, Ch 10
+  exercises: Exercises 6–8
+  topic: Linear–angular relations
+  problem_types: P04
+  level_band: L2–L3
+- book: HC Verma Vol 1, Ch 10
+  exercises: Exercises 9–16
+  topic: Moment of inertia (incl. non-uniform disc)
+  problem_types: P09, P10, P11, P12, P14
+  level_band: L2–L4
+- book: HC Verma Vol 1, Ch 10
+  exercises: Exercises 17–21
+  topic: Torque
+  problem_types: P17, P18
+  level_band: L2–L3
+- book: HC Verma Vol 1, Ch 10
+  exercises: Exercises 22–30
+  topic: Constant-torque rotation
+  problem_types: P25, P26
+  level_band: L2–L3
+- book: HC Verma Vol 1, Ch 10
+  exercises: Exercises 31–39
+  topic: Pulleys and inclines with rotation
+  problem_types: P27
+  level_band: L3–L4
+- book: HC Verma Vol 1, Ch 10
+  exercises: Exercises 40–45
+  topic: Equilibrium, ladders, levers
+  problem_types: P20, P21, P22
+  level_band: L3–L4
+- book: HC Verma Vol 1, Ch 10
+  exercises: Exercises 46–58
+  topic: Angular momentum, platforms, changing I
+  problem_types: P32, P33, P34, P36, P37
+  level_band: L3–L4
+- book: HC Verma Vol 1, Ch 10
+  exercises: Exercises 59–64
+  topic: Impulse and particle–rod collisions
+  problem_types: P38, P39
+  level_band: L4–L5
+- book: HC Verma Vol 1, Ch 10
+  exercises: Exercises 65–69
+  topic: Energy of pivoted bodies and pulleys
+  problem_types: P28, P29
+  level_band: L3–L4
+- book: HC Verma Vol 1, Ch 10
+  exercises: Exercises 70–75
+  topic: Rolling kinematics and energy
+  problem_types: P42, P43, P44, P45
+  level_band: L2–L4
+- book: HC Verma Vol 1, Ch 10
+  exercises: Exercises 76–79
+  topic: Rolling with friction, cups and loops
+  problem_types: P47, P48, P52
+  level_band: L4–L5
+- book: HC Verma Vol 1, Ch 10
+  exercises: Exercises 80–86
+  topic: Rolling, sliding and impacts
+  problem_types: P48, P49, P50
+  level_band: L4–L5
+- book: HC Verma Vol 1, Ch 10
+  exercises: 22 short answer, 26 Objective I, 15 Objective II
+  topic: Concept questions across the chapter
+  problem_types: P10, P42, P60, P61
+  level_band: L1–L3
+- book: Irodov §1.5 (numbering as on BYJU'S solutions)
+  exercises: Problems 1–4
+  topic: Resultant forces, torque, moment arm
+  problem_types: P17, P18, P26
+  level_band: L4–L5
+- book: Irodov §1.5
+  exercises: Problems 5–9
+  topic: 'MI by integration: rod, plate, cone, disc with hole, shell'
+  problem_types: P12, P13, P14
+  level_band: L4–L5
+- book: Irodov §1.5
+  exercises: Problems 10–17
+  topic: 'Fixed-axis rotation: strings, Maxwell disc, friction, braking ∝ √ω'
+  problem_types: P03, P27, P28, P31
+  level_band: L4–L5
+- book: Irodov §1.5
+  exercises: Problem 18
+  topic: τ = dL/dt with unwinding cord
+  problem_types: P35
+  level_band: L5
+- book: Irodov §1.5
+  exercises: Problems 19–20
+  topic: 'Rolling: minimum μ, unwinding cylinder'
+  problem_types: P28, P47
+  level_band: L4–L5
+- book: NCERT Class 11, Ch 6
+  exercises: Exercises
+  topic: CM, torque, MI, equilibrium, rolling basics
+  problem_types: P06, P08, P10, P17, P20, P44
+  level_band: L1–L3
+- book: DC Pandey, Cengage (BM Sharma)
+  exercises: Not reviewed yet
+  topic: Expected to add toppling, rolling on moving planks, instantaneous axis drills
+  problem_types: P23, P53, P54
+  level_band: L4–L5

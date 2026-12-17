@@ -1,0 +1,355 @@
+# Exported from rotational-motion-question-research.xlsx, sheet 'Concepts'.
+# Research data, not part of the content format yet.
+sheet: Concepts
+rows:
+- concept_code: PHY.ROT.RIGID_BODY
+  group: Foundations
+  concept: Rigid body and kinds of motion
+  a_student_can: Tell pure translation, pure rotation and combined motion apart; use constraint relations
+  needs_first: Laws of motion
+  syllabus_scope: Main
+  problem_types: 2
+  jee_main_pyqs_2019_26: 1
+  jee_adv_pyqs_2000_26: 3
+- concept_code: PHY.ROT.ANG_VARIABLES
+  group: Foundations
+  concept: Angular variables as vectors
+  a_student_can: Use θ, ω, α with right-hand rule; know ω, τ, L are axial vectors
+  needs_first: Vectors, cross product
+  syllabus_scope: Main
+  problem_types: 1
+  jee_main_pyqs_2019_26: 1
+  jee_adv_pyqs_2000_26: 0
+- concept_code: PHY.ROT.ANG_KINEMATICS
+  group: Foundations
+  concept: Rotation with constant angular acceleration
+  a_student_can: Use ω = ω₀ + αt, θ = ω₀t + ½αt², ω² = ω₀² + 2αθ; revolutions; angle in nth second
+  needs_first: ANG_VARIABLES
+  syllabus_scope: Main
+  problem_types: 2
+  jee_main_pyqs_2019_26: 2
+  jee_adv_pyqs_2000_26: 0
+- concept_code: PHY.ROT.ANG_KIN_CALCULUS
+  group: Foundations
+  concept: Rotation with variable angular acceleration
+  a_student_can: Integrate α(t), α(ω), α(θ) to find ω and θ
+  needs_first: ANG_KINEMATICS, basic calculus
+  syllabus_scope: Main + Adv
+  problem_types: 1
+  jee_main_pyqs_2019_26: 1
+  jee_adv_pyqs_2000_26: 0
+- concept_code: PHY.ROT.LINEAR_ANGULAR
+  group: Foundations
+  concept: Linking linear and angular motion
+  a_student_can: v = ωr, tangential and centripetal acceleration of points; relative velocity of points
+  needs_first: ANG_KINEMATICS
+  syllabus_scope: Main
+  problem_types: 2
+  jee_main_pyqs_2019_26: 1
+  jee_adv_pyqs_2000_26: 3
+- concept_code: PHY.ROT.CM_DISCRETE
+  group: Centre of mass
+  concept: Centre of mass of particle systems
+  a_student_can: Find CM of point masses and simple shapes by symmetry
+  needs_first: Coordinate geometry
+  syllabus_scope: Main
+  problem_types: 1
+  jee_main_pyqs_2019_26: 0
+  jee_adv_pyqs_2000_26: 0
+- concept_code: PHY.ROT.CM_CONTINUOUS
+  group: Centre of mass
+  concept: Centre of mass of continuous bodies
+  a_student_can: Integrate for rods, arcs, plates, cones; non-uniform density; bodies with cavities
+  needs_first: CM_DISCRETE, integration
+  syllabus_scope: Main + Adv
+  problem_types: 1
+  jee_main_pyqs_2019_26: 0
+  jee_adv_pyqs_2000_26: 0
+- concept_code: PHY.ROT.CM_MOTION
+  group: Centre of mass
+  concept: Motion of the centre of mass
+  a_student_can: Ma_cm = F_ext; CM stays put with no external force (man on boat, explosions)
+  needs_first: CM_DISCRETE, momentum
+  syllabus_scope: Main
+  problem_types: 1
+  jee_main_pyqs_2019_26: 0
+  jee_adv_pyqs_2000_26: 0
+- concept_code: PHY.ROT.MOI_POINT
+  group: Moment of inertia
+  concept: Moment of inertia of point masses
+  a_student_can: I = Σmr² for arrangements of particles about any axis
+  needs_first: ANG_VARIABLES
+  syllabus_scope: Main
+  problem_types: 1
+  jee_main_pyqs_2019_26: 1
+  jee_adv_pyqs_2000_26: 0
+- concept_code: PHY.ROT.MOI_STANDARD
+  group: Moment of inertia
+  concept: Standard bodies and reshaping
+  a_student_can: Recall and compare I of ring, disc, cylinders, spheres, rod; reshape/melt problems
+  needs_first: MOI_POINT
+  syllabus_scope: Main
+  problem_types: 2
+  jee_main_pyqs_2019_26: 11
+  jee_adv_pyqs_2000_26: 1
+- concept_code: PHY.ROT.MOI_INTEGRATION
+  group: Moment of inertia
+  concept: Moment of inertia by integration
+  a_student_can: Derive I by slicing; non-uniform density; arcs, cones, shells; optimisation
+  needs_first: MOI_POINT, integration
+  syllabus_scope: Main + Adv
+  problem_types: 2
+  jee_main_pyqs_2019_26: 8
+  jee_adv_pyqs_2000_26: 1
+- concept_code: PHY.ROT.MOI_PARALLEL
+  group: Moment of inertia
+  concept: Parallel axis theorem
+  a_student_can: I = I_cm + Md² for off-centre, tangent and shifted axes
+  needs_first: MOI_STANDARD, CM_DISCRETE
+  syllabus_scope: Main
+  problem_types: 2
+  jee_main_pyqs_2019_26: 10
+  jee_adv_pyqs_2000_26: 3
+- concept_code: PHY.ROT.MOI_PERPENDICULAR
+  group: Moment of inertia
+  concept: Perpendicular axis theorem
+  a_student_can: I_z = I_x + I_y for flat bodies; diameters, corners of plates
+  needs_first: MOI_STANDARD
+  syllabus_scope: Main
+  problem_types: 1
+  jee_main_pyqs_2019_26: 3
+  jee_adv_pyqs_2000_26: 0
+- concept_code: PHY.ROT.MOI_COMPOSITE
+  group: Moment of inertia
+  concept: Composite and cut-out bodies
+  a_student_can: Add and subtract parts; disc with hole; lamina minus triangle
+  needs_first: MOI_PARALLEL, MOI_PERPENDICULAR
+  syllabus_scope: Main + Adv
+  problem_types: 1
+  jee_main_pyqs_2019_26: 3
+  jee_adv_pyqs_2000_26: 2
+- concept_code: PHY.ROT.RADIUS_GYRATION
+  group: Moment of inertia
+  concept: Radius of gyration
+  a_student_can: k = √(I/M); compare k across bodies and axes
+  needs_first: MOI_STANDARD
+  syllabus_scope: Main
+  problem_types: 0
+  jee_main_pyqs_2019_26: 0
+  jee_adv_pyqs_2000_26: 0
+- concept_code: PHY.ROT.TORQUE_VECTOR
+  group: Torque and equilibrium
+  concept: Torque as a cross product
+  a_student_can: τ = r × F from components; direction; about any point
+  needs_first: Vectors, cross product
+  syllabus_scope: Main
+  problem_types: 2
+  jee_main_pyqs_2019_26: 6
+  jee_adv_pyqs_2000_26: 1
+- concept_code: PHY.ROT.TORQUE_LEVER
+  group: Torque and equilibrium
+  concept: Lever arm and line of action
+  a_student_can: τ = rF sin θ = F × perpendicular distance; torque about different points
+  needs_first: TORQUE_VECTOR
+  syllabus_scope: Main
+  problem_types: 1
+  jee_main_pyqs_2019_26: 1
+  jee_adv_pyqs_2000_26: 0
+- concept_code: PHY.ROT.EQUILIBRIUM
+  group: Torque and equilibrium
+  concept: Static equilibrium of rigid bodies
+  a_student_can: ΣF = 0 and Στ = 0; beams, metre rules, hinges, cables, shoulders
+  needs_first: TORQUE_LEVER
+  syllabus_scope: Main + Adv
+  problem_types: 3
+  jee_main_pyqs_2019_26: 6
+  jee_adv_pyqs_2000_26: 1
+- concept_code: PHY.ROT.LADDER_FRICTION
+  group: Torque and equilibrium
+  concept: Ladders and walls with friction
+  a_student_can: Limiting friction with torque balance; reaction ratios; how high a person can climb
+  needs_first: EQUILIBRIUM, friction
+  syllabus_scope: Main + Adv
+  problem_types: 1
+  jee_main_pyqs_2019_26: 1
+  jee_adv_pyqs_2000_26: 3
+- concept_code: PHY.ROT.TOPPLING
+  group: Torque and equilibrium
+  concept: Toppling versus sliding
+  a_student_can: Find whether a block tips or slides; force to topple; cylinder over a step
+  needs_first: EQUILIBRIUM, friction
+  syllabus_scope: Adv
+  problem_types: 1
+  jee_main_pyqs_2019_26: 1
+  jee_adv_pyqs_2000_26: 1
+- concept_code: PHY.ROT.FIXED_AXIS_DYNAMICS
+  group: Rotational dynamics
+  concept: τ = Iα about a fixed axis
+  a_student_can: Apply τ = Iα with constant torque; spin-up, braking, multiple forces
+  needs_first: MOI_STANDARD, TORQUE_LEVER
+  syllabus_scope: Main
+  problem_types: 2
+  jee_main_pyqs_2019_26: 3
+  jee_adv_pyqs_2000_26: 1
+- concept_code: PHY.ROT.PULLEY_SYSTEMS
+  group: Rotational dynamics
+  concept: Pulleys and strings with massive wheels
+  a_student_can: Combine F = ma and τ = Iα with string constraints; tensions differ on each side
+  needs_first: FIXED_AXIS_DYNAMICS, Laws of motion
+  syllabus_scope: Main + Adv
+  problem_types: 2
+  jee_main_pyqs_2019_26: 5
+  jee_adv_pyqs_2000_26: 0
+- concept_code: PHY.ROT.PIVOTED_BODIES
+  group: Rotational dynamics
+  concept: Pivoted and falling bodies
+  a_student_can: Initial α and hinge force on release; ω at an angle; instant after a string is cut; sliding rods
+  needs_first: FIXED_AXIS_DYNAMICS, ROT_WORK_ENERGY
+  syllabus_scope: Main + Adv
+  problem_types: 2
+  jee_main_pyqs_2019_26: 5
+  jee_adv_pyqs_2000_26: 1
+- concept_code: PHY.ROT.ROT_WORK_ENERGY
+  group: Rotational dynamics
+  concept: Rotational work, energy and power
+  a_student_can: W = ∫τ dθ, KE = ½Iω², P = τω; energy conservation for rotating systems
+  needs_first: FIXED_AXIS_DYNAMICS, Work and energy
+  syllabus_scope: Main
+  problem_types: 1
+  jee_main_pyqs_2019_26: 4
+  jee_adv_pyqs_2000_26: 0
+- concept_code: PHY.ROT.FRICTION_TORQUE
+  group: Rotational dynamics
+  concept: Distributed friction torque
+  a_student_can: Integrate friction over a contact area (disc on table, mop); stopping time
+  needs_first: FIXED_AXIS_DYNAMICS, integration
+  syllabus_scope: Adv
+  problem_types: 1
+  jee_main_pyqs_2019_26: 1
+  jee_adv_pyqs_2000_26: 0
+- concept_code: PHY.ROT.ANGMOM_PARTICLE
+  group: Angular momentum
+  concept: Angular momentum of a particle
+  a_student_can: 'L = r × p about a point: circular motion, straight lines, projectiles, central forces'
+  needs_first: TORQUE_VECTOR, momentum
+  syllabus_scope: Main + Adv
+  problem_types: 2
+  jee_main_pyqs_2019_26: 6
+  jee_adv_pyqs_2000_26: 4
+- concept_code: PHY.ROT.ANGMOM_RIGID
+  group: Angular momentum
+  concept: Angular momentum of a rigid body
+  a_student_can: L = Iω about a fixed axis; L = L_cm + r_cm × Mv for translating, spinning bodies
+  needs_first: ANGMOM_PARTICLE, MOI_PARALLEL
+  syllabus_scope: Main + Adv
+  problem_types: 1
+  jee_main_pyqs_2019_26: 4
+  jee_adv_pyqs_2000_26: 2
+- concept_code: PHY.ROT.ANGULAR_IMPULSE
+  group: Angular momentum
+  concept: Torque as rate of change of L, angular impulse
+  a_student_can: τ = dL/dt; ∫τ dt = ΔL; impulses on free bodies give v_cm and ω
+  needs_first: ANGMOM_RIGID, impulse
+  syllabus_scope: Main + Adv
+  problem_types: 2
+  jee_main_pyqs_2019_26: 4
+  jee_adv_pyqs_2000_26: 4
+- concept_code: PHY.ROT.ANGMOM_CONSERVATION
+  group: Angular momentum
+  concept: Conservation of angular momentum
+  a_student_can: No external torque about an axis ⇒ L fixed; changing I; internal motors; guns on platforms
+  needs_first: ANGMOM_RIGID
+  syllabus_scope: Main + Adv
+  problem_types: 2
+  jee_main_pyqs_2019_26: 4
+  jee_adv_pyqs_2000_26: 4
+- concept_code: PHY.ROT.ROT_COLLISIONS
+  group: Angular momentum
+  concept: Rotational collisions
+  a_student_can: Coupled discs; particle hits pivoted rod; KE loss; elastic hits; choose the point to conserve L
+  needs_first: ANGMOM_CONSERVATION, collisions
+  syllabus_scope: Main + Adv
+  problem_types: 2
+  jee_main_pyqs_2019_26: 8
+  jee_adv_pyqs_2000_26: 8
+- concept_code: PHY.ROT.ROLL_KINEMATICS
+  group: Rolling
+  concept: Rolling kinematics
+  a_student_can: v = Rω; velocity of any point; instantaneous axis; path of rim points
+  needs_first: LINEAR_ANGULAR, RIGID_BODY
+  syllabus_scope: Main + Adv
+  problem_types: 1
+  jee_main_pyqs_2019_26: 2
+  jee_adv_pyqs_2000_26: 4
+- concept_code: PHY.ROT.ROLL_ENERGY
+  group: Rolling
+  concept: Energy in rolling
+  a_student_can: KE = ½Mv²(1 + k²/R²); heights on ramps and curves; rough and smooth sections
+  needs_first: ROLL_KINEMATICS, ROT_WORK_ENERGY
+  syllabus_scope: Main + Adv
+  problem_types: 3
+  jee_main_pyqs_2019_26: 10
+  jee_adv_pyqs_2000_26: 3
+- concept_code: PHY.ROT.ROLL_DYNAMICS
+  group: Rolling
+  concept: Forces in rolling
+  a_student_can: Incline acceleration; applied forces at centre, top or via string; size and direction of friction; minimum μ
+  needs_first: ROLL_KINEMATICS, FIXED_AXIS_DYNAMICS
+  syllabus_scope: Main + Adv
+  problem_types: 3
+  jee_main_pyqs_2019_26: 10
+  jee_adv_pyqs_2000_26: 8
+- concept_code: PHY.ROT.ROLL_TRANSITION
+  group: Rolling
+  concept: Sliding to rolling, impulse to start rolling
+  a_student_can: Time and speed when slipping turns to rolling; strike height for pure rolling
+  needs_first: ROLL_DYNAMICS, ANGULAR_IMPULSE
+  syllabus_scope: Main + Adv
+  problem_types: 2
+  jee_main_pyqs_2019_26: 1
+  jee_adv_pyqs_2000_26: 2
+- concept_code: PHY.ROT.ROLL_ANGMOM
+  group: Rolling
+  concept: Angular momentum of rolling bodies
+  a_student_can: L about contact point or a ground point; conserving L about the contact point
+  needs_first: ROLL_KINEMATICS, ANGMOM_RIGID
+  syllabus_scope: Adv
+  problem_types: 1
+  jee_main_pyqs_2019_26: 1
+  jee_adv_pyqs_2000_26: 1
+- concept_code: PHY.ROT.ROLL_ADVANCED
+  group: Rolling
+  concept: Rolling in complex settings
+  a_student_can: Curved tracks and loops, edges and steps, rolling on moving planks or other discs, rolling SHM, polygons
+  needs_first: ROLL_DYNAMICS, ROLL_ENERGY
+  syllabus_scope: Adv
+  problem_types: 5
+  jee_main_pyqs_2019_26: 0
+  jee_adv_pyqs_2000_26: 10
+- concept_code: PHY.ROT.ROTATING_FRAME
+  group: Extensions
+  concept: Rotating frames and rotating fluids
+  a_student_can: Centrifugal and Coriolis effects for slots and rods; tension along a rotating rod; pressure in rotating tubes
+  needs_first: Circular motion, LINEAR_ANGULAR
+  syllabus_scope: Adv
+  problem_types: 2
+  jee_main_pyqs_2019_26: 2
+  jee_adv_pyqs_2000_26: 2
+- concept_code: PHY.ROT.PHYSICAL_PENDULUM
+  group: Extensions
+  concept: Physical and torsional pendulums
+  a_student_can: T = 2π√(I/mgd); torsion constant; ties to Oscillations
+  needs_first: MOI_PARALLEL, SHM
+  syllabus_scope: Main + Adv
+  problem_types: 1
+  jee_main_pyqs_2019_26: 0
+  jee_adv_pyqs_2000_26: 2
+- concept_code: PHY.ROT.GYROSCOPE
+  group: Extensions
+  concept: Precession and gyroscopes
+  a_student_can: Precession rate Ω = τ/L; enrichment only, outside the JEE syllabus
+  needs_first: ANGMOM_RIGID
+  syllabus_scope: Enrichment
+  problem_types: 0
+  jee_main_pyqs_2019_26: 0
+  jee_adv_pyqs_2000_26: 0

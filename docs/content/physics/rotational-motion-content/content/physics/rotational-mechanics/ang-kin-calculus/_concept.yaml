@@ -1,0 +1,18 @@
+# Foundations · Main + Adv
+# A student can: Integrate α(t), α(ω), α(θ) to find ω and θ
+concept: PHY.ROT.ANG_KIN_CALCULUS
+name: Rotation with variable angular acceleration
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.ROT.ANG_KINEMATICS
+- MATH.CALC.INTEGRATION
+misconceptions:
+- code: CONST_ALPHA_MISUSED
+  label: Uses constant angular acceleration equations when it varies
+- code: ALPHA_DTHETA_FORM_MISSED
+  label: Does not use alpha = omega d(omega)/d(theta) when alpha depends on angle or speed
+review:
+  status: draft
+  author: ''
+  reviewer: ''
