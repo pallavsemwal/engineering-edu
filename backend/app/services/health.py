@@ -1,8 +1,8 @@
 import asyncio
-import logging
 from collections.abc import Awaitable
 from typing import Literal
 
+import structlog
 from redis.exceptions import RedisError
 from sqlalchemy.exc import SQLAlchemyError
 
@@ -12,7 +12,7 @@ CHECK_TIMEOUT_SECONDS = 2
 
 CheckResult = Literal["ok", "failed"]
 
-logger = logging.getLogger(__name__)
+logger = structlog.get_logger(__name__)
 
 
 async def check_services(repository: HealthRepository) -> dict[str, CheckResult]:
@@ -30,6 +30,6 @@ async def _check(name: str, ping: Awaitable[None]) -> CheckResult:
             await ping
     except (SQLAlchemyError, RedisError, OSError) as error:  # TimeoutError is an OSError
         # Only the type: the message can contain connection details.
-        logger.warning("Readiness check failed for %s: %s", name, type(error).__name__)
+        logger.warning("readiness check failed", service=name, error=type(error).__name__)
         return "failed"
     return "ok"
