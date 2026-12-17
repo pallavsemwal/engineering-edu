@@ -12,3 +12,4 @@ a decision, write a new ADR that supersedes it and mark the old one "Superseded 
 | 0004 | [Keep the AI model swappable](0004-swappable-ai-models.md) | Accepted |
 | 0005 | [AI can draft Problems, but a teacher approves each one](0005-ai-drafted-questions.md) | Accepted |
 | 0006 | [Put Mastery behind an interface](0006-pluggable-mastery-model.md) | Accepted |
+| 0007 | [Make all content replaceable, in Content Sets](0007-replaceable-content-sets.md) | Accepted |

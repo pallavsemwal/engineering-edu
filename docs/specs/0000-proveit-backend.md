@@ -105,6 +105,7 @@ This repo delivers the backend API and one internal screen for approving content
 ### Content
 
 - The import reads the content team's YAML format. Problems and Concepts keep the codes used there.
+- All content belongs to a Content Set that can be switched per Concept without a code change (ADR-0007). Each source has its own converter into the one format.
 - `also_tests` maps to Supporting Concepts. Only the Main Concept gets progress.
 - Each Problem has exactly four Hints: nudge, principle, guided step and walkthrough.
 - Problems are versioned, and an Attempt keeps the version it was made on. Editing an approved Problem creates a new draft while the approved version stays live.
