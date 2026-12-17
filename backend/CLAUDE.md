@@ -6,11 +6,14 @@ Run everything from `backend/` with uv. Never `pip install`.
 - Check: `uv run ruff check . && uv run ruff format --check . && uv run mypy . && uv run pytest` (90% branch coverage gate)
 - Settings come from `app/core/config.py` (env prefix `PROVEIT_`). No secrets in code.
 - Layering: `app/api/` routers call `app/services/`, which call `app/repositories/`.
-  Routers never touch the session or run SQL.
+  Routers never touch the session or run SQL. Tables are in `app/models/`.
 - Every new table model must be imported in `alembic/env.py` so autogenerate sees it.
 - Migrations: autogenerate, then read and fix by hand. Never edit one that has been applied.
 - Logs: `structlog.get_logger(__name__)`. Log IDs, names of things and numbers, never what a person typed, request
   bodies, real addresses, headers or exception messages. `app/core/logs.py` enforces most of this.
+- Signed-in endpoints take `SignedIn` from `app/api/signed_in.py`, and only ever use that account's own data.
+  Anything personal must also check `next_step(account) is None`.
+- Database: repositories get the request's session. Services call `commit()`; anything else is undone.
 - Errors: raise `HTTPException` with a message that is safe to show. Every error leaves as code, message and request ID.
 - Jobs: write an async function, then add `job(function)` to `JOBS` in `app/jobs/__main__.py`. Jobs can run up to
   3 times, so running one again must be safe. Pass IDs as arguments, not personal data.

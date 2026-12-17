@@ -2,6 +2,8 @@
 
 ## People
 
+**Account**: a person's sign-in. Students, Guardians and staff each have one.
+
 **Student**: a person who uses ProveIt to learn. A student under 18 needs a Guardian's consent; an adult student consents for themselves.
 
 **Guardian**: the parent or lawful guardian who consents for a student under 18. _Avoid_: parent.

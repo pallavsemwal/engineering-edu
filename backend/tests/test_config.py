@@ -21,12 +21,15 @@ def test_env_vars_override_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("PROVEIT_ENV", "staging")
     monkeypatch.setenv("PROVEIT_DATABASE_URL", "postgresql+psycopg://u:p@db:5432/x")
     monkeypatch.setenv("PROVEIT_REDIS_URL", "redis://cache:6379/0")
+    monkeypatch.setenv("PROVEIT_GOOGLE_CLIENT_ID", "client-id")
     settings = Settings(_env_file=None)
     assert settings.env == "staging"
     assert settings.database_url == "postgresql+psycopg://u:p@db:5432/x"
 
 
-@pytest.mark.parametrize("missing", ["PROVEIT_DATABASE_URL", "PROVEIT_REDIS_URL"])
+@pytest.mark.parametrize(
+    "missing", ["PROVEIT_DATABASE_URL", "PROVEIT_REDIS_URL", "PROVEIT_GOOGLE_CLIENT_ID"]
+)
 def test_refuses_to_start_outside_local_when_a_setting_is_missing(
     missing: str, tmp_path: Path
 ) -> None:
@@ -36,6 +39,7 @@ def test_refuses_to_start_outside_local_when_a_setting_is_missing(
         "PROVEIT_ENV": "production",
         "PROVEIT_DATABASE_URL": "postgresql+psycopg://u:hunter2@db:5432/x",
         "PROVEIT_REDIS_URL": "redis://:hunter2@cache:6379/0",
+        "PROVEIT_GOOGLE_CLIENT_ID": "client-id",
     }
     del env[missing]
 

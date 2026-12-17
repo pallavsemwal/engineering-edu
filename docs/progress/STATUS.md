@@ -16,15 +16,16 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 - Agent skills set up in `docs/agents/`.
 - First content pack received: Rotational Motion, in `docs/content/`.
 - #9: readiness check, first migration, query counter, tests against real Postgres and Redis.
+- #10: background jobs, safe logs, standard errors and a one-command Docker stack.
 - Content is replaceable, in Content Sets (ADR-0007).
 
 ## In flight
-- #10: background jobs, safe logs and errors. Built, in review.
+- #11: Google sign-in, profile and date of birth. Built, in review. Not yet tried with a real Google account.
 
 ## Next 3
-1. #11: Google sign-in. Also adds one database session per request, carried over from #9.
-2. #19: swappable AI gateway (can run beside #11).
-3. #12: staff roles.
+1. #19: swappable AI gateway.
+2. #12: staff roles.
+3. #13: guardian consent. Needs a short spec first.
 
 ## Build order
 1. Foundation: #8 to #10
@@ -57,6 +58,8 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
   End-to-end tests arrive with the approver screen (#17).
 - CodeQL is not enabled: on a private repo it needs GitHub Advanced Security (paid). Decide before enabling.
 - KaTeX and the LLM gateway are not installed yet; they arrive with the first ticket that needs them.
+- Behind a proxy or load balancer, uvicorn must be told to trust it (`--forwarded-allow-ips`), or every visitor shares
+  one sign-in limit. Set this up with hosting.
 - `redis` stays on version 5 because `arq` doesn't support newer ones yet.
 - Starlette warns that `httpx` with TestClient is deprecated; harmless for now.
 - The `triage` and `domain-modelling` skills refer to supporting files that were never copied in.

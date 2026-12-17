@@ -1,6 +1,7 @@
 """Shared fixtures. Tests use the real Postgres and Redis from infra/docker-compose.yml."""
 
 import socket
+import uuid
 from collections.abc import Callable, Iterator
 
 import pytest
@@ -8,6 +9,7 @@ from fastapi.testclient import TestClient
 
 from app.core.config import settings
 from app.main import create_app
+from tests.databases import migrated_database
 
 StartApp = Callable[..., TestClient]
 
@@ -22,7 +24,8 @@ def start_app(monkeypatch: pytest.MonkeyPatch) -> Iterator[StartApp]:
             monkeypatch.setattr(settings, "database_url", database_url)
         if redis_url is not None:
             monkeypatch.setattr(settings, "redis_url", redis_url)
-        client = TestClient(create_app())
+        # A new address each time, so rate limits never carry over between tests.
+        client = TestClient(create_app(), client=(f"test-{uuid.uuid4().hex}", 1))
         client.__enter__()
         clients.append(client)
         return client
@@ -48,3 +51,10 @@ def silent_port() -> Iterator[int]:
         sock.bind(("127.0.0.1", 0))
         sock.listen()
         yield sock.getsockname()[1]
+
+
+@pytest.fixture(scope="session")
+def database() -> Iterator[str]:
+    """One migrated database for the whole run. Tests use new accounts, so they don't clash."""
+    with migrated_database() as url:
+        yield url
