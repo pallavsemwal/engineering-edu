@@ -1,7 +1,7 @@
 # Spec: Finish the project setup
 
 - Ticket: #9 and #10
-- Status: in review
+- Status: approved (#9 built, #10 next)
 - Owner: Tech team
 - Last updated: 2026-12-17
 
@@ -12,7 +12,7 @@ jobs, safe logs, and tests that run against real services.
 ## What
 
 **#9: Database access and real-service tests**
-- Each request gets its own database session, and only repositories use it.
+- Only repositories talk to the database. Each request getting its own session moves to #11, the first ticket that stores anything.
 - Tests run against real Postgres and Redis, locally and in CI.
 - A test helper checks how many queries ran, to catch N+1 problems.
 - CI applies all migrations to an empty database and checks that the models match.

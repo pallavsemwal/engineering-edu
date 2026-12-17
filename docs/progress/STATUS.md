@@ -17,12 +17,12 @@ M1: foundation and accounts. The work is split into 30 tickets, the sub-issues o
 - First content pack received: Rotational Motion, in `docs/content/`.
 
 ## In flight
-- #8: merge the design docs with `main`.
-- #9: database access and real-service tests. Failing tests first, then review, then code.
+- #8 (design docs merged with `main`) and #9 (readiness check, first migration, query counter, Postgres and Redis in CI)
+  are built on local branches. Neither is pushed or merged yet.
 
 ## Next 3
 1. #10: background jobs, safe logs and errors.
-2. #11: Google sign-in.
+2. #11: Google sign-in. Also adds one database session per request, carried over from #9.
 3. #19: swappable AI gateway (can run beside #11).
 
 ## Build order
@@ -58,4 +58,5 @@ M1: foundation and accounts. The work is split into 30 tickets, the sub-issues o
 - Starlette warns that `httpx` with TestClient is deprecated; harmless for now.
 - The `triage` and `domain-modelling` skills refer to supporting files that were never copied in.
 - The Claude Code hooks call `python3`, which some Windows machines don't have. There, lint-after-edit and the
-  committed-migration guard silently do nothing.
+  committed-migration guard silently do nothing, and the tests-before-stopping hook repeats a failure forever.
+- The frontend tools don't start on Node 20.10. CI uses Node 22.

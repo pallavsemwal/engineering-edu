@@ -158,7 +158,7 @@ This repo delivers the backend API and one internal screen for approving content
 - **Second boundary: the Mastery interface.** One shared set of tests runs against every model, including the rule that Assisted Solves never raise Mastery.
 - **Tutor quality** is measured separately with real models on a fixed set of made-up student conversations: answer leaks, correct diagnosis, invented physics, cost and speed. Any model can be run on it, so results are comparable. It doesn't run on every change, because it costs money and results vary.
 - Must-have scenarios: no access without consent, no data from another student, Guardians can't reach private data, the solution can't be obtained early, the cap holds under simultaneous requests, duplicate payment confirmations, and deletion within 7 days.
-- There are no earlier tests in the repo to follow. Step 1 sets the pattern.
+- #9 sets the pattern: tests use real services, and "down" means a port where nothing is listening, not a mock.
 
 ## Out of Scope
 
