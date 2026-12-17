@@ -25,7 +25,7 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 - #12: staff roles, their record of changes, and a command that makes the first admin. Built, in review.
 
 ## Next 3
-1. #13: guardian consent. Needs a short spec first.
+1. #13: guardian consent. The spec is in review: `docs/specs/0002-guardian-consent.md`.
 2. #15: import Concepts and Problems. Needs the pilot Concepts.
 3. #16: approve and browse content.
 
