@@ -1,0 +1,443 @@
+# Exported from rotational-motion-question-research.xlsx, sheet 'Coverage plan'.
+# Research data, not part of the content format yet.
+sheet: Coverage plan
+rows:
+- concept_code: PHY.ROT.RIGID_BODY
+  concept: Rigid body and kinds of motion
+  l1_understand: 3
+  l2_apply: 3
+  l3_practise: 4
+  l4_jee_main: 2
+  l5_jee_advanced: 1
+  target_total: 13
+  jee_main_pyqs: 1
+  jee_adv_pyqs: 3
+  problem_types_to_draw_from: P61, P63
+- concept_code: PHY.ROT.ANG_VARIABLES
+  concept: Angular variables as vectors
+  l1_understand: 3
+  l2_apply: 3
+  l3_practise: 4
+  l4_jee_main: 2
+  l5_jee_advanced: 1
+  target_total: 13
+  jee_main_pyqs: 1
+  jee_adv_pyqs: 0
+  problem_types_to_draw_from: P60
+- concept_code: PHY.ROT.ANG_KINEMATICS
+  concept: Rotation with constant angular acceleration
+  l1_understand: 3
+  l2_apply: 3
+  l3_practise: 4
+  l4_jee_main: 2
+  l5_jee_advanced: 1
+  target_total: 13
+  jee_main_pyqs: 2
+  jee_adv_pyqs: 0
+  problem_types_to_draw_from: P01, P02
+- concept_code: PHY.ROT.ANG_KIN_CALCULUS
+  concept: Rotation with variable angular acceleration
+  l1_understand: 3
+  l2_apply: 3
+  l3_practise: 4
+  l4_jee_main: 2
+  l5_jee_advanced: 2
+  target_total: 14
+  jee_main_pyqs: 1
+  jee_adv_pyqs: 0
+  problem_types_to_draw_from: P03
+- concept_code: PHY.ROT.LINEAR_ANGULAR
+  concept: Linking linear and angular motion
+  l1_understand: 3
+  l2_apply: 3
+  l3_practise: 4
+  l4_jee_main: 2
+  l5_jee_advanced: 1
+  target_total: 13
+  jee_main_pyqs: 1
+  jee_adv_pyqs: 3
+  problem_types_to_draw_from: P04, P05
+- concept_code: PHY.ROT.CM_DISCRETE
+  concept: Centre of mass of particle systems
+  l1_understand: 3
+  l2_apply: 3
+  l3_practise: 4
+  l4_jee_main: 2
+  l5_jee_advanced: 1
+  target_total: 13
+  jee_main_pyqs: 0
+  jee_adv_pyqs: 0
+  problem_types_to_draw_from: P06
+- concept_code: PHY.ROT.CM_CONTINUOUS
+  concept: Centre of mass of continuous bodies
+  l1_understand: 3
+  l2_apply: 3
+  l3_practise: 4
+  l4_jee_main: 2
+  l5_jee_advanced: 2
+  target_total: 14
+  jee_main_pyqs: 0
+  jee_adv_pyqs: 0
+  problem_types_to_draw_from: P07
+- concept_code: PHY.ROT.CM_MOTION
+  concept: Motion of the centre of mass
+  l1_understand: 3
+  l2_apply: 3
+  l3_practise: 4
+  l4_jee_main: 2
+  l5_jee_advanced: 1
+  target_total: 13
+  jee_main_pyqs: 0
+  jee_adv_pyqs: 0
+  problem_types_to_draw_from: P08
+- concept_code: PHY.ROT.MOI_POINT
+  concept: Moment of inertia of point masses
+  l1_understand: 3
+  l2_apply: 3
+  l3_practise: 4
+  l4_jee_main: 2
+  l5_jee_advanced: 1
+  target_total: 13
+  jee_main_pyqs: 1
+  jee_adv_pyqs: 0
+  problem_types_to_draw_from: P09
+- concept_code: PHY.ROT.MOI_STANDARD
+  concept: Standard bodies and reshaping
+  l1_understand: 3
+  l2_apply: 3
+  l3_practise: 4
+  l4_jee_main: 6
+  l5_jee_advanced: 1
+  target_total: 17
+  jee_main_pyqs: 11
+  jee_adv_pyqs: 1
+  problem_types_to_draw_from: P10, P15
+- concept_code: PHY.ROT.MOI_INTEGRATION
+  concept: Moment of inertia by integration
+  l1_understand: 3
+  l2_apply: 3
+  l3_practise: 4
+  l4_jee_main: 4
+  l5_jee_advanced: 2
+  target_total: 16
+  jee_main_pyqs: 8
+  jee_adv_pyqs: 1
+  problem_types_to_draw_from: P14, P16
+- concept_code: PHY.ROT.MOI_PARALLEL
+  concept: Parallel axis theorem
+  l1_understand: 3
+  l2_apply: 3
+  l3_practise: 4
+  l4_jee_main: 5
+  l5_jee_advanced: 1
+  target_total: 16
+  jee_main_pyqs: 10
+  jee_adv_pyqs: 3
+  problem_types_to_draw_from: P11, P62
+- concept_code: PHY.ROT.MOI_PERPENDICULAR
+  concept: Perpendicular axis theorem
+  l1_understand: 3
+  l2_apply: 3
+  l3_practise: 4
+  l4_jee_main: 2
+  l5_jee_advanced: 1
+  target_total: 13
+  jee_main_pyqs: 3
+  jee_adv_pyqs: 0
+  problem_types_to_draw_from: P12
+- concept_code: PHY.ROT.MOI_COMPOSITE
+  concept: Composite and cut-out bodies
+  l1_understand: 3
+  l2_apply: 3
+  l3_practise: 4
+  l4_jee_main: 2
+  l5_jee_advanced: 3
+  target_total: 15
+  jee_main_pyqs: 3
+  jee_adv_pyqs: 2
+  problem_types_to_draw_from: P13
+- concept_code: PHY.ROT.RADIUS_GYRATION
+  concept: Radius of gyration
+  l1_understand: 3
+  l2_apply: 3
+  l3_practise: 4
+  l4_jee_main: 2
+  l5_jee_advanced: 1
+  target_total: 13
+  jee_main_pyqs: 0
+  jee_adv_pyqs: 0
+  problem_types_to_draw_from: ''
+- concept_code: PHY.ROT.TORQUE_VECTOR
+  concept: Torque as a cross product
+  l1_understand: 3
+  l2_apply: 3
+  l3_practise: 4
+  l4_jee_main: 3
+  l5_jee_advanced: 1
+  target_total: 14
+  jee_main_pyqs: 6
+  jee_adv_pyqs: 1
+  problem_types_to_draw_from: P17, P19
+- concept_code: PHY.ROT.TORQUE_LEVER
+  concept: Lever arm and line of action
+  l1_understand: 3
+  l2_apply: 3
+  l3_practise: 4
+  l4_jee_main: 2
+  l5_jee_advanced: 1
+  target_total: 13
+  jee_main_pyqs: 1
+  jee_adv_pyqs: 0
+  problem_types_to_draw_from: P18
+- concept_code: PHY.ROT.EQUILIBRIUM
+  concept: Static equilibrium of rigid bodies
+  l1_understand: 3
+  l2_apply: 3
+  l3_practise: 4
+  l4_jee_main: 3
+  l5_jee_advanced: 2
+  target_total: 15
+  jee_main_pyqs: 6
+  jee_adv_pyqs: 1
+  problem_types_to_draw_from: P20, P21, P24
+- concept_code: PHY.ROT.LADDER_FRICTION
+  concept: Ladders and walls with friction
+  l1_understand: 3
+  l2_apply: 3
+  l3_practise: 4
+  l4_jee_main: 2
+  l5_jee_advanced: 4
+  target_total: 16
+  jee_main_pyqs: 1
+  jee_adv_pyqs: 3
+  problem_types_to_draw_from: P22
+- concept_code: PHY.ROT.TOPPLING
+  concept: Toppling versus sliding
+  l1_understand: 1
+  l2_apply: 2
+  l3_practise: 2
+  l4_jee_main: 0
+  l5_jee_advanced: 3
+  target_total: 8
+  jee_main_pyqs: 1
+  jee_adv_pyqs: 1
+  problem_types_to_draw_from: P23
+- concept_code: PHY.ROT.FIXED_AXIS_DYNAMICS
+  concept: τ = Iα about a fixed axis
+  l1_understand: 3
+  l2_apply: 3
+  l3_practise: 4
+  l4_jee_main: 2
+  l5_jee_advanced: 1
+  target_total: 13
+  jee_main_pyqs: 3
+  jee_adv_pyqs: 1
+  problem_types_to_draw_from: P25, P26
+- concept_code: PHY.ROT.PULLEY_SYSTEMS
+  concept: Pulleys and strings with massive wheels
+  l1_understand: 3
+  l2_apply: 3
+  l3_practise: 4
+  l4_jee_main: 3
+  l5_jee_advanced: 2
+  target_total: 15
+  jee_main_pyqs: 5
+  jee_adv_pyqs: 0
+  problem_types_to_draw_from: P27, P28
+- concept_code: PHY.ROT.PIVOTED_BODIES
+  concept: Pivoted and falling bodies
+  l1_understand: 3
+  l2_apply: 3
+  l3_practise: 4
+  l4_jee_main: 3
+  l5_jee_advanced: 2
+  target_total: 15
+  jee_main_pyqs: 5
+  jee_adv_pyqs: 1
+  problem_types_to_draw_from: P29, P30
+- concept_code: PHY.ROT.ROT_WORK_ENERGY
+  concept: Rotational work, energy and power
+  l1_understand: 3
+  l2_apply: 3
+  l3_practise: 4
+  l4_jee_main: 2
+  l5_jee_advanced: 1
+  target_total: 13
+  jee_main_pyqs: 4
+  jee_adv_pyqs: 0
+  problem_types_to_draw_from: P32
+- concept_code: PHY.ROT.FRICTION_TORQUE
+  concept: Distributed friction torque
+  l1_understand: 1
+  l2_apply: 2
+  l3_practise: 2
+  l4_jee_main: 0
+  l5_jee_advanced: 3
+  target_total: 8
+  jee_main_pyqs: 1
+  jee_adv_pyqs: 0
+  problem_types_to_draw_from: P31
+- concept_code: PHY.ROT.ANGMOM_PARTICLE
+  concept: Angular momentum of a particle
+  l1_understand: 3
+  l2_apply: 3
+  l3_practise: 4
+  l4_jee_main: 3
+  l5_jee_advanced: 5
+  target_total: 18
+  jee_main_pyqs: 6
+  jee_adv_pyqs: 4
+  problem_types_to_draw_from: P33, P41
+- concept_code: PHY.ROT.ANGMOM_RIGID
+  concept: Angular momentum of a rigid body
+  l1_understand: 3
+  l2_apply: 3
+  l3_practise: 4
+  l4_jee_main: 2
+  l5_jee_advanced: 3
+  target_total: 15
+  jee_main_pyqs: 4
+  jee_adv_pyqs: 2
+  problem_types_to_draw_from: P34
+- concept_code: PHY.ROT.ANGULAR_IMPULSE
+  concept: Torque as rate of change of L, angular impulse
+  l1_understand: 3
+  l2_apply: 3
+  l3_practise: 4
+  l4_jee_main: 2
+  l5_jee_advanced: 5
+  target_total: 17
+  jee_main_pyqs: 4
+  jee_adv_pyqs: 4
+  problem_types_to_draw_from: P35, P39
+- concept_code: PHY.ROT.ANGMOM_CONSERVATION
+  concept: Conservation of angular momentum
+  l1_understand: 3
+  l2_apply: 3
+  l3_practise: 4
+  l4_jee_main: 2
+  l5_jee_advanced: 5
+  target_total: 17
+  jee_main_pyqs: 4
+  jee_adv_pyqs: 4
+  problem_types_to_draw_from: P36, P40
+- concept_code: PHY.ROT.ROT_COLLISIONS
+  concept: Rotational collisions
+  l1_understand: 3
+  l2_apply: 3
+  l3_practise: 4
+  l4_jee_main: 4
+  l5_jee_advanced: 8
+  target_total: 22
+  jee_main_pyqs: 8
+  jee_adv_pyqs: 8
+  problem_types_to_draw_from: P37, P38
+- concept_code: PHY.ROT.ROLL_KINEMATICS
+  concept: Rolling kinematics
+  l1_understand: 3
+  l2_apply: 3
+  l3_practise: 4
+  l4_jee_main: 2
+  l5_jee_advanced: 5
+  target_total: 17
+  jee_main_pyqs: 2
+  jee_adv_pyqs: 4
+  problem_types_to_draw_from: P42
+- concept_code: PHY.ROT.ROLL_ENERGY
+  concept: Energy in rolling
+  l1_understand: 3
+  l2_apply: 3
+  l3_practise: 4
+  l4_jee_main: 5
+  l5_jee_advanced: 4
+  target_total: 19
+  jee_main_pyqs: 10
+  jee_adv_pyqs: 3
+  problem_types_to_draw_from: P43, P45, P46
+- concept_code: PHY.ROT.ROLL_DYNAMICS
+  concept: Forces in rolling
+  l1_understand: 3
+  l2_apply: 3
+  l3_practise: 4
+  l4_jee_main: 5
+  l5_jee_advanced: 8
+  target_total: 23
+  jee_main_pyqs: 10
+  jee_adv_pyqs: 8
+  problem_types_to_draw_from: P44, P47, P48
+- concept_code: PHY.ROT.ROLL_TRANSITION
+  concept: Sliding to rolling, impulse to start rolling
+  l1_understand: 3
+  l2_apply: 3
+  l3_practise: 4
+  l4_jee_main: 2
+  l5_jee_advanced: 3
+  target_total: 15
+  jee_main_pyqs: 1
+  jee_adv_pyqs: 2
+  problem_types_to_draw_from: P49, P50
+- concept_code: PHY.ROT.ROLL_ANGMOM
+  concept: Angular momentum of rolling bodies
+  l1_understand: 1
+  l2_apply: 2
+  l3_practise: 2
+  l4_jee_main: 0
+  l5_jee_advanced: 3
+  target_total: 8
+  jee_main_pyqs: 1
+  jee_adv_pyqs: 1
+  problem_types_to_draw_from: P51
+- concept_code: PHY.ROT.ROLL_ADVANCED
+  concept: Rolling in complex settings
+  l1_understand: 1
+  l2_apply: 2
+  l3_practise: 2
+  l4_jee_main: 0
+  l5_jee_advanced: 8
+  target_total: 13
+  jee_main_pyqs: 0
+  jee_adv_pyqs: 10
+  problem_types_to_draw_from: P52, P53, P54, P55, P56
+- concept_code: PHY.ROT.ROTATING_FRAME
+  concept: Rotating frames and rotating fluids
+  l1_understand: 1
+  l2_apply: 2
+  l3_practise: 2
+  l4_jee_main: 0
+  l5_jee_advanced: 4
+  target_total: 9
+  jee_main_pyqs: 2
+  jee_adv_pyqs: 2
+  problem_types_to_draw_from: P57, P59
+- concept_code: PHY.ROT.PHYSICAL_PENDULUM
+  concept: Physical and torsional pendulums
+  l1_understand: 3
+  l2_apply: 3
+  l3_practise: 4
+  l4_jee_main: 2
+  l5_jee_advanced: 3
+  target_total: 15
+  jee_main_pyqs: 0
+  jee_adv_pyqs: 2
+  problem_types_to_draw_from: P58
+- concept_code: PHY.ROT.GYROSCOPE
+  concept: Precession and gyroscopes
+  l1_understand: 1
+  l2_apply: 1
+  l3_practise: 1
+  l4_jee_main: 0
+  l5_jee_advanced: 0
+  target_total: 3
+  jee_main_pyqs: 0
+  jee_adv_pyqs: 0
+  problem_types_to_draw_from: ''
+- total_target_bank:
+    l1_understand: 105
+    l2_apply: 110
+    l3_practise: 143
+    l4_jee_main: 88
+    l5_jee_advanced: 104
+    target_total: 550
+    jee_main_pyqs: 127
+    jee_adv_pyqs: 75
+- note: 'How targets were set: L1–L3 give every core concept 10 questions of understanding and practice. L4 rises with how often JEE Main asks the concept (about one per two past questions, at least 2). L5 rises with JEE Advanced frequency (past count + 1, at most 8). Adjust freely.'

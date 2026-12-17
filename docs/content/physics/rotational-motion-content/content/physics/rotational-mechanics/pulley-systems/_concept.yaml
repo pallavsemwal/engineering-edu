@@ -1,0 +1,18 @@
+# Rotational dynamics · Main + Adv
+# A student can: Combine F = ma and τ = Iα with string constraints; tensions differ on each side
+concept: PHY.ROT.PULLEY_SYSTEMS
+name: Pulleys and strings with massive wheels
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.ROT.FIXED_AXIS_DYNAMICS
+- PHY.LOM.NEWTON_LAWS
+misconceptions:
+- code: PULLEY_EQUAL_TENSION
+  label: Takes the tension as equal on both sides of a heavy pulley
+- code: ROT_KE_MISSED
+  label: Leaves out the wheel's rotational kinetic energy
+review:
+  status: draft
+  author: ''
+  reviewer: ''

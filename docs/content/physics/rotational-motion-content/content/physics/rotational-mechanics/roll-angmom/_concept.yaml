@@ -1,0 +1,18 @@
+# Rolling · Adv
+# A student can: L about contact point or a ground point; conserving L about the contact point
+concept: PHY.ROT.ROLL_ANGMOM
+name: Angular momentum of rolling bodies
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.ROT.ROLL_KINEMATICS
+- PHY.ROT.ANGMOM_RIGID
+misconceptions:
+- code: SPIN_ONLY
+  label: Leaves out the orbital term of a moving, spinning body
+- code: CONTACT_L_NOT_CONSERVED
+  label: Does not see that angular momentum about the contact point is conserved while slipping
+review:
+  status: draft
+  author: ''
+  reviewer: ''

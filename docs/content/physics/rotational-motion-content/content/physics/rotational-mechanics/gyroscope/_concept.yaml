@@ -1,0 +1,17 @@
+# Extensions · Enrichment
+# A student can: Precession rate Ω = τ/L; enrichment only, outside the JEE syllabus
+concept: PHY.ROT.GYROSCOPE
+name: Precession and gyroscopes
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.ROT.ANGMOM_RIGID
+misconceptions:
+- code: GYRO_FALLS
+  label: Expects a spinning gyroscope to fall instead of precess
+- code: PRECESSION_DIRECTION
+  label: Gets the direction of precession wrong
+review:
+  status: draft
+  author: ''
+  reviewer: ''

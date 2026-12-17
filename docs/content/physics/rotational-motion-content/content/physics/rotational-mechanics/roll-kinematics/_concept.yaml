@@ -1,0 +1,18 @@
+# Rolling · Main + Adv
+# A student can: v = Rω; velocity of any point; instantaneous axis; path of rim points
+concept: PHY.ROT.ROLL_KINEMATICS
+name: Rolling kinematics
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.ROT.LINEAR_ANGULAR
+- PHY.ROT.RIGID_BODY
+misconceptions:
+- code: ROLL_CONTACT_MOVING
+  label: Thinks the contact point moves at the speed of the centre
+- code: ROLL_ALL_POINTS_SAME_SPEED
+  label: Thinks all points of a rolling wheel move at the centre's speed
+review:
+  status: draft
+  author: ''
+  reviewer: ''

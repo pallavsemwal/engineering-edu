@@ -7,7 +7,7 @@ Start with [CLAUDE.md](CLAUDE.md) and [docs/progress/STATUS.md](docs/progress/ST
 | Folder | What |
 |--------|------|
 | `backend/` | FastAPI API (Python 3.12, uv) |
-| `frontend/` | React + TypeScript + Vite |
+| `frontend/` | Internal approver screen (React + TypeScript + Vite) |
 | `pipelines/` | Offline jobs (IRT calibration, content import) |
 | `infra/` | docker-compose for local Postgres + Redis |
 | `docs/` | Specs, ADRs, architecture, compliance, status |

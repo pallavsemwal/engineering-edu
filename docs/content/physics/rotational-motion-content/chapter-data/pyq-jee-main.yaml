@@ -1,0 +1,1401 @@
+# Exported from rotational-motion-question-research.xlsx, sheet 'PYQ JEE Main'.
+# Research data, not part of the content format yet.
+sheet: PYQ JEE Main
+rows:
+- number: 1
+  exam: JEE Main
+  year: 2026
+  session: 8 Apr evening
+  format: ''
+  question_paraphrased: 'Solid cylinder sliding on rough plane: time until it starts rolling'
+  problem_type_id: P49
+  problem_type: Sliding turns into rolling
+  concept_code: PHY.ROT.ROLL_TRANSITION
+  level: L4 JEE Main
+  note: ''
+- number: 2
+  exam: JEE Main
+  year: 2026
+  session: 6 Apr evening
+  format: ''
+  question_paraphrased: 'Solid sphere and spherical shell pushed at the top with equal force: ratio of accelerations'
+  problem_type_id: P48
+  problem_type: Applied force on a rolling body
+  concept_code: PHY.ROT.ROLL_DYNAMICS
+  level: L4 JEE Main
+  note: ''
+- number: 3
+  exam: JEE Main
+  year: 2026
+  session: 6 Apr morning
+  format: ''
+  question_paraphrased: 'Sphere at 1200 rpm stopped by constant torque in 10 s: torque and rotations'
+  problem_type_id: P25
+  problem_type: Constant torque spin-up or braking
+  concept_code: PHY.ROT.FIXED_AXIS_DYNAMICS
+  level: L4 JEE Main
+  note: ''
+- number: 4
+  exam: JEE Main
+  year: 2026
+  session: 5 Apr evening
+  format: ''
+  question_paraphrased: 'Wheel from rest: ratio of angle in first 2 s to next 2 s'
+  problem_type_id: P02
+  problem_type: Angle in the nth second, ratio of angles
+  concept_code: PHY.ROT.ANG_KINEMATICS
+  level: L4 JEE Main
+  note: ''
+- number: 5
+  exam: JEE Main
+  year: 2026
+  session: 5 Apr evening
+  format: ''
+  question_paraphrased: 'Uniform body rolls up a curved path: identify it from max height'
+  problem_type_id: P45
+  problem_type: Rolling up an incline or curve
+  concept_code: PHY.ROT.ROLL_ENERGY
+  level: L4 JEE Main
+  note: ''
+- number: 6
+  exam: JEE Main
+  year: 2026
+  session: 4 Apr morning
+  format: ''
+  question_paraphrased: 'Solid sphere split and reshaped into sphere and disc: ratio of MOIs'
+  problem_type_id: P15
+  problem_type: Reshape, melt, cut and rejoin, scaling
+  concept_code: PHY.ROT.MOI_STANDARD
+  level: L4 JEE Main
+  note: ''
+- number: 7
+  exam: JEE Main
+  year: 2026
+  session: 2 Apr morning
+  format: ''
+  question_paraphrased: '0.1 kg object''s position vs time: check momentum, force, L and torque'
+  problem_type_id: P35
+  problem_type: τ = dL/dt from motion data
+  concept_code: PHY.ROT.ANGULAR_IMPULSE
+  level: L4 JEE Main
+  note: ''
+- number: 8
+  exam: JEE Main
+  year: 2026
+  session: 28 Jan evening
+  format: ''
+  question_paraphrased: Which vector does not flip when the position vector changes sign
+  problem_type_id: P60
+  problem_type: Vector nature of rotation
+  concept_code: PHY.ROT.ANG_VARIABLES
+  level: L4 JEE Main
+  note: ''
+- number: 9
+  exam: JEE Main
+  year: 2026
+  session: 28 Jan morning
+  format: ''
+  question_paraphrased: 'Two discs on a rod with applied torque: angular acceleration'
+  problem_type_id: P26
+  problem_type: Several forces on a rotating body
+  concept_code: PHY.ROT.FIXED_AXIS_DYNAMICS
+  level: L4 JEE Main
+  note: ''
+- number: 10
+  exam: JEE Main
+  year: 2026
+  session: 24 Jan evening
+  format: ''
+  question_paraphrased: 'Rod pivoted at a height falls to horizontal: ω when it hits the table'
+  problem_type_id: P29
+  problem_type: Pivoted rod or body released
+  concept_code: PHY.ROT.PIVOTED_BODIES
+  level: L4 JEE Main
+  note: ''
+- number: 11
+  exam: JEE Main
+  year: 2026
+  session: 24 Jan morning
+  format: ''
+  question_paraphrased: 'Masses over a pulley: find pulley''s rotational inertia from observed fall'
+  problem_type_id: P27
+  problem_type: Atwood and table-pulley systems with massive pulley
+  concept_code: PHY.ROT.PULLEY_SYSTEMS
+  level: L4 JEE Main
+  note: ''
+- number: 12
+  exam: JEE Main
+  year: 2026
+  session: 23 Jan morning
+  format: ''
+  question_paraphrased: 'Two masses on a rigid rod: ω from given angular momentum'
+  problem_type_id: P34
+  problem_type: L of rigid bodies and assemblies
+  concept_code: PHY.ROT.ANGMOM_RIGID
+  level: L4 JEE Main
+  note: ''
+- number: 13
+  exam: JEE Main
+  year: 2026
+  session: 23 Jan morning
+  format: ''
+  question_paraphrased: MOI of a square frame of four cylinders about a midpoint axis
+  problem_type_id: P11
+  problem_type: Parallel axis on shifted axes
+  concept_code: PHY.ROT.MOI_PARALLEL
+  level: L4 JEE Main
+  note: ''
+- number: 14
+  exam: JEE Main
+  year: 2026
+  session: 22 Jan evening
+  format: ''
+  question_paraphrased: 'Bar struck by two masses moving oppositely: ratio of resulting ω'
+  problem_type_id: P38
+  problem_type: Particle hits a pivoted rod or disc
+  concept_code: PHY.ROT.ROT_COLLISIONS
+  level: L4 JEE Main
+  note: ''
+- number: 15
+  exam: JEE Main
+  year: 2026
+  session: 22 Jan morning
+  format: ''
+  question_paraphrased: 'Rotating closed gas tube: pressure ratio at the two ends'
+  problem_type_id: P59
+  problem_type: Rotating fluids
+  concept_code: PHY.ROT.ROTATING_FRAME
+  level: L4 JEE Main
+  note: ''
+- number: 16
+  exam: JEE Main
+  year: 2026
+  session: 22 Jan morning
+  format: ''
+  question_paraphrased: 'Two touching spheres: MOI about common tangent'
+  problem_type_id: P11
+  problem_type: Parallel axis on shifted axes
+  concept_code: PHY.ROT.MOI_PARALLEL
+  level: L4 JEE Main
+  note: ''
+- number: 17
+  exam: JEE Main
+  year: 2026
+  session: 21 Jan evening
+  format: ''
+  question_paraphrased: 'Cars on parallel tracks: angular momentum of A about B'
+  problem_type_id: P33
+  problem_type: L of a particle about a point
+  concept_code: PHY.ROT.ANGMOM_PARTICLE
+  level: L4 JEE Main
+  note: ''
+- number: 18
+  exam: JEE Main
+  year: 2026
+  session: 21 Jan evening
+  format: ''
+  question_paraphrased: 'Pulley made of rim and rods with two blocks: acceleration'
+  problem_type_id: P27
+  problem_type: Atwood and table-pulley systems with massive pulley
+  concept_code: PHY.ROT.PULLEY_SYSTEMS
+  level: L4 JEE Main
+  note: ''
+- number: 19
+  exam: JEE Main
+  year: 2026
+  session: 21 Jan morning
+  format: ''
+  question_paraphrased: 'Uniform rod on two strings: tension just after one is cut'
+  problem_type_id: P30
+  problem_type: Instant after a string is cut
+  concept_code: PHY.ROT.PIVOTED_BODIES
+  level: L4 JEE Main
+  note: ''
+- number: 20
+  exam: JEE Main
+  year: 2025
+  session: 8 Apr evening
+  format: ''
+  question_paraphrased: 'Rod bent into a ring: MOI about a diameter'
+  problem_type_id: P15
+  problem_type: Reshape, melt, cut and rejoin, scaling
+  concept_code: PHY.ROT.MOI_STANDARD
+  level: L4 JEE Main
+  note: ''
+- number: 21
+  exam: JEE Main
+  year: 2025
+  session: 4 Apr evening
+  format: ''
+  question_paraphrased: 'Rolling wheel: speed of top point vs rim point at centre height'
+  problem_type_id: P42
+  problem_type: Velocities of points on a rolling wheel
+  concept_code: PHY.ROT.ROLL_KINEMATICS
+  level: L4 JEE Main
+  note: ''
+- number: 22
+  exam: JEE Main
+  year: 2025
+  session: 4 Apr morning
+  format: ''
+  question_paraphrased: Which expressions give torque
+  problem_type_id: P17
+  problem_type: Torque from vectors
+  concept_code: PHY.ROT.TORQUE_VECTOR
+  level: L4 JEE Main
+  note: ''
+- number: 23
+  exam: JEE Main
+  year: 2025
+  session: 4 Apr morning
+  format: ''
+  question_paraphrased: Directions of L and p relative to force
+  problem_type_id: P35
+  problem_type: τ = dL/dt from motion data
+  concept_code: PHY.ROT.ANGULAR_IMPULSE
+  level: L4 JEE Main
+  note: ''
+- number: 24
+  exam: JEE Main
+  year: 2025
+  session: 3 Apr morning
+  format: ''
+  question_paraphrased: '49 N at the top of a 20 kg rolling sphere: acceleration of centre'
+  problem_type_id: P48
+  problem_type: Applied force on a rolling body
+  concept_code: PHY.ROT.ROLL_DYNAMICS
+  level: L4 JEE Main
+  note: ''
+- number: 25
+  exam: JEE Main
+  year: 2025
+  session: 2 Apr evening
+  format: ''
+  question_paraphrased: MOI of a ring about a tangent in its plane
+  problem_type_id: P11
+  problem_type: Parallel axis on shifted axes
+  concept_code: PHY.ROT.MOI_PARALLEL
+  level: L4 JEE Main
+  note: ''
+- number: 26
+  exam: JEE Main
+  year: 2025
+  session: 2 Apr morning
+  format: ''
+  question_paraphrased: 'Rod cut and joined into a cross: MOI'
+  problem_type_id: P15
+  problem_type: Reshape, melt, cut and rejoin, scaling
+  concept_code: PHY.ROT.MOI_STANDARD
+  level: L4 JEE Main
+  note: ''
+- number: 27
+  exam: JEE Main
+  year: 2025
+  session: 2 Apr morning
+  format: ''
+  question_paraphrased: 'Pivoted square lamina in equilibrium: find F'
+  problem_type_id: P20
+  problem_type: Beams, metre rules and levers
+  concept_code: PHY.ROT.EQUILIBRIUM
+  level: L4 JEE Main
+  note: ''
+- number: 28
+  exam: JEE Main
+  year: 2025
+  session: 2 Apr morning
+  format: ''
+  question_paraphrased: 'Cord pulled on a wheel: ω after 1 m unwinds'
+  problem_type_id: P32
+  problem_type: Work, KE and power in rotation
+  concept_code: PHY.ROT.ROT_WORK_ENERGY
+  level: L4 JEE Main
+  note: ''
+- number: 29
+  exam: JEE Main
+  year: 2025
+  session: 29 Jan evening
+  format: ''
+  question_paraphrased: 'Three gravitating masses on a triangle: angular momentum at collision'
+  problem_type_id: P41
+  problem_type: Central forces and orbits
+  concept_code: PHY.ROT.ANGMOM_PARTICLE
+  level: L4 JEE Main
+  note: ''
+- number: 30
+  exam: JEE Main
+  year: 2025
+  session: 28 Jan evening
+  format: ''
+  question_paraphrased: 'Rod balanced with masses: mass needed at 90 cm mark'
+  problem_type_id: P20
+  problem_type: Beams, metre rules and levers
+  concept_code: PHY.ROT.EQUILIBRIUM
+  level: L4 JEE Main
+  note: ''
+- number: 31
+  exam: JEE Main
+  year: 2025
+  session: 24 Jan evening
+  format: ''
+  question_paraphrased: 'Solid vs hollow sphere rolling down incline: ratio of times'
+  problem_type_id: P44
+  problem_type: Rolling race down an incline
+  concept_code: PHY.ROT.ROLL_DYNAMICS
+  level: L4 JEE Main
+  note: ''
+- number: 32
+  exam: JEE Main
+  year: 2025
+  session: 24 Jan evening
+  format: ''
+  question_paraphrased: 'Rolling solid sphere: translational to rotational KE ratio'
+  problem_type_id: P43
+  problem_type: Splitting KE in rolling
+  concept_code: PHY.ROT.ROLL_ENERGY
+  level: L4 JEE Main
+  note: ''
+- number: 33
+  exam: JEE Main
+  year: 2025
+  session: 24 Jan morning
+  format: ''
+  question_paraphrased: 'Projectile: angular momentum about origin at max height'
+  problem_type_id: P33
+  problem_type: L of a particle about a point
+  concept_code: PHY.ROT.ANGMOM_PARTICLE
+  level: L4 JEE Main
+  note: ''
+- number: 34
+  exam: JEE Main
+  year: 2025
+  session: 24 Jan morning
+  format: ''
+  question_paraphrased: 'Solid cylinder rolling down rough incline: acceleration'
+  problem_type_id: P44
+  problem_type: Rolling race down an incline
+  concept_code: PHY.ROT.ROLL_DYNAMICS
+  level: L4 JEE Main
+  note: ''
+- number: 35
+  exam: JEE Main
+  year: 2025
+  session: 23 Jan evening
+  format: ''
+  question_paraphrased: 'Disc with angle-dependent torque: power at an instant'
+  problem_type_id: P32
+  problem_type: Work, KE and power in rotation
+  concept_code: PHY.ROT.ROT_WORK_ENERGY
+  level: L4 JEE Main
+  note: ''
+- number: 36
+  exam: JEE Main
+  year: 2025
+  session: 23 Jan morning
+  format: ''
+  question_paraphrased: 'Solid sphere on two incline angles: ratio of bottom speeds'
+  problem_type_id: P44
+  problem_type: Rolling race down an incline
+  concept_code: PHY.ROT.ROLL_DYNAMICS
+  level: L4 JEE Main
+  note: ''
+- number: 37
+  exam: JEE Main
+  year: 2025
+  session: 22 Jan evening
+  format: ''
+  question_paraphrased: Torque about origin from given force and position
+  problem_type_id: P17
+  problem_type: Torque from vectors
+  concept_code: PHY.ROT.TORQUE_VECTOR
+  level: L4 JEE Main
+  note: ''
+- number: 38
+  exam: JEE Main
+  year: 2025
+  session: 22 Jan morning
+  format: ''
+  question_paraphrased: 'Disc with a small disc removed: MOI of remainder'
+  problem_type_id: P13
+  problem_type: Composite and cut-out bodies
+  concept_code: PHY.ROT.MOI_COMPOSITE
+  level: L4 JEE Main
+  note: ''
+- number: 39
+  exam: JEE Main
+  year: 2024
+  session: 9 Apr morning
+  format: ''
+  question_paraphrased: 'Iron bar with one end on ground: weight felt on shoulder'
+  problem_type_id: P24
+  problem_type: Carrying a bar or plank
+  concept_code: PHY.ROT.EQUILIBRIUM
+  level: L4 JEE Main
+  note: ''
+- number: 40
+  exam: JEE Main
+  year: 2024
+  session: 8 Apr evening
+  format: ''
+  question_paraphrased: 'Disc placed on a spinning disc: new ω'
+  problem_type_id: P37
+  problem_type: Coupled discs
+  concept_code: PHY.ROT.ROT_COLLISIONS
+  level: L4 JEE Main
+  note: ''
+- number: 41
+  exam: JEE Main
+  year: 2024
+  session: 5 Apr morning
+  format: ''
+  question_paraphrased: 'Radii of gyration: hollow sphere vs solid cylinder'
+  problem_type_id: P10
+  problem_type: Recall and compare standard I and k
+  concept_code: PHY.ROT.MOI_STANDARD
+  level: L4 JEE Main
+  note: ''
+- number: 42
+  exam: JEE Main
+  year: 2024
+  session: 1 Feb evening
+  format: ''
+  question_paraphrased: 'Rolling disc moves up a smooth incline: max height'
+  problem_type_id: P46
+  problem_type: Rough then smooth surfaces
+  concept_code: PHY.ROT.ROLL_ENERGY
+  level: L4 JEE Main
+  note: ''
+- number: 43
+  exam: JEE Main
+  year: 2024
+  session: 30 Jan morning
+  format: ''
+  question_paraphrased: 'Projectile: angular momentum about launch point at max height'
+  problem_type_id: P33
+  problem_type: L of a particle about a point
+  concept_code: PHY.ROT.ANGMOM_PARTICLE
+  level: L4 JEE Main
+  note: ''
+- number: 44
+  exam: JEE Main
+  year: 2024
+  session: 27 Jan evening
+  format: ''
+  question_paraphrased: 'Iron bar on ground and shoulder: force by the man'
+  problem_type_id: P24
+  problem_type: Carrying a bar or plank
+  concept_code: PHY.ROT.EQUILIBRIUM
+  level: L4 JEE Main
+  note: ''
+- number: 45
+  exam: JEE Main
+  year: 2023
+  session: 13 Apr morning
+  format: ''
+  question_paraphrased: 'Rolling disc: displacement of top point after half rotation'
+  problem_type_id: P42
+  problem_type: Velocities of points on a rolling wheel
+  concept_code: PHY.ROT.ROLL_KINEMATICS
+  level: L4 JEE Main
+  note: ''
+- number: 46
+  exam: JEE Main
+  year: 2023
+  session: 10 Apr evening
+  format: Assertion–reason
+  question_paraphrased: Fan keeps rotating after switch-off
+  problem_type_id: P61
+  problem_type: Concept statements and assertion–reason
+  concept_code: PHY.ROT.RIGID_BODY
+  level: L4 JEE Main
+  note: ''
+- number: 47
+  exam: JEE Main
+  year: 2023
+  session: 25 Jan morning
+  format: ''
+  question_paraphrased: 'Load on rod hinged at wall, held by cable: tension'
+  problem_type_id: P21
+  problem_type: Hinged beams with ropes and cables
+  concept_code: PHY.ROT.EQUILIBRIUM
+  level: L4 JEE Main
+  note: ''
+- number: 48
+  exam: JEE Main
+  year: 2022
+  session: 29 Jul evening
+  format: ''
+  question_paraphrased: 'Torque of a force about origin: find unknown component'
+  problem_type_id: P17
+  problem_type: Torque from vectors
+  concept_code: PHY.ROT.TORQUE_VECTOR
+  level: L4 JEE Main
+  note: ''
+- number: 49
+  exam: JEE Main
+  year: 2022
+  session: 25 Jul morning
+  format: ''
+  question_paraphrased: 'Solid cylinder vs solid sphere rolling down incline: velocity ratio'
+  problem_type_id: P44
+  problem_type: Rolling race down an incline
+  concept_code: PHY.ROT.ROLL_DYNAMICS
+  level: L4 JEE Main
+  note: ''
+- number: 50
+  exam: JEE Main
+  year: 2022
+  session: 29 Jun morning
+  format: ''
+  question_paraphrased: 'Rolling spherical shell: angular momentum about O'
+  problem_type_id: P51
+  problem_type: L of a rolling body about a point
+  concept_code: PHY.ROT.ROLL_ANGMOM
+  level: L4 JEE Main
+  note: ''
+- number: 51
+  exam: JEE Main
+  year: 2022
+  session: 28 Jun evening
+  format: ''
+  question_paraphrased: 'α given as function of time: angular position'
+  problem_type_id: P03
+  problem_type: α as a function of t, ω or θ
+  concept_code: PHY.ROT.ANG_KIN_CALCULUS
+  level: L4 JEE Main
+  note: ''
+- number: 52
+  exam: JEE Main
+  year: 2022
+  session: 28 Jun evening
+  format: ''
+  question_paraphrased: 'Ladder on frictionless wall: ratio of floor and wall reactions'
+  problem_type_id: P22
+  problem_type: Ladders and sticks against walls
+  concept_code: PHY.ROT.LADDER_FRICTION
+  level: L4 JEE Main
+  note: ''
+- number: 53
+  exam: JEE Main
+  year: 2022
+  session: 28 Jun morning
+  format: Match the list
+  question_paraphrased: Match MOIs of sphere, hollow sphere, ring, disc
+  problem_type_id: P10
+  problem_type: Recall and compare standard I and k
+  concept_code: PHY.ROT.MOI_STANDARD
+  level: L4 JEE Main
+  note: ''
+- number: 54
+  exam: JEE Main
+  year: 2022
+  session: 26 Jun evening
+  format: ''
+  question_paraphrased: Rotational to total KE ratio for a rolling ball
+  problem_type_id: P43
+  problem_type: Splitting KE in rolling
+  concept_code: PHY.ROT.ROLL_ENERGY
+  level: L4 JEE Main
+  note: ''
+- number: 55
+  exam: JEE Main
+  year: 2022
+  session: 26 Jun morning
+  format: ''
+  question_paraphrased: 'Ring with two masses added at diameter ends: new ω'
+  problem_type_id: P36
+  problem_type: Changing moment of inertia
+  concept_code: PHY.ROT.ANGMOM_CONSERVATION
+  level: L4 JEE Main
+  note: ''
+- number: 56
+  exam: JEE Main
+  year: 2022
+  session: 25 Jun morning
+  format: ''
+  question_paraphrased: Torque about origin from force and position
+  problem_type_id: P17
+  problem_type: Torque from vectors
+  concept_code: PHY.ROT.TORQUE_VECTOR
+  level: L4 JEE Main
+  note: ''
+- number: 57
+  exam: JEE Main
+  year: 2022
+  session: 24 Jun evening
+  format: ''
+  question_paraphrased: 'Flywheel: angle in second second given first second'
+  problem_type_id: P02
+  problem_type: Angle in the nth second, ratio of angles
+  concept_code: PHY.ROT.ANG_KINEMATICS
+  level: L4 JEE Main
+  note: ''
+- number: 58
+  exam: JEE Main
+  year: 2021
+  session: 31 Aug evening
+  format: ''
+  question_paraphrased: 'Two spheres on a rod: MOI about perpendicular axis through midpoint'
+  problem_type_id: P11
+  problem_type: Parallel axis on shifted axes
+  concept_code: PHY.ROT.MOI_PARALLEL
+  level: L4 JEE Main
+  note: ''
+- number: 59
+  exam: JEE Main
+  year: 2021
+  session: 31 Aug morning
+  format: ''
+  question_paraphrased: Angular momentum in uniform circular motion
+  problem_type_id: P33
+  problem_type: L of a particle about a point
+  concept_code: PHY.ROT.ANGMOM_PARTICLE
+  level: L4 JEE Main
+  note: ''
+- number: 60
+  exam: JEE Main
+  year: 2021
+  session: 27 Aug evening
+  format: ''
+  question_paraphrased: 'Two coupled discs with different spins: KE loss'
+  problem_type_id: P37
+  problem_type: Coupled discs
+  concept_code: PHY.ROT.ROT_COLLISIONS
+  level: L4 JEE Main
+  note: ''
+- number: 61
+  exam: JEE Main
+  year: 2021
+  session: 27 Aug morning
+  format: ''
+  question_paraphrased: 'Square plate: MOI about corner axis'
+  problem_type_id: P12
+  problem_type: Perpendicular axis on flat bodies
+  concept_code: PHY.ROT.MOI_PERPENDICULAR
+  level: L4 JEE Main
+  note: ''
+- number: 62
+  exam: JEE Main
+  year: 2021
+  session: 26 Aug evening
+  format: ''
+  question_paraphrased: 'Cylinder''s MOI about a given axis: find density'
+  problem_type_id: P11
+  problem_type: Parallel axis on shifted axes
+  concept_code: PHY.ROT.MOI_PARALLEL
+  level: L4 JEE Main
+  note: ''
+- number: 63
+  exam: JEE Main
+  year: 2021
+  session: 27 Jul morning
+  format: Match the list
+  question_paraphrased: Match rod MOIs for axes, lengths, masses
+  problem_type_id: P10
+  problem_type: Recall and compare standard I and k
+  concept_code: PHY.ROT.MOI_STANDARD
+  level: L4 JEE Main
+  note: ''
+- number: 64
+  exam: JEE Main
+  year: 2021
+  session: 27 Jul morning
+  format: ''
+  question_paraphrased: 'Ratio of disc MOIs: perpendicular axis vs diameter'
+  problem_type_id: P12
+  problem_type: Perpendicular axis on flat bodies
+  concept_code: PHY.ROT.MOI_PERPENDICULAR
+  level: L4 JEE Main
+  note: ''
+- number: 65
+  exam: JEE Main
+  year: 2021
+  session: 25 Jul morning
+  format: Assertion–reason
+  question_paraphrased: Radii of gyration of a disc
+  problem_type_id: P10
+  problem_type: Recall and compare standard I and k
+  concept_code: PHY.ROT.MOI_STANDARD
+  level: L4 JEE Main
+  note: ''
+- number: 66
+  exam: JEE Main
+  year: 2021
+  session: 22 Jul evening
+  format: ''
+  question_paraphrased: 'Ring, cylinder, sphere rolling down incline: correct statement'
+  problem_type_id: P44
+  problem_type: Rolling race down an incline
+  concept_code: PHY.ROT.ROLL_DYNAMICS
+  level: L4 JEE Main
+  note: ''
+- number: 67
+  exam: JEE Main
+  year: 2021
+  session: 20 Jul evening
+  format: ''
+  question_paraphrased: 'Body whose rotational KE is 50% of translational KE: identify'
+  problem_type_id: P43
+  problem_type: Splitting KE in rolling
+  concept_code: PHY.ROT.ROLL_ENERGY
+  level: L4 JEE Main
+  note: ''
+- number: 68
+  exam: JEE Main
+  year: 2021
+  session: 18 Mar evening
+  format: ''
+  question_paraphrased: 'Wire bent into semicircle: MOI about perpendicular axis'
+  problem_type_id: P14
+  problem_type: I by integration, variable density
+  concept_code: PHY.ROT.MOI_INTEGRATION
+  level: L4 JEE Main
+  note: ''
+- number: 69
+  exam: JEE Main
+  year: 2021
+  session: 18 Mar evening
+  format: ''
+  question_paraphrased: 'String-wrapped cylinder on rough incline: friction force'
+  problem_type_id: P48
+  problem_type: Applied force on a rolling body
+  concept_code: PHY.ROT.ROLL_DYNAMICS
+  level: L4 JEE Main
+  note: ''
+- number: 70
+  exam: JEE Main
+  year: 2021
+  session: 18 Mar morning
+  format: ''
+  question_paraphrased: 'Ring with two particles at diameter ends: new angular speed'
+  problem_type_id: P36
+  problem_type: Changing moment of inertia
+  concept_code: PHY.ROT.ANGMOM_CONSERVATION
+  level: L4 JEE Main
+  note: ''
+- number: 71
+  exam: JEE Main
+  year: 2021
+  session: 17 Mar evening
+  format: ''
+  question_paraphrased: 'Sphere rolling up incline: time to return'
+  problem_type_id: P45
+  problem_type: Rolling up an incline or curve
+  concept_code: PHY.ROT.ROLL_ENERGY
+  level: L4 JEE Main
+  note: ''
+- number: 72
+  exam: JEE Main
+  year: 2021
+  session: 17 Mar evening
+  format: ''
+  question_paraphrased: 'Triangular plate with force at P: torque about O and Q'
+  problem_type_id: P18
+  problem_type: Torque about different points
+  concept_code: PHY.ROT.TORQUE_LEVER
+  level: L4 JEE Main
+  note: ''
+- number: 73
+  exam: JEE Main
+  year: 2021
+  session: 17 Mar morning
+  format: ''
+  question_paraphrased: 'Mass on rotating massless rod: L about A and B'
+  problem_type_id: P34
+  problem_type: L of rigid bodies and assemblies
+  concept_code: PHY.ROT.ANGMOM_RIGID
+  level: L4 JEE Main
+  note: ''
+- number: 74
+  exam: JEE Main
+  year: 2021
+  session: 16 Mar morning
+  format: ''
+  question_paraphrased: 'Four masses at square corners: MOI about axis through A parallel to DB'
+  problem_type_id: P09
+  problem_type: I of particle arrangements
+  concept_code: PHY.ROT.MOI_POINT
+  level: L4 JEE Main
+  note: ''
+- number: 75
+  exam: JEE Main
+  year: 2021
+  session: 26 Feb evening
+  format: ''
+  question_paraphrased: 'Weight falling from cord on wheel: ω² after falling h'
+  problem_type_id: P28
+  problem_type: Mass falling from string wound on a wheel
+  concept_code: PHY.ROT.PULLEY_SYSTEMS
+  level: L4 JEE Main
+  note: ''
+- number: 76
+  exam: JEE Main
+  year: 2021
+  session: 26 Feb morning
+  format: ''
+  question_paraphrased: 'Four spheres at square corners: MOI about a side'
+  problem_type_id: P11
+  problem_type: Parallel axis on shifted axes
+  concept_code: PHY.ROT.MOI_PARALLEL
+  level: L4 JEE Main
+  note: ''
+- number: 77
+  exam: JEE Main
+  year: 2021
+  session: 25 Feb evening
+  format: ''
+  question_paraphrased: 'Rolling sphere enters incline: distance up'
+  problem_type_id: P45
+  problem_type: Rolling up an incline or curve
+  concept_code: PHY.ROT.ROLL_ENERGY
+  level: L4 JEE Main
+  note: ''
+- number: 78
+  exam: JEE Main
+  year: 2021
+  session: 24 Feb morning
+  format: ''
+  question_paraphrased: Compare MOIs of ring, disc, cylinder, sphere
+  problem_type_id: P10
+  problem_type: Recall and compare standard I and k
+  concept_code: PHY.ROT.MOI_STANDARD
+  level: L4 JEE Main
+  note: ''
+- number: 79
+  exam: JEE Main
+  year: 2020
+  session: 6 Sep evening
+  format: ''
+  question_paraphrased: 'Rod with varying linear density: MOI about end'
+  problem_type_id: P14
+  problem_type: I by integration, variable density
+  concept_code: PHY.ROT.MOI_INTEGRATION
+  level: L4 JEE Main
+  note: ''
+- number: 80
+  exam: JEE Main
+  year: 2020
+  session: 6 Sep morning
+  format: ''
+  question_paraphrased: 'Masses on a square rotating about corner axis: L'
+  problem_type_id: P34
+  problem_type: L of rigid bodies and assemblies
+  concept_code: PHY.ROT.ANGMOM_RIGID
+  level: L4 JEE Main
+  note: ''
+- number: 81
+  exam: JEE Main
+  year: 2020
+  session: 6 Sep morning
+  format: ''
+  question_paraphrased: 'Hollow cone: MOI about its axis'
+  problem_type_id: P14
+  problem_type: I by integration, variable density
+  concept_code: PHY.ROT.MOI_INTEGRATION
+  level: L4 JEE Main
+  note: ''
+- number: 82
+  exam: JEE Main
+  year: 2020
+  session: 5 Sep morning
+  format: ''
+  question_paraphrased: 'Wheel coupled to another on same shaft: fractional KE loss'
+  problem_type_id: P37
+  problem_type: Coupled discs
+  concept_code: PHY.ROT.ROT_COLLISIONS
+  level: L4 JEE Main
+  note: ''
+- number: 83
+  exam: JEE Main
+  year: 2020
+  session: 4 Sep evening
+  format: ''
+  question_paraphrased: 'Discs of same thickness, different radii: MOI scaling'
+  problem_type_id: P15
+  problem_type: Reshape, melt, cut and rejoin, scaling
+  concept_code: PHY.ROT.MOI_STANDARD
+  level: L4 JEE Main
+  note: ''
+- number: 84
+  exam: JEE Main
+  year: 2020
+  session: 4 Sep evening
+  format: ''
+  question_paraphrased: 'Rectangular sheet: MOI about centre vs corner'
+  problem_type_id: P12
+  problem_type: Perpendicular axis on flat bodies
+  concept_code: PHY.ROT.MOI_PERPENDICULAR
+  level: L4 JEE Main
+  note: ''
+- number: 85
+  exam: JEE Main
+  year: 2020
+  session: 3 Sep evening
+  format: ''
+  question_paraphrased: 'Rod pivoted on rotating shaft: torque equals dL/dt'
+  problem_type_id: P34
+  problem_type: L of rigid bodies and assemblies
+  concept_code: PHY.ROT.ANGMOM_RIGID
+  level: L4 JEE Main
+  note: ''
+- number: 86
+  exam: JEE Main
+  year: 2020
+  session: 3 Sep morning
+  format: ''
+  question_paraphrased: 'Cylinder of fixed mass: L/R for least MOI'
+  problem_type_id: P16
+  problem_type: Optimise I
+  concept_code: PHY.ROT.MOI_INTEGRATION
+  level: L4 JEE Main
+  note: ''
+- number: 87
+  exam: JEE Main
+  year: 2020
+  session: 3 Sep morning
+  format: ''
+  question_paraphrased: 'Block sticks to pivoted rod: swing angle'
+  problem_type_id: P38
+  problem_type: Particle hits a pivoted rod or disc
+  concept_code: PHY.ROT.ROT_COLLISIONS
+  level: L4 JEE Main
+  note: ''
+- number: 88
+  exam: JEE Main
+  year: 2020
+  session: 2 Sep evening
+  format: ''
+  question_paraphrased: 'Two discs stuck together: KE of combined system'
+  problem_type_id: P37
+  problem_type: Coupled discs
+  concept_code: PHY.ROT.ROT_COLLISIONS
+  level: L4 JEE Main
+  note: ''
+- number: 89
+  exam: JEE Main
+  year: 2020
+  session: 2 Sep morning
+  format: ''
+  question_paraphrased: 'Rod held by two strings with extra weight: tension at A'
+  problem_type_id: P20
+  problem_type: Beams, metre rules and levers
+  concept_code: PHY.ROT.EQUILIBRIUM
+  level: L4 JEE Main
+  note: ''
+- number: 90
+  exam: JEE Main
+  year: 2020
+  session: 2 Sep morning
+  format: ''
+  question_paraphrased: 'Cylinder pulled over a step: minimum force at centre'
+  problem_type_id: P23
+  problem_type: Toppling versus sliding; cylinder over a step
+  concept_code: PHY.ROT.TOPPLING
+  level: L4 JEE Main
+  note: ''
+- number: 91
+  exam: JEE Main
+  year: 2020
+  session: 9 Jan evening
+  format: ''
+  question_paraphrased: 'Unequal blocks over a wheel: ω after m₁ falls h'
+  problem_type_id: P27
+  problem_type: Atwood and table-pulley systems with massive pulley
+  concept_code: PHY.ROT.PULLEY_SYSTEMS
+  level: L4 JEE Main
+  note: ''
+- number: 92
+  exam: JEE Main
+  year: 2020
+  session: 9 Jan morning
+  format: ''
+  question_paraphrased: 'Three spheres at triangle corners: MOI ratio'
+  problem_type_id: P11
+  problem_type: Parallel axis on shifted axes
+  concept_code: PHY.ROT.MOI_PARALLEL
+  level: L4 JEE Main
+  note: ''
+- number: 93
+  exam: JEE Main
+  year: 2020
+  session: 8 Jan evening
+  format: ''
+  question_paraphrased: KE of a rolling sphere
+  problem_type_id: P43
+  problem_type: Splitting KE in rolling
+  concept_code: PHY.ROT.ROLL_ENERGY
+  level: L4 JEE Main
+  note: ''
+- number: 94
+  exam: JEE Main
+  year: 2020
+  session: 8 Jan morning
+  format: ''
+  question_paraphrased: 'Mass sticks to end of pivoted rod: ω just after'
+  problem_type_id: P38
+  problem_type: Particle hits a pivoted rod or disc
+  concept_code: PHY.ROT.ROT_COLLISIONS
+  level: L4 JEE Main
+  note: ''
+- number: 95
+  exam: JEE Main
+  year: 2020
+  session: 7 Jan evening
+  format: ''
+  question_paraphrased: 'Disc with radially varying surface density: MOI'
+  problem_type_id: P14
+  problem_type: I by integration, variable density
+  concept_code: PHY.ROT.MOI_INTEGRATION
+  level: L4 JEE Main
+  note: ''
+- number: 96
+  exam: JEE Main
+  year: 2020
+  session: 7 Jan morning
+  format: ''
+  question_paraphrased: 'Rod about off-centre perpendicular axis: radius of gyration'
+  problem_type_id: P11
+  problem_type: Parallel axis on shifted axes
+  concept_code: PHY.ROT.MOI_PARALLEL
+  level: L4 JEE Main
+  note: ''
+- number: 97
+  exam: JEE Main
+  year: 2020
+  session: 7 Jan morning
+  format: ''
+  question_paraphrased: 'Bob falls unwinding string from flywheel: ω after falling h'
+  problem_type_id: P28
+  problem_type: Mass falling from string wound on a wheel
+  concept_code: PHY.ROT.PULLEY_SYSTEMS
+  level: L4 JEE Main
+  note: ''
+- number: 98
+  exam: JEE Main
+  year: 2019
+  session: 12 Apr morning
+  format: ''
+  question_paraphrased: 'Disc with central hole and varying density: radius of gyration'
+  problem_type_id: P14
+  problem_type: I by integration, variable density
+  concept_code: PHY.ROT.MOI_INTEGRATION
+  level: L4 JEE Main
+  note: ''
+- number: 99
+  exam: JEE Main
+  year: 2019
+  session: 12 Apr morning
+  format: Graph
+  question_paraphrased: 'Tension along a rod rotating about one end: which graph'
+  problem_type_id: P57
+  problem_type: Rotating frames and rods
+  concept_code: PHY.ROT.ROTATING_FRAME
+  level: L4 JEE Main
+  note: ''
+- number: 100
+  exam: JEE Main
+  year: 2019
+  session: 12 Apr morning
+  format: ''
+  question_paraphrased: Work done by person standing up on a swing at lowest point
+  problem_type_id: P36
+  problem_type: Changing moment of inertia
+  concept_code: PHY.ROT.ANGMOM_CONSERVATION
+  level: L4 JEE Main
+  note: ''
+- number: 101
+  exam: JEE Main
+  year: 2019
+  session: 10 Apr evening
+  format: ''
+  question_paraphrased: 'Coin on stick to 25 rev/s in 5 s: constant torque'
+  problem_type_id: P25
+  problem_type: Constant torque spin-up or braking
+  concept_code: PHY.ROT.FIXED_AXIS_DYNAMICS
+  level: L4 JEE Main
+  note: ''
+- number: 102
+  exam: JEE Main
+  year: 2019
+  session: 10 Apr evening
+  format: ''
+  question_paraphrased: 'Sphere split into disc and sphere: MOI ratio'
+  problem_type_id: P15
+  problem_type: Reshape, melt, cut and rejoin, scaling
+  concept_code: PHY.ROT.MOI_STANDARD
+  level: L4 JEE Main
+  note: ''
+- number: 103
+  exam: JEE Main
+  year: 2019
+  session: 10 Apr evening
+  format: ''
+  question_paraphrased: Angular momentum about origin at t = 2 s from position function
+  problem_type_id: P35
+  problem_type: τ = dL/dt from motion data
+  concept_code: PHY.ROT.ANGULAR_IMPULSE
+  level: L4 JEE Main
+  note: ''
+- number: 104
+  exam: JEE Main
+  year: 2019
+  session: 10 Apr morning
+  format: ''
+  question_paraphrased: 'Disc with density ∝ r²: MOI about central axis'
+  problem_type_id: P14
+  problem_type: I by integration, variable density
+  concept_code: PHY.ROT.MOI_INTEGRATION
+  level: L4 JEE Main
+  note: ''
+- number: 105
+  exam: JEE Main
+  year: 2019
+  session: 10 Apr morning
+  format: ''
+  question_paraphrased: 'Coaxial discs coupled: energy change'
+  problem_type_id: P37
+  problem_type: Coupled discs
+  concept_code: PHY.ROT.ROT_COLLISIONS
+  level: L4 JEE Main
+  note: ''
+- number: 106
+  exam: JEE Main
+  year: 2019
+  session: 10 Apr morning
+  format: ''
+  question_paraphrased: Torque about origin at t = 0 for parametric path
+  problem_type_id: P35
+  problem_type: τ = dL/dt from motion data
+  concept_code: PHY.ROT.ANGULAR_IMPULSE
+  level: L4 JEE Main
+  note: ''
+- number: 107
+  exam: JEE Main
+  year: 2019
+  session: 9 Apr evening
+  format: ''
+  question_paraphrased: Time for constant α to reach a given rotational KE
+  problem_type_id: P32
+  problem_type: Work, KE and power in rotation
+  concept_code: PHY.ROT.ROT_WORK_ENERGY
+  level: L4 JEE Main
+  note: ''
+- number: 108
+  exam: JEE Main
+  year: 2019
+  session: 9 Apr evening
+  format: ''
+  question_paraphrased: 'Beads slide from rod''s centre to ends: final ω'
+  problem_type_id: P36
+  problem_type: Changing moment of inertia
+  concept_code: PHY.ROT.ANGMOM_CONSERVATION
+  level: L4 JEE Main
+  note: ''
+- number: 109
+  exam: JEE Main
+  year: 2019
+  session: 9 Apr morning
+  format: ''
+  question_paraphrased: 'Ring, cylinder, sphere rolling up incline: ratio of heights'
+  problem_type_id: P45
+  problem_type: Rolling up an incline or curve
+  concept_code: PHY.ROT.ROLL_ENERGY
+  level: L4 JEE Main
+  note: ''
+- number: 110
+  exam: JEE Main
+  year: 2019
+  session: 9 Apr morning
+  format: ''
+  question_paraphrased: 'Disc''s KE as function of angle: angular acceleration'
+  problem_type_id: P32
+  problem_type: Work, KE and power in rotation
+  concept_code: PHY.ROT.ROT_WORK_ENERGY
+  level: L4 JEE Main
+  note: ''
+- number: 111
+  exam: JEE Main
+  year: 2019
+  session: 8 Apr evening
+  format: ''
+  question_paraphrased: 'Rolling sphere and cylinder up incline: ratio of heights'
+  problem_type_id: P45
+  problem_type: Rolling up an incline or curve
+  concept_code: PHY.ROT.ROLL_ENERGY
+  level: L4 JEE Main
+  note: ''
+- number: 112
+  exam: JEE Main
+  year: 2019
+  session: 8 Apr evening
+  format: ''
+  question_paraphrased: 'Box slipping off platform edge: angle rotated while falling'
+  problem_type_id: P29
+  problem_type: Pivoted rod or body released
+  concept_code: PHY.ROT.PIVOTED_BODIES
+  level: L4 JEE Main
+  note: ''
+- number: 113
+  exam: JEE Main
+  year: 2019
+  session: 8 Apr morning
+  format: ''
+  question_paraphrased: 'Plate with density ∝ r: coefficient in MOI about edge'
+  problem_type_id: P14
+  problem_type: I by integration, variable density
+  concept_code: PHY.ROT.MOI_INTEGRATION
+  level: L4 JEE Main
+  note: ''
+- number: 114
+  exam: JEE Main
+  year: 2019
+  session: 12 Jan evening
+  format: ''
+  question_paraphrased: 'Particle sliding on smooth curve: L about O at point B'
+  problem_type_id: P33
+  problem_type: L of a particle about a point
+  concept_code: PHY.ROT.ANGMOM_PARTICLE
+  level: L4 JEE Main
+  note: ''
+- number: 115
+  exam: JEE Main
+  year: 2019
+  session: 12 Jan evening
+  format: Graph
+  question_paraphrased: 'Sphere''s MOI vs offset of parallel axis: which graph'
+  problem_type_id: P62
+  problem_type: Graph reading
+  concept_code: PHY.ROT.MOI_PARALLEL
+  level: L4 JEE Main
+  note: ''
+- number: 116
+  exam: JEE Main
+  year: 2019
+  session: 12 Jan evening
+  format: ''
+  question_paraphrased: 'Particles on concentric circles: relative velocity'
+  problem_type_id: P05
+  problem_type: Relative velocity of points on rotating bodies
+  concept_code: PHY.ROT.LINEAR_ANGULAR
+  level: L4 JEE Main
+  note: ''
+- number: 117
+  exam: JEE Main
+  year: 2019
+  session: 12 Jan morning
+  format: ''
+  question_paraphrased: 'Thin cylinder with same mass and MOI as hollow cylinder: radius'
+  problem_type_id: P10
+  problem_type: Recall and compare standard I and k
+  concept_code: PHY.ROT.MOI_STANDARD
+  level: L4 JEE Main
+  note: ''
+- number: 118
+  exam: JEE Main
+  year: 2019
+  session: 11 Jan evening
+  format: ''
+  question_paraphrased: Angle between F and r from torque value
+  problem_type_id: P17
+  problem_type: Torque from vectors
+  concept_code: PHY.ROT.TORQUE_VECTOR
+  level: L4 JEE Main
+  note: ''
+- number: 119
+  exam: JEE Main
+  year: 2019
+  session: 11 Jan evening
+  format: ''
+  question_paraphrased: 'Disc with two discs attached: MOI about given axis'
+  problem_type_id: P13
+  problem_type: Composite and cut-out bodies
+  concept_code: PHY.ROT.MOI_COMPOSITE
+  level: L4 JEE Main
+  note: ''
+- number: 120
+  exam: JEE Main
+  year: 2019
+  session: 11 Jan evening
+  format: ''
+  question_paraphrased: 'Hollow cylinder pulled by string while rolling: α'
+  problem_type_id: P48
+  problem_type: Applied force on a rolling body
+  concept_code: PHY.ROT.ROLL_DYNAMICS
+  level: L4 JEE Main
+  note: ''
+- number: 121
+  exam: JEE Main
+  year: 2019
+  session: 11 Jan morning
+  format: ''
+  question_paraphrased: Net moment of two forces about O
+  problem_type_id: P17
+  problem_type: Torque from vectors
+  concept_code: PHY.ROT.TORQUE_VECTOR
+  level: L4 JEE Main
+  note: ''
+- number: 122
+  exam: JEE Main
+  year: 2019
+  session: 11 Jan morning
+  format: ''
+  question_paraphrased: 'Triangle lamina minus inner triangle: MOI'
+  problem_type_id: P13
+  problem_type: Composite and cut-out bodies
+  concept_code: PHY.ROT.MOI_COMPOSITE
+  level: L4 JEE Main
+  note: ''
+- number: 123
+  exam: JEE Main
+  year: 2019
+  session: 10 Jan evening
+  format: ''
+  question_paraphrased: 'Massless rod with two masses released horizontal: initial α'
+  problem_type_id: P29
+  problem_type: Pivoted rod or body released
+  concept_code: PHY.ROT.PIVOTED_BODIES
+  level: L4 JEE Main
+  note: ''
+- number: 124
+  exam: JEE Main
+  year: 2019
+  session: 10 Jan evening
+  format: ''
+  question_paraphrased: 'Rod with two balls at ends: MOI about centre'
+  problem_type_id: P11
+  problem_type: Parallel axis on shifted axes
+  concept_code: PHY.ROT.MOI_PARALLEL
+  level: L4 JEE Main
+  note: ''
+- number: 125
+  exam: JEE Main
+  year: 2019
+  session: 10 Jan morning
+  format: ''
+  question_paraphrased: 'Rotating circular mop pressed with force F: friction torque'
+  problem_type_id: P31
+  problem_type: Distributed friction torque
+  concept_code: PHY.ROT.FRICTION_TORQUE
+  level: L4 JEE Main
+  note: ''
+- number: 126
+  exam: JEE Main
+  year: 2019
+  session: 10 Jan morning
+  format: ''
+  question_paraphrased: 'Roller pulled by horizontal force while rolling: α'
+  problem_type_id: P48
+  problem_type: Applied force on a rolling body
+  concept_code: PHY.ROT.ROLL_DYNAMICS
+  level: L4 JEE Main
+  note: ''
+- number: 127
+  exam: JEE Main
+  year: 2019
+  session: shift not shown
+  format: ''
+  question_paraphrased: 'Rod released from 30° above horizontal: ω at horizontal'
+  problem_type_id: P29
+  problem_type: Pivoted rod or body released
+  concept_code: PHY.ROT.PIVOTED_BODIES
+  level: L4 JEE Main
+  note: ''

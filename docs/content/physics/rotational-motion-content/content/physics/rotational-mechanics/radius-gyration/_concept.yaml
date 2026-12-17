@@ -1,0 +1,17 @@
+# Moment of inertia · Main
+# A student can: k = √(I/M); compare k across bodies and axes
+concept: PHY.ROT.RADIUS_GYRATION
+name: Radius of gyration
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.ROT.MOI_STANDARD
+misconceptions:
+- code: K_EQUALS_RADIUS
+  label: Takes the radius of gyration as the body's radius
+- code: K_DEPENDS_ON_MASS
+  label: Thinks the radius of gyration depends on mass
+review:
+  status: draft
+  author: ''
+  reviewer: ''

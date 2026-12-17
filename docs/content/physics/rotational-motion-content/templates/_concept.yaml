@@ -1,0 +1,13 @@
+# Copy into the concept's folder as _concept.yaml
+concept: PHY.ROT.CONCEPT_NAME        # SUBJECT.CHAPTER.CONCEPT in capitals
+name: Name students see
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:                       # concept codes a student needs first; can be empty: []
+  - MATH.VEC.COMPONENTS
+misconceptions:                      # at least 2; problems may only use these codes
+  - code: FIRST_MISCONCEPTION
+    label: One line describing the wrong idea
+  - code: SECOND_MISCONCEPTION
+    label: One line describing the wrong idea
+review: {status: draft, author: "", reviewer: ""}

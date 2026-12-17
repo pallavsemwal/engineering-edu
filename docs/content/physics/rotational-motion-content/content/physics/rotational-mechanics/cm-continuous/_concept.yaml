@@ -1,0 +1,18 @@
+# Centre of mass · Main + Adv
+# A student can: Integrate for rods, arcs, plates, cones; non-uniform density; bodies with cavities
+concept: PHY.ROT.CM_CONTINUOUS
+name: Centre of mass of continuous bodies
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.ROT.CM_DISCRETE
+- MATH.CALC.INTEGRATION
+misconceptions:
+- code: CAVITY_SIGN
+  label: Adds a cavity's mass instead of subtracting it
+- code: DM_ELEMENT_WRONG
+  label: Chooses a mass element that does not fit the geometry
+review:
+  status: draft
+  author: ''
+  reviewer: ''

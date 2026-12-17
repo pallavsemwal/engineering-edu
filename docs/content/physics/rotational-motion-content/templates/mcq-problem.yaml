@@ -1,0 +1,49 @@
+# Same as the numeric template, except type, options and answer
+id: PHY-ROT-CONCEPT_NAME-0002
+version: 1
+concept: PHY.ROT.CONCEPT_NAME
+also_tests: []
+difficulty: 1
+type: mcq_single                    # mcq_single | mcq_multi
+source: original
+source_ref: ""
+estimated_minutes: 2
+stem: |
+  Question text.
+options:
+  - key: A
+    text: First option
+  - key: B
+    text: Second option
+  - key: C
+    text: Third option
+  - key: D
+    text: Fourth option
+answer:
+  keys: [D]
+solution_steps:
+  - text: |
+      Why D is right.
+hints:
+  nudge: |
+    A question that points the way.
+  principle: |
+    The idea to use.
+  guided_step: |
+    The first move.
+  walkthrough: |
+    Nearly the whole reasoning, without naming the option.
+misconceptions:
+  - code: FIRST_MISCONCEPTION
+    wrong_answer: A                 # the option this mistake leads to
+    feedback: |
+      A question that leads the student to the slip.
+alternate_explanations:
+  - style: analogy
+    text: |
+      Another way to see it.
+review:
+  status: draft
+  author: ""
+  reviewer: ""
+  notes: ""

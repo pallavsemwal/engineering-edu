@@ -1,0 +1,19 @@
+# Moment of inertia · Main
+# A student can: Recall and compare I of ring, disc, cylinders, spheres, rod; reshape/melt problems
+concept: PHY.ROT.MOI_STANDARD
+name: Standard bodies and reshaping
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.ROT.MOI_POINT
+misconceptions:
+- code: MOI_MASS_ONLY
+  label: Thinks moment of inertia depends only on mass
+- code: MOI_FORMULA_MIXUP
+  label: Mixes up standard results, such as hollow and solid sphere
+- code: RESHAPE_RADIUS_KEPT
+  label: Keeps the old radius after reshaping or melting a body
+review:
+  status: draft
+  author: ''
+  reviewer: ''

@@ -1,0 +1,18 @@
+# Rolling · Main + Adv
+# A student can: Time and speed when slipping turns to rolling; strike height for pure rolling
+concept: PHY.ROT.ROLL_TRANSITION
+name: Sliding to rolling, impulse to start rolling
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.ROT.ROLL_DYNAMICS
+- PHY.ROT.ANGULAR_IMPULSE
+misconceptions:
+- code: STATIC_FRICTION_WHILE_SLIPPING
+  label: Uses static friction while the body is still slipping
+- code: SPEED_UNCHANGED_AT_ROLLING
+  label: Assumes the speed stays the same once rolling begins
+review:
+  status: draft
+  author: ''
+  reviewer: ''

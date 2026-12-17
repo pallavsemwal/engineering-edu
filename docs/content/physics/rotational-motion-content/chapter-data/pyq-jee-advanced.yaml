@@ -1,0 +1,829 @@
+# Exported from rotational-motion-question-research.xlsx, sheet 'PYQ JEE Advanced'.
+# Research data, not part of the content format yet.
+sheet: PYQ JEE Advanced
+rows:
+- number: 1
+  exam: JEE Advanced
+  year: 2026
+  session: Paper 2
+  format: Numerical
+  question_paraphrased: 'Disc pivoted at top hit by a particle: max rise of centre'
+  problem_type_id: P38
+  problem_type: Particle hits a pivoted rod or disc
+  concept_code: PHY.ROT.ROT_COLLISIONS
+  level: L5 JEE Advanced
+  note: ''
+- number: 2
+  exam: JEE Advanced
+  year: 2026
+  session: Paper 2
+  format: Numerical
+  question_paraphrased: 'Same setup: KE lost in the collision'
+  problem_type_id: P38
+  problem_type: Particle hits a pivoted rod or disc
+  concept_code: PHY.ROT.ROT_COLLISIONS
+  level: L5 JEE Advanced
+  note: ''
+- number: 3
+  exam: JEE Advanced
+  year: 2026
+  session: Paper 1
+  format: Single correct
+  question_paraphrased: 'Two small discs rolling on rim of a fixed large disc: time to touch again'
+  problem_type_id: P54
+  problem_type: Rolling relative to moving surfaces
+  concept_code: PHY.ROT.ROLL_ADVANCED
+  level: L5 JEE Advanced
+  note: ''
+- number: 4
+  exam: JEE Advanced
+  year: 2026
+  session: Paper 1
+  format: Single correct
+  question_paraphrased: 'Cylinder rolls towards an edge: CM speed when it leaves the surface'
+  problem_type_id: P53
+  problem_type: Rolling over an edge or step
+  concept_code: PHY.ROT.ROLL_ADVANCED
+  level: L5 JEE Advanced
+  note: ''
+- number: 5
+  exam: JEE Advanced
+  year: 2026
+  session: Paper 1
+  format: Single correct (match)
+  question_paraphrased: Rod structures matched to MOI about in-plane axis
+  problem_type_id: P11
+  problem_type: Parallel axis on shifted axes
+  concept_code: PHY.ROT.MOI_PARALLEL
+  level: L5 JEE Advanced
+  note: ''
+- number: 6
+  exam: JEE Advanced
+  year: 2024
+  session: Paper 1
+  format: Numerical
+  question_paraphrased: 'Motor-driven small disc on rim of a free large disc: large disc''s ω'
+  problem_type_id: P36
+  problem_type: Changing moment of inertia
+  concept_code: PHY.ROT.ANGMOM_CONSERVATION
+  level: L5 JEE Advanced
+  note: ''
+- number: 7
+  exam: JEE Advanced
+  year: 2024
+  session: Paper 1
+  format: Numerical
+  question_paraphrased: Rod on frictionless table tied by string, struck off-centre
+  problem_type_id: P39
+  problem_type: Impulse on a free body
+  concept_code: PHY.ROT.ANGULAR_IMPULSE
+  level: L5 JEE Advanced
+  note: ''
+- number: 8
+  exam: JEE Advanced
+  year: 2023
+  session: Paper 2
+  format: Numerical
+  question_paraphrased: 'Coin tossed by off-centre impulse: rotations before return'
+  problem_type_id: P39
+  problem_type: Impulse on a free body
+  concept_code: PHY.ROT.ANGULAR_IMPULSE
+  level: L5 JEE Advanced
+  note: ''
+- number: 9
+  exam: JEE Advanced
+  year: 2023
+  session: Paper 2
+  format: Multiple correct
+  question_paraphrased: 'Annular disc given impulse above centre: rolling statements'
+  problem_type_id: P50
+  problem_type: Impulse that starts pure rolling
+  concept_code: PHY.ROT.ROLL_TRANSITION
+  level: L5 JEE Advanced
+  note: ''
+- number: 10
+  exam: JEE Advanced
+  year: 2023
+  session: Paper 1
+  format: Numerical
+  question_paraphrased: Torsional pendulum of two masses on a rod
+  problem_type_id: P58
+  problem_type: Physical and torsional pendulums
+  concept_code: PHY.ROT.PHYSICAL_PENDULUM
+  level: L5 JEE Advanced
+  note: ''
+- number: 11
+  exam: JEE Advanced
+  year: 2023
+  session: Paper 1
+  format: Single correct
+  question_paraphrased: 'Pivoted bar hit elastically by small mass: v and ω'
+  problem_type_id: P38
+  problem_type: Particle hits a pivoted rod or disc
+  concept_code: PHY.ROT.ROT_COLLISIONS
+  level: L5 JEE Advanced
+  note: ''
+- number: 12
+  exam: JEE Advanced
+  year: 2022
+  session: Paper 2
+  format: Single correct
+  question_paraphrased: 'Thin disc rolling on rim of fixed disc: angular momentum about centre'
+  problem_type_id: P54
+  problem_type: Rolling relative to moving surfaces
+  concept_code: PHY.ROT.ROLL_ADVANCED
+  level: L5 JEE Advanced
+  note: ''
+- number: 13
+  exam: JEE Advanced
+  year: 2022
+  session: Paper 1
+  format: Numerical
+  question_paraphrased: 'Disc with angular acceleration: stone detaches, max height'
+  problem_type_id: P04
+  problem_type: Speed and acceleration of points on a spinning body
+  concept_code: PHY.ROT.LINEAR_ANGULAR
+  level: L5 JEE Advanced
+  note: ''
+- number: 14
+  exam: JEE Advanced
+  year: 2022
+  session: Paper 1
+  format: Numerical
+  question_paraphrased: 'Solid sphere on incline with two offset forces: acceleration'
+  problem_type_id: P48
+  problem_type: Applied force on a rolling body
+  concept_code: PHY.ROT.ROLL_DYNAMICS
+  level: L5 JEE Advanced
+  note: ''
+- number: 15
+  exam: JEE Advanced
+  year: 2021
+  session: Paper 2
+  format: Numerical
+  question_paraphrased: 'Bob given horizontal impulse: L just before string tightens'
+  problem_type_id: P33
+  problem_type: L of a particle about a point
+  concept_code: PHY.ROT.ANGMOM_PARTICLE
+  level: L5 JEE Advanced
+  note: ''
+- number: 16
+  exam: JEE Advanced
+  year: 2021
+  session: Paper 2
+  format: Numerical
+  question_paraphrased: 'Same pendulum: KE just after lift-off'
+  problem_type_id: P33
+  problem_type: L of a particle about a point
+  concept_code: PHY.ROT.ANGMOM_PARTICLE
+  level: L5 JEE Advanced
+  note: ''
+- number: 17
+  exam: JEE Advanced
+  year: 2021
+  session: Paper 2
+  format: Multiple correct
+  question_paraphrased: 'Beam hinged to wall with rope: tension and hinge statements'
+  problem_type_id: P21
+  problem_type: Hinged beams with ropes and cables
+  concept_code: PHY.ROT.EQUILIBRIUM
+  level: L5 JEE Advanced
+  note: ''
+- number: 18
+  exam: JEE Advanced
+  year: 2021
+  session: Paper 1
+  format: Numerical
+  question_paraphrased: 'Rod with pivoted spinning disc: total L about O'
+  problem_type_id: P34
+  problem_type: L of rigid bodies and assemblies
+  concept_code: PHY.ROT.ANGMOM_RIGID
+  level: L5 JEE Advanced
+  note: ''
+- number: 19
+  exam: JEE Advanced
+  year: 2021
+  session: Paper 1
+  format: Multiple correct
+  question_paraphrased: 'Force at CM of solid or hollow cylinder rolling: statements'
+  problem_type_id: P48
+  problem_type: Applied force on a rolling body
+  concept_code: PHY.ROT.ROLL_DYNAMICS
+  level: L5 JEE Advanced
+  note: ''
+- number: 20
+  exam: JEE Advanced
+  year: 2021
+  session: Paper 1
+  format: Multiple correct
+  question_paraphrased: 'Particle accelerated from rest: L and τ about origin'
+  problem_type_id: P19
+  problem_type: Torque on a moving particle about a point
+  concept_code: PHY.ROT.TORQUE_VECTOR
+  level: L5 JEE Advanced
+  note: ''
+- number: 21
+  exam: JEE Advanced
+  year: 2020
+  session: Paper 2
+  format: Multiple correct
+  question_paraphrased: 'Rod hit by embedded bullet: impact point for max ω'
+  problem_type_id: P38
+  problem_type: Particle hits a pivoted rod or disc
+  concept_code: PHY.ROT.ROT_COLLISIONS
+  level: L5 JEE Advanced
+  note: ''
+- number: 22
+  exam: JEE Advanced
+  year: 2020
+  session: Paper 1
+  format: Single correct
+  question_paraphrased: 'Football on hole in tilted plank: max tilt before rolling'
+  problem_type_id: P23
+  problem_type: Toppling versus sliding; cylinder over a step
+  concept_code: PHY.ROT.TOPPLING
+  level: L5 JEE Advanced
+  note: ''
+- number: 23
+  exam: JEE Advanced
+  year: 2020
+  session: Paper 1
+  format: Single correct
+  question_paraphrased: 'Roller on axle with scale pushed: scale position'
+  problem_type_id: P42
+  problem_type: Velocities of points on a rolling wheel
+  concept_code: PHY.ROT.ROLL_KINEMATICS
+  level: L5 JEE Advanced
+  note: ''
+- number: 24
+  exam: JEE Advanced
+  year: 2019
+  session: Paper 2
+  format: Multiple correct
+  question_paraphrased: 'Rod falling pivoted at contact point: statements at 60°'
+  problem_type_id: P29
+  problem_type: Pivoted rod or body released
+  concept_code: PHY.ROT.PIVOTED_BODIES
+  level: L5 JEE Advanced
+  note: ''
+- number: 25
+  exam: JEE Advanced
+  year: 2018
+  session: Paper 1
+  format: Numerical
+  question_paraphrased: 'Ring and disc roll down incline: height from time difference'
+  problem_type_id: P44
+  problem_type: Rolling race down an incline
+  concept_code: PHY.ROT.ROLL_DYNAMICS
+  level: L5 JEE Advanced
+  note: ''
+- number: 26
+  exam: JEE Advanced
+  year: 2018
+  session: Paper 1
+  format: Multiple correct
+  question_paraphrased: 'Particle in circular orbit in given potential: speed and L'
+  problem_type_id: P41
+  problem_type: Central forces and orbits
+  concept_code: PHY.ROT.ANGMOM_PARTICLE
+  level: L5 JEE Advanced
+  note: ''
+- number: 27
+  exam: JEE Advanced
+  year: 2018
+  session: Paper 1
+  format: Multiple correct
+  question_paraphrased: 'Body under time-dependent force: torque statements'
+  problem_type_id: P35
+  problem_type: τ = dL/dt from motion data
+  concept_code: PHY.ROT.ANGULAR_IMPULSE
+  level: L5 JEE Advanced
+  note: ''
+- number: 28
+  exam: JEE Advanced
+  year: 2017
+  session: Paper 2
+  format: Single correct
+  question_paraphrased: 'Regular polygons rolling about a vertex: max rise of CM'
+  problem_type_id: P56
+  problem_type: Rolling polygons
+  concept_code: PHY.ROT.ROLL_ADVANCED
+  level: L5 JEE Advanced
+  note: ''
+- number: 29
+  exam: JEE Advanced
+  year: 2017
+  session: Paper 2
+  format: Single correct
+  question_paraphrased: Total KE of a ring (text truncated on source)
+  problem_type_id: P43
+  problem_type: Splitting KE in rolling
+  concept_code: PHY.ROT.ROLL_ENERGY
+  level: L5 JEE Advanced
+  note: Classification approximate
+- number: 30
+  exam: JEE Advanced
+  year: 2017
+  session: Paper 2
+  format: Single correct
+  question_paraphrased: Minimum angular speed below which a ring drops (text truncated)
+  problem_type_id: P52
+  problem_type: Rolling on curved tracks and loops
+  concept_code: PHY.ROT.ROLL_ADVANCED
+  level: L5 JEE Advanced
+  note: Classification approximate
+- number: 31
+  exam: JEE Advanced
+  year: 2017
+  session: Paper 2
+  format: Multiple correct
+  question_paraphrased: 'Wheel pushed up a step without slipping: torque about Q'
+  problem_type_id: P53
+  problem_type: Rolling over an edge or step
+  concept_code: PHY.ROT.ROLL_ADVANCED
+  level: L5 JEE Advanced
+  note: ''
+- number: 32
+  exam: JEE Advanced
+  year: 2017
+  session: Paper 2
+  format: Multiple correct
+  question_paraphrased: Uniform bar slipping from vertical on frictionless floor
+  problem_type_id: P63
+  problem_type: Constrained falling or sliding rods
+  concept_code: PHY.ROT.RIGID_BODY
+  level: L5 JEE Advanced
+  note: ''
+- number: 33
+  exam: JEE Advanced
+  year: 2016
+  session: Paper 2
+  format: Single correct
+  question_paraphrased: 'Block in smooth rotating slot: distance from centre vs time'
+  problem_type_id: P57
+  problem_type: Rotating frames and rods
+  concept_code: PHY.ROT.ROTATING_FRAME
+  level: L5 JEE Advanced
+  note: ''
+- number: 34
+  exam: JEE Advanced
+  year: 2016
+  session: Paper 2
+  format: Single correct
+  question_paraphrased: 'Same passage: net reaction of disc on block'
+  problem_type_id: P57
+  problem_type: Rotating frames and rods
+  concept_code: PHY.ROT.ROTATING_FRAME
+  level: L5 JEE Advanced
+  note: ''
+- number: 35
+  exam: JEE Advanced
+  year: 2016
+  session: Paper 2
+  format: Multiple correct
+  question_paraphrased: 'Two discs on a rod rolling: angular momentum about O'
+  problem_type_id: P51
+  problem_type: L of a rolling body about a point
+  concept_code: PHY.ROT.ROLL_ANGMOM
+  level: L5 JEE Advanced
+  note: ''
+- number: 36
+  exam: JEE Advanced
+  year: 2016
+  session: Paper 1
+  format: Single correct
+  question_paraphrased: 'Stick on smooth wall, rough floor: reaction ratio and friction'
+  problem_type_id: P22
+  problem_type: Ladders and sticks against walls
+  concept_code: PHY.ROT.LADDER_FRICTION
+  level: L5 JEE Advanced
+  note: ''
+- number: 37
+  exam: JEE Advanced
+  year: 2016
+  session: Paper 1
+  format: Multiple correct
+  question_paraphrased: 'Particle position vector: statements at t = 1 s'
+  problem_type_id: P35
+  problem_type: τ = dL/dt from motion data
+  concept_code: PHY.ROT.ANGULAR_IMPULSE
+  level: L5 JEE Advanced
+  note: ''
+- number: 38
+  exam: JEE Advanced
+  year: 2015
+  session: Paper 2
+  format: Numerical
+  question_paraphrased: 'Two spheres with radial density laws: MOI ratio'
+  problem_type_id: P14
+  problem_type: I by integration, variable density
+  concept_code: PHY.ROT.MOI_INTEGRATION
+  level: L5 JEE Advanced
+  note: ''
+- number: 39
+  exam: JEE Advanced
+  year: 2015
+  session: Paper 1
+  format: Numerical
+  question_paraphrased: 'Two discs rolling on different surfaces reach equal speed: find v₂'
+  problem_type_id: P46
+  problem_type: Rough then smooth surfaces
+  concept_code: PHY.ROT.ROLL_ENERGY
+  level: L5 JEE Advanced
+  note: ''
+- number: 40
+  exam: JEE Advanced
+  year: 2015
+  session: Paper 1
+  format: Multiple correct
+  question_paraphrased: 'Ring with two masses moving outwards: position of the other mass'
+  problem_type_id: P36
+  problem_type: Changing moment of inertia
+  concept_code: PHY.ROT.ANGMOM_CONSERVATION
+  level: L5 JEE Advanced
+  note: ''
+- number: 41
+  exam: JEE Advanced
+  year: 2014
+  session: Paper 1
+  format: Numerical
+  question_paraphrased: 'Disc with three equal forces at triangle vertices: ω after 1 s'
+  problem_type_id: P26
+  problem_type: Several forces on a rotating body
+  concept_code: PHY.ROT.FIXED_AXIS_DYNAMICS
+  level: L5 JEE Advanced
+  note: ''
+- number: 42
+  exam: JEE Advanced
+  year: 2014
+  session: Paper 1
+  format: Numerical
+  question_paraphrased: 'Platform with two toy guns firing: platform''s ω'
+  problem_type_id: P40
+  problem_type: Guns or balls fired from a platform
+  concept_code: PHY.ROT.ANGMOM_CONSERVATION
+  level: L5 JEE Advanced
+  note: ''
+- number: 43
+  exam: JEE Advanced
+  year: 2014
+  session: Paper 1
+  format: Multiple correct
+  question_paraphrased: Ladder with friction at both ends about to slip
+  problem_type_id: P22
+  problem_type: Ladders and sticks against walls
+  concept_code: PHY.ROT.LADDER_FRICTION
+  level: L5 JEE Advanced
+  note: ''
+- number: 44
+  exam: JEE Advanced
+  year: 2013
+  session: Paper 1
+  format: Numerical
+  question_paraphrased: 'Disc with two rings placed symmetrically: new ω'
+  problem_type_id: P36
+  problem_type: Changing moment of inertia
+  concept_code: PHY.ROT.ANGMOM_CONSERVATION
+  level: L5 JEE Advanced
+  note: ''
+- number: 45
+  exam: JEE Advanced
+  year: 2012
+  session: Paper 1
+  format: Numerical
+  question_paraphrased: 'Lamina with small disc removed: ratio I_P/I_O'
+  problem_type_id: P13
+  problem_type: Composite and cut-out bodies
+  concept_code: PHY.ROT.MOI_COMPOSITE
+  level: L5 JEE Advanced
+  note: ''
+- number: 46
+  exam: IIT-JEE
+  year: 2012
+  session: Paper 2
+  format: Single correct
+  question_paraphrased: 'Two counter-rotating discs: relative speed of facing points'
+  problem_type_id: P05
+  problem_type: Relative velocity of points on rotating bodies
+  concept_code: PHY.ROT.LINEAR_ANGULAR
+  level: L5 JEE Advanced
+  note: ''
+- number: 47
+  exam: IIT-JEE
+  year: 2012
+  session: Paper 2
+  format: Single correct
+  question_paraphrased: 'Pebbles projected from rotating disc: landing'
+  problem_type_id: P04
+  problem_type: Speed and acceleration of points on a spinning body
+  concept_code: PHY.ROT.LINEAR_ANGULAR
+  level: L5 JEE Advanced
+  note: ''
+- number: 48
+  exam: IIT-JEE
+  year: 2012
+  session: Paper 2
+  format: Single correct
+  question_paraphrased: 'Instantaneous axis through the CM: statement'
+  problem_type_id: P42
+  problem_type: Velocities of points on a rolling wheel
+  concept_code: PHY.ROT.ROLL_KINEMATICS
+  level: L5 JEE Advanced
+  note: Text truncated on source
+- number: 49
+  exam: IIT-JEE
+  year: 2012
+  session: Paper 2
+  format: Single correct
+  question_paraphrased: Angular speed about the instantaneous axis
+  problem_type_id: P42
+  problem_type: Velocities of points on a rolling wheel
+  concept_code: PHY.ROT.ROLL_KINEMATICS
+  level: L5 JEE Advanced
+  note: Text truncated on source
+- number: 50
+  exam: IIT-JEE
+  year: 2012
+  session: Paper 2
+  format: Multiple correct
+  question_paraphrased: 'Solid cylinders P and Q rolling down incline: statements'
+  problem_type_id: P44
+  problem_type: Rolling race down an incline
+  concept_code: PHY.ROT.ROLL_DYNAMICS
+  level: L5 JEE Advanced
+  note: ''
+- number: 51
+  exam: IIT-JEE
+  year: 2012
+  session: Paper 2
+  format: Multiple correct
+  question_paraphrased: 'Ring and inner disc separated by ball bearings: velocity of P'
+  problem_type_id: P54
+  problem_type: Rolling relative to moving surfaces
+  concept_code: PHY.ROT.ROLL_ADVANCED
+  level: L5 JEE Advanced
+  note: ''
+- number: 52
+  exam: IIT-JEE
+  year: 2012
+  session: Paper 1
+  format: Single correct
+  question_paraphrased: 'Mass on string in circular motion: L about O vs P'
+  problem_type_id: P33
+  problem_type: L of a particle about a point
+  concept_code: PHY.ROT.ANGMOM_PARTICLE
+  level: L5 JEE Advanced
+  note: ''
+- number: 53
+  exam: IIT-JEE
+  year: 2012
+  session: Paper 1
+  format: Single correct
+  question_paraphrased: 'Insect walking along rotating rod: torque vs time'
+  problem_type_id: P34
+  problem_type: L of rigid bodies and assemblies
+  concept_code: PHY.ROT.ANGMOM_RIGID
+  level: L5 JEE Advanced
+  note: ''
+- number: 54
+  exam: IIT-JEE
+  year: 2011
+  session: Paper 1
+  format: Numerical
+  question_paraphrased: 'Four spheres at square corners: MOI about diagonal'
+  problem_type_id: P11
+  problem_type: Parallel axis on shifted axes
+  concept_code: PHY.ROT.MOI_PARALLEL
+  level: L5 JEE Advanced
+  note: ''
+- number: 55
+  exam: IIT-JEE
+  year: 2011
+  session: Paper 1
+  format: Numerical
+  question_paraphrased: 'Boy pushes ring with stick: friction coefficient'
+  problem_type_id: P48
+  problem_type: Applied force on a rolling body
+  concept_code: PHY.ROT.ROLL_DYNAMICS
+  level: L5 JEE Advanced
+  note: ''
+- number: 56
+  exam: IIT-JEE
+  year: 2011
+  session: Paper 2
+  format: Multiple correct
+  question_paraphrased: 'Rolling ring hit by small ball: state after collision'
+  problem_type_id: P50
+  problem_type: Impulse that starts pure rolling
+  concept_code: PHY.ROT.ROLL_TRANSITION
+  level: L5 JEE Advanced
+  note: ''
+- number: 57
+  exam: IIT-JEE
+  year: 2011
+  session: Paper 1
+  format: Multiple correct
+  question_paraphrased: 'Rod-disc pendulum, two attachments: SHM statements'
+  problem_type_id: P58
+  problem_type: Physical and torsional pendulums
+  concept_code: PHY.ROT.PHYSICAL_PENDULUM
+  level: L5 JEE Advanced
+  note: ''
+- number: 58
+  exam: IIT-JEE
+  year: 2009
+  session: Paper 2
+  format: Multiple correct
+  question_paraphrased: 'Sphere rolling without slipping: velocities of points'
+  problem_type_id: P42
+  problem_type: Velocities of points on a rolling wheel
+  concept_code: PHY.ROT.ROLL_KINEMATICS
+  level: L5 JEE Advanced
+  note: ''
+- number: 59
+  exam: IIT-JEE
+  year: 2009
+  session: Paper 1
+  format: Multiple correct
+  question_paraphrased: 'Zero net external force: statements'
+  problem_type_id: P61
+  problem_type: Concept statements and assertion–reason
+  concept_code: PHY.ROT.RIGID_BODY
+  level: L5 JEE Advanced
+  note: ''
+- number: 60
+  exam: IIT-JEE
+  year: 2008
+  session: Paper 2
+  format: Single correct
+  question_paraphrased: 'Disc on spring rolling: net external force vs displacement'
+  problem_type_id: P55
+  problem_type: Rolling with springs (rolling SHM)
+  concept_code: PHY.ROT.ROLL_ADVANCED
+  level: L5 JEE Advanced
+  note: ''
+- number: 61
+  exam: IIT-JEE
+  year: 2008
+  session: Paper 2
+  format: Single correct
+  question_paraphrased: 'Same passage: angular frequency of CM oscillation'
+  problem_type_id: P55
+  problem_type: Rolling with springs (rolling SHM)
+  concept_code: PHY.ROT.ROLL_ADVANCED
+  level: L5 JEE Advanced
+  note: ''
+- number: 62
+  exam: IIT-JEE
+  year: 2008
+  session: Paper 2
+  format: Single correct
+  question_paraphrased: 'Same passage: max speed for pure rolling'
+  problem_type_id: P55
+  problem_type: Rolling with springs (rolling SHM)
+  concept_code: PHY.ROT.ROLL_ADVANCED
+  level: L5 JEE Advanced
+  note: ''
+- number: 63
+  exam: IIT-JEE
+  year: 2008
+  session: Paper 1
+  format: Single correct
+  question_paraphrased: 'Hollow vs solid cylinder rolling down incline: statements'
+  problem_type_id: P44
+  problem_type: Rolling race down an incline
+  concept_code: PHY.ROT.ROLL_DYNAMICS
+  level: L5 JEE Advanced
+  note: ''
+- number: 64
+  exam: IIT-JEE
+  year: 2007
+  session: Paper 2
+  format: Single correct
+  question_paraphrased: 'Object rolls up curved surface to a height: identify it'
+  problem_type_id: P45
+  problem_type: Rolling up an incline or curve
+  concept_code: PHY.ROT.ROLL_ENERGY
+  level: L5 JEE Advanced
+  note: ''
+- number: 65
+  exam: IIT-JEE
+  year: 2007
+  session: Paper 2
+  format: Single correct
+  question_paraphrased: 'Zero external torque and constant CM velocity: statements'
+  problem_type_id: P61
+  problem_type: Concept statements and assertion–reason
+  concept_code: PHY.ROT.RIGID_BODY
+  level: L5 JEE Advanced
+  note: ''
+- number: 66
+  exam: IIT-JEE
+  year: 2007
+  session: Paper 1
+  format: Single correct
+  question_paraphrased: Ratio x₁/x₂ (text truncated on source)
+  problem_type_id: P37
+  problem_type: Coupled discs
+  concept_code: PHY.ROT.ROT_COLLISIONS
+  level: L5 JEE Advanced
+  note: Classification approximate
+- number: 67
+  exam: IIT-JEE
+  year: 2007
+  session: Paper 1
+  format: Single correct
+  question_paraphrased: 'Two discs brought into contact: average friction torque'
+  problem_type_id: P37
+  problem_type: Coupled discs
+  concept_code: PHY.ROT.ROT_COLLISIONS
+  level: L5 JEE Advanced
+  note: ''
+- number: 68
+  exam: IIT-JEE
+  year: 2007
+  session: Paper 1
+  format: Single correct
+  question_paraphrased: 'Same passage: KE lost at common ω'
+  problem_type_id: P37
+  problem_type: Coupled discs
+  concept_code: PHY.ROT.ROT_COLLISIONS
+  level: L5 JEE Advanced
+  note: ''
+- number: 69
+  exam: IIT-JEE
+  year: 2006
+  session: ''
+  format: Single correct
+  question_paraphrased: 'Sphere melted into disc with equal MOI: ratio'
+  problem_type_id: P15
+  problem_type: Reshape, melt, cut and rejoin, scaling
+  concept_code: PHY.ROT.MOI_STANDARD
+  level: L5 JEE Advanced
+  note: ''
+- number: 70
+  exam: IIT-JEE
+  year: 2006
+  session: ''
+  format: Multiple correct
+  question_paraphrased: 'Solid cylinder on rough incline with given μ: statements'
+  problem_type_id: P47
+  problem_type: Minimum friction for pure rolling
+  concept_code: PHY.ROT.ROLL_DYNAMICS
+  level: L5 JEE Advanced
+  note: ''
+- number: 71
+  exam: IIT-JEE
+  year: 2005
+  session: Mains
+  format: Single correct
+  question_paraphrased: 'Log hinged at O hit by bullet: ω after'
+  problem_type_id: P38
+  problem_type: Particle hits a pivoted rod or disc
+  concept_code: PHY.ROT.ROT_COLLISIONS
+  level: L5 JEE Advanced
+  note: ''
+- number: 72
+  exam: IIT-JEE
+  year: 2005
+  session: Mains
+  format: Single correct
+  question_paraphrased: 'Cylinder rolling down incline: acceleration of axis'
+  problem_type_id: P44
+  problem_type: Rolling race down an incline
+  concept_code: PHY.ROT.ROLL_DYNAMICS
+  level: L5 JEE Advanced
+  note: ''
+- number: 73
+  exam: IIT-JEE
+  year: 2005
+  session: Mains
+  format: Single correct
+  question_paraphrased: 'Two ladders with hanging block: friction at A and B'
+  problem_type_id: P22
+  problem_type: Ladders and sticks against walls
+  concept_code: PHY.ROT.LADDER_FRICTION
+  level: L5 JEE Advanced
+  note: ''
+- number: 74
+  exam: IIT-JEE
+  year: 2001
+  session: ''
+  format: Single correct
+  question_paraphrased: 'Quarter disc: MOI about central perpendicular axis'
+  problem_type_id: P13
+  problem_type: Composite and cut-out bodies
+  concept_code: PHY.ROT.MOI_COMPOSITE
+  level: L5 JEE Advanced
+  note: ''
+- number: 75
+  exam: IIT-JEE
+  year: 2000
+  session: ''
+  format: Single correct
+  question_paraphrased: 'Wire bent into circular loop: MOI about given axis'
+  problem_type_id: P11
+  problem_type: Parallel axis on shifted axes
+  concept_code: PHY.ROT.MOI_PARALLEL
+  level: L5 JEE Advanced
+  note: ''

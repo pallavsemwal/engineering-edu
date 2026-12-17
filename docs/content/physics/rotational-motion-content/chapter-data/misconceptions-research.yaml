@@ -1,0 +1,99 @@
+# Exported from rotational-motion-question-research.xlsx, sheet 'Misconceptions'.
+# Research data, not part of the content format yet.
+sheet: Misconceptions
+rows:
+- code: TORQUE_FULL_FORCE
+  label: Uses the whole force instead of its perpendicular part
+  concept_code: PHY.ROT.TORQUE_LEVER
+  diagnostic_question: 'Push at 30°: answer uses F, not F sin θ'
+  evidence: Content format guide example
+- code: TORQUE_SIN_COS_SWAP
+  label: Uses cos where sin is needed
+  concept_code: PHY.ROT.TORQUE_LEVER
+  diagnostic_question: Angle given to the lever, student uses cos θ
+  evidence: Content format guide example
+- code: TORQUE_WRONG_ARM
+  label: Uses distance to the point of application, not the perpendicular distance
+  concept_code: PHY.ROT.TORQUE_LEVER
+  diagnostic_question: Torque about Q for a slanted force
+  evidence: Content format guide example; Rimoldini and Singh 2005
+- code: TORQUE_IS_FORCE
+  label: Treats torque like force; forces that cancel are assumed to give zero torque
+  concept_code: PHY.ROT.TORQUE_LEVER
+  diagnostic_question: 'A couple: net force zero, so ''no turning'''
+  evidence: Rimoldini and Singh 2005
+- code: CONST_TORQUE_CONST_OMEGA
+  label: Thinks constant torque gives constant angular velocity
+  concept_code: PHY.ROT.FIXED_AXIS_DYNAMICS
+  diagnostic_question: 'Constant torque on a wheel: what happens to ω?'
+  evidence: Chosen by 24% of introductory students (Rimoldini and Singh 2005)
+- code: MOI_MASS_ONLY
+  label: Thinks moment of inertia depends only on mass
+  concept_code: PHY.ROT.MOI_STANDARD
+  diagnostic_question: Ring vs disc of same mass
+  evidence: Rimoldini and Singh 2005
+- code: MOI_PARALLEL_NON_CM
+  label: Shifts with Md² from an axis that is not through the CM
+  concept_code: PHY.ROT.MOI_PARALLEL
+  diagnostic_question: 'Rod: from end axis to another off-centre axis'
+  evidence: Teacher reports
+- code: MOI_PERP_3D
+  label: Applies the perpendicular axis theorem to a 3-D body
+  concept_code: PHY.ROT.MOI_PERPENDICULAR
+  diagnostic_question: 'Sphere: I_z = I_x + I_y?'
+  evidence: Teacher reports
+- code: EQ_FORGET_OWN_WEIGHT
+  label: Leaves out the beam's own weight
+  concept_code: PHY.ROT.EQUILIBRIUM
+  diagnostic_question: Metre rule balance with one hung mass
+  evidence: Teacher reports
+- code: PULLEY_EQUAL_TENSION
+  label: Takes tension equal on both sides of a massive pulley
+  concept_code: PHY.ROT.PULLEY_SYSTEMS
+  diagnostic_question: Atwood with heavy pulley
+  evidence: Teacher reports
+- code: ROLL_FRICTION_OPPOSES
+  label: Thinks friction always slows a rolling body or always points backwards
+  concept_code: PHY.ROT.ROLL_DYNAMICS
+  diagnostic_question: 'Force at the top of a rolling sphere: friction direction?'
+  evidence: Hardest survey item for intro and upper-level students (Rimoldini and Singh 2005)
+- code: ROLL_CONTACT_MOVING
+  label: Thinks the contact point moves at the speed of the centre
+  concept_code: PHY.ROT.ROLL_KINEMATICS
+  diagnostic_question: Speed of the bottom point of a rolling tyre
+  evidence: Most students missed it (Rimoldini and Singh 2005)
+- code: ROLL_MASS_MATTERS
+  label: Thinks heavier bodies roll down faster
+  concept_code: PHY.ROT.ROLL_DYNAMICS
+  diagnostic_question: Heavy vs light solid ball race
+  evidence: Teacher reports
+- code: ROLL_FORGET_ROT_KE
+  label: Leaves out rotational KE in rolling energy
+  concept_code: PHY.ROT.ROLL_ENERGY
+  diagnostic_question: Max height of a rolling ball
+  evidence: Teacher reports
+- code: TOPPLE_HIGH_FRICTION_STICKS
+  label: Thinks very high friction keeps a block still at any angle
+  concept_code: PHY.ROT.TOPPLING
+  diagnostic_question: Cube on a steep rough incline
+  evidence: Fewer than a third predicted tumbling (Rimoldini and Singh 2005)
+- code: ANGMOM_KE_CONSERVED
+  label: Assumes KE is conserved whenever L is
+  concept_code: PHY.ROT.ANGMOM_CONSERVATION
+  diagnostic_question: 'Skater pulls arms in: KE?'
+  evidence: Teacher reports
+- code: ANGMOM_STRAIGHT_LINE_ZERO
+  label: Thinks a body moving in a straight line has no angular momentum
+  concept_code: PHY.ROT.ANGMOM_PARTICLE
+  diagnostic_question: 'Car on straight road: L about a roadside point'
+  evidence: Teacher reports
+- code: ANGMOM_PIVOT_MOMENTUM
+  label: Conserves linear momentum in a collision with a pivoted body
+  concept_code: PHY.ROT.ROT_COLLISIONS
+  diagnostic_question: Bullet into hinged rod
+  evidence: Teacher reports
+- code: CM_INSIDE_BODY
+  label: Thinks the centre of mass must lie inside the body
+  concept_code: PHY.ROT.CM_DISCRETE
+  diagnostic_question: CM of a ring or boomerang
+  evidence: Teacher reports

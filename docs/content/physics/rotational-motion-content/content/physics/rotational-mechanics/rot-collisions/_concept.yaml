@@ -1,0 +1,18 @@
+# Angular momentum · Main + Adv
+# A student can: Coupled discs; particle hits pivoted rod; KE loss; elastic hits; choose the point to conserve L
+concept: PHY.ROT.ROT_COLLISIONS
+name: Rotational collisions
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.ROT.ANGMOM_CONSERVATION
+- PHY.COL.COLLISIONS
+misconceptions:
+- code: ANGMOM_PIVOT_MOMENTUM
+  label: Conserves linear momentum in a collision with a pivoted body
+- code: ANGMOM_KE_CONSERVED
+  label: Assumes kinetic energy is conserved whenever angular momentum is
+review:
+  status: draft
+  author: ''
+  reviewer: ''
