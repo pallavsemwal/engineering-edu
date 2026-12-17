@@ -21,11 +21,12 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 
 ## In flight
 - #11: Google sign-in, profile and date of birth. Built, in review. Not yet tried with a real Google account.
+- #19: swappable AI gateway for Gemini and any service that copies OpenAI's format. Built, in review.
 
 ## Next 3
-1. #19: swappable AI gateway.
-2. #12: staff roles.
-3. #13: guardian consent. Needs a short spec first.
+1. #12: staff roles.
+2. #13: guardian consent. Needs a short spec first.
+3. #15: import Concepts and Problems. Needs the pilot Concepts.
 
 ## Build order
 1. Foundation: #8 to #10
@@ -47,7 +48,7 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 - **Missing prerequisites.** 12 prerequisite Concepts belong to Chapters with no files yet. The import will warn, not fail.
 
 ## Before any real student joins
-- AI model chosen by comparing several (ADR-0004), with its cost per student worked out
+- AI model chosen by comparing several (ADR-0004), with its cost per student worked out, on a service that runs in India
 - Hosting and email providers chosen and approved
 - Legal and compliance sign-off, owned by the legal team. The retention clean-up job has no ticket until periods are confirmed.
 - Verified Razorpay business account, for real payments
@@ -57,7 +58,10 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 - No layering check yet (import-linter for api -> services -> repositories); add it with the first real feature.
   End-to-end tests arrive with the approver screen (#17).
 - CodeQL is not enabled: on a private repo it needs GitHub Advanced Security (paid). Decide before enabling.
-- KaTeX and the LLM gateway are not installed yet; they arrive with the first ticket that needs them.
+- KaTeX is not installed yet; it arrives with the first ticket that needs it.
+- **No AI service that runs in India is set up.** Gemini's ordinary API has no region setting, and its free plan lets Google
+  use what is sent. Use made-up text only. Vertex AI in an India region would need a new adapter, because it signs in
+  differently. A service that copies OpenAI's format and runs in India needs only settings.
 - Behind a proxy or load balancer, uvicorn must be told to trust it (`--forwarded-allow-ips`), or every visitor shares
   one sign-in limit. Set this up with hosting.
 - `redis` stays on version 5 because `arq` doesn't support newer ones yet.
