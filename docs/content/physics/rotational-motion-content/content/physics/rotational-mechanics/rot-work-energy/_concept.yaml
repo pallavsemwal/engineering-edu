@@ -1,0 +1,18 @@
+# Rotational dynamics · Main
+# A student can: W = ∫τ dθ, KE = ½Iω², P = τω; energy conservation for rotating systems
+concept: PHY.ROT.ROT_WORK_ENERGY
+name: Rotational work, energy and power
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.ROT.FIXED_AXIS_DYNAMICS
+- PHY.WEP.WORK_ENERGY
+misconceptions:
+- code: ROT_KE_MISSED
+  label: Leaves out rotational kinetic energy
+- code: POWER_F_V_FOR_SPIN
+  label: Uses P = F v for a spinning body instead of P = torque times omega
+review:
+  status: draft
+  author: ''
+  reviewer: ''

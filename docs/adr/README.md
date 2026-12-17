@@ -6,4 +6,9 @@ a decision, write a new ADR that supersedes it and mark the old one "Superseded 
 
 | # | Title | Status |
 |---|-------|--------|
-| 0001 | [Technology stack](0001-technology-stack.md) | Accepted |
+| 0001 | [Technology stack](0001-technology-stack.md) | Accepted (default LLM model superseded by 0004) |
+| 0002 | [Use LangGraph for the tutor](0002-langgraph-for-tutor.md) | Accepted |
+| 0003 | [Sell one-time passes, not subscriptions](0003-one-time-passes.md) | Accepted |
+| 0004 | [Keep the AI model swappable](0004-swappable-ai-models.md) | Accepted |
+| 0005 | [AI can draft Problems, but a teacher approves each one](0005-ai-drafted-questions.md) | Accepted |
+| 0006 | [Put Mastery behind an interface](0006-pluggable-mastery-model.md) | Accepted |

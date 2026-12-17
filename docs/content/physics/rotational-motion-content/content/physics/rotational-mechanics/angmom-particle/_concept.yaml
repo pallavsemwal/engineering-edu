@@ -1,0 +1,18 @@
+# Angular momentum · Main + Adv
+# A student can: L = r × p about a point: circular motion, straight lines, projectiles, central forces
+concept: PHY.ROT.ANGMOM_PARTICLE
+name: Angular momentum of a particle
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.ROT.TORQUE_VECTOR
+- PHY.LOM.MOMENTUM
+misconceptions:
+- code: ANGMOM_STRAIGHT_LINE_ZERO
+  label: Thinks a body moving in a straight line has no angular momentum
+- code: L_DISTANCE_TO_POINT
+  label: Uses distance to the point instead of perpendicular distance to the line of motion
+review:
+  status: draft
+  author: ''
+  reviewer: ''

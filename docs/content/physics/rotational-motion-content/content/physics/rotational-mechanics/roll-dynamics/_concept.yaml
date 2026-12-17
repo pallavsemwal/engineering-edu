@@ -1,0 +1,20 @@
+# Rolling · Main + Adv
+# A student can: Incline acceleration; applied forces at centre, top or via string; size and direction of friction; minimum μ
+concept: PHY.ROT.ROLL_DYNAMICS
+name: Forces in rolling
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.ROT.ROLL_KINEMATICS
+- PHY.ROT.FIXED_AXIS_DYNAMICS
+misconceptions:
+- code: ROLL_FRICTION_OPPOSES
+  label: Thinks friction always slows a rolling body or always points backwards
+- code: ROLL_MASS_MATTERS
+  label: Thinks heavier bodies roll down faster
+- code: KINETIC_FRICTION_IN_ROLLING
+  label: Uses mu N for friction in pure rolling
+review:
+  status: draft
+  author: ''
+  reviewer: ''

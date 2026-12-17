@@ -1,0 +1,18 @@
+# Rotational dynamics · Adv
+# A student can: Integrate friction over a contact area (disc on table, mop); stopping time
+concept: PHY.ROT.FRICTION_TORQUE
+name: Distributed friction torque
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.ROT.FIXED_AXIS_DYNAMICS
+- MATH.CALC.INTEGRATION
+misconceptions:
+- code: FRICTION_AT_RIM
+  label: Takes the friction torque as mu N R, as if all friction acted at the rim
+- code: DM_ELEMENT_WRONG
+  label: Chooses an area element that does not fit the geometry
+review:
+  status: draft
+  author: ''
+  reviewer: ''

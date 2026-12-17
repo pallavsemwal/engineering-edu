@@ -1,6 +1,6 @@
 # ADR-0001: Technology stack
 
-- Status: Accepted
+- Status: Accepted (default LLM model superseded by ADR-0004)
 - Date: 2026-12-16
 - Deciders: Tech team
 

@@ -1,0 +1,17 @@
+# Centre of mass · Main
+# A student can: Find CM of point masses and simple shapes by symmetry
+concept: PHY.ROT.CM_DISCRETE
+name: Centre of mass of particle systems
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- MATH.GEOM.COORDINATE
+misconceptions:
+- code: CM_INSIDE_BODY
+  label: Thinks the centre of mass must lie inside the body
+- code: CM_UNWEIGHTED_AVERAGE
+  label: Averages positions without weighting by mass
+review:
+  status: draft
+  author: ''
+  reviewer: ''

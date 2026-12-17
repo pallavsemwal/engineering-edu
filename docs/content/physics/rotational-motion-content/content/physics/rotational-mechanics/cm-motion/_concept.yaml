@@ -1,0 +1,18 @@
+# Centre of mass · Main
+# A student can: Ma_cm = F_ext; CM stays put with no external force (man on boat, explosions)
+concept: PHY.ROT.CM_MOTION
+name: Motion of the centre of mass
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.ROT.CM_DISCRETE
+- PHY.LOM.MOMENTUM
+misconceptions:
+- code: CM_MOVED_BY_INTERNAL
+  label: Thinks internal forces can move the centre of mass
+- code: DISPLACEMENT_WRONG_FRAME
+  label: Measures displacement relative to the moving object instead of the ground
+review:
+  status: draft
+  author: ''
+  reviewer: ''

@@ -1,0 +1,19 @@
+# Torque and equilibrium · Main + Adv
+# A student can: ΣF = 0 and Στ = 0; beams, metre rules, hinges, cables, shoulders
+concept: PHY.ROT.EQUILIBRIUM
+name: Static equilibrium of rigid bodies
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.ROT.TORQUE_LEVER
+misconceptions:
+- code: EQ_FORGET_OWN_WEIGHT
+  label: Leaves out the beam's own weight
+- code: HINGE_ALONG_BEAM
+  label: Assumes the hinge force acts along the beam
+- code: FORCES_ONLY
+  label: Balances forces but not torques
+review:
+  status: draft
+  author: ''
+  reviewer: ''

@@ -1,0 +1,18 @@
+# Extensions · Main + Adv
+# A student can: T = 2π√(I/mgd); torsion constant; ties to Oscillations
+concept: PHY.ROT.PHYSICAL_PENDULUM
+name: Physical and torsional pendulums
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.ROT.MOI_PARALLEL
+- PHY.OSC.SHM
+misconceptions:
+- code: SIMPLE_PENDULUM_FORMULA
+  label: Uses the simple pendulum formula for a rigid body
+- code: PIVOT_TO_END_DISTANCE
+  label: Measures the distance from the pivot to the end instead of to the centre of mass
+review:
+  status: draft
+  author: ''
+  reviewer: ''

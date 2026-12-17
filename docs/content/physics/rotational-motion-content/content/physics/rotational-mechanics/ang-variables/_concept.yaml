@@ -1,0 +1,18 @@
+# Foundations · Main
+# A student can: Use θ, ω, α with right-hand rule; know ω, τ, L are axial vectors
+concept: PHY.ROT.ANG_VARIABLES
+name: Angular variables as vectors
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- MATH.VEC.COMPONENTS
+- MATH.VEC.CROSS_PRODUCT
+misconceptions:
+- code: OMEGA_ALONG_VELOCITY
+  label: Draws angular velocity along the velocity instead of along the axis
+- code: AXIAL_VECTOR_FLIP
+  label: Thinks angular velocity, torque and angular momentum flip with the position vector
+review:
+  status: draft
+  author: ''
+  reviewer: ''

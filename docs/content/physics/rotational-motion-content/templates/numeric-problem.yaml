@@ -1,0 +1,49 @@
+# Copy into the concept folder and rename to the id, e.g. PHY-ROT-TORQUE_LEVER-0001.yaml
+id: PHY-ROT-CONCEPT_NAME-0001
+version: 1
+concept: PHY.ROT.CONCEPT_NAME
+also_tests: []                      # optional: other concept codes the problem needs
+difficulty: 1                       # 1 (easy) to 5 (hard)
+type: numeric
+source: original                    # original | pyq | adapted
+source_ref: ""                      # paper, year and question number for pyq or adapted
+estimated_minutes: 3
+stem: |
+  Question text. Maths between $ signs, units like $10\,\text{N}$.
+images: []                          # optional; see the format guide
+answer:
+  value: 0                          # plain number, no unit
+  unit: N m
+  tolerance: 0.01
+solution_steps:
+  - text: |
+      First step in words.
+    latex: |
+      x = 1
+  - text: |
+      Last step must reach the answer.
+    latex: |
+      x = 1
+hints:
+  nudge: |
+    A question that points the way.
+  principle: |
+    The idea to use.
+  guided_step: |
+    The first move.
+  walkthrough: |
+    Nearly the whole method, without the final number.
+misconceptions:
+  - code: FIRST_MISCONCEPTION       # must exist in _concept.yaml
+    wrong_answer: 0                 # plain number this mistake produces
+    feedback: |
+      Ask, don't tell: a question that leads the student to the slip.
+alternate_explanations:
+  - style: analogy                  # analogy | diagram_first | algebra_first
+    text: |
+      Another way to see it.
+review:
+  status: draft                     # draft | in_review | approved | rejected
+  author: ""
+  reviewer: ""
+  notes: ""

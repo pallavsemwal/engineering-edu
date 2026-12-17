@@ -1,0 +1,19 @@
+# Foundations · Main
+# A student can: Tell pure translation, pure rotation and combined motion apart; use constraint relations
+concept: PHY.ROT.RIGID_BODY
+name: Rigid body and kinds of motion
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.LOM.NEWTON_LAWS
+misconceptions:
+- code: RIGID_SAME_VELOCITY
+  label: Thinks every point of a rigid body moves with the same velocity
+- code: RIGID_ROTATES_ABOUT_CM_ONLY
+  label: Thinks a body can only rotate about its centre of mass
+- code: CONSERVATION_CONDITIONS_MIXED
+  label: Mixes up the conditions for conserving momentum and angular momentum
+review:
+  status: draft
+  author: ''
+  reviewer: ''

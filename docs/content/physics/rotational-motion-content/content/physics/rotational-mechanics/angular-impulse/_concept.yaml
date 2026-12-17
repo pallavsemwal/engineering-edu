@@ -1,0 +1,18 @@
+# Angular momentum · Main + Adv
+# A student can: τ = dL/dt; ∫τ dt = ΔL; impulses on free bodies give v_cm and ω
+concept: PHY.ROT.ANGULAR_IMPULSE
+name: Torque as rate of change of L, angular impulse
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.ROT.ANGMOM_RIGID
+- PHY.LOM.IMPULSE
+misconceptions:
+- code: ROTATES_ABOUT_END
+  label: Assumes a free rod struck at one end rotates about the other end
+- code: IMPULSE_NO_SPIN
+  label: Thinks an off-centre impulse gives only translation
+review:
+  status: draft
+  author: ''
+  reviewer: ''

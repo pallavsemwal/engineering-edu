@@ -1,0 +1,22 @@
+# Exported from rotational-motion-question-research.xlsx, sheet 'Read me'.
+# Research data, not part of the content format yet.
+sheet: Read me
+rows:
+- item: What this is
+  detail: 'Research base for the Rotational Motion chapter: every concept, every problem type, and every JEE past question we could find, mapped together so we can build a question bank that runs from understanding to JEE Advanced.'
+- item: Scope
+  detail: Concepts cover NCERT Class 11 'System of Particles and Rotational Motion', plus the JEE Advanced extensions. Centre of mass is included because the chapter depends on it, although JEE lists its questions separately.
+- item: Past questions
+  detail: 127 JEE Main questions (Jan 2019 to Apr 2026) and 75 JEE Advanced / IIT-JEE questions (2000 to 2026), from the ExamSide archive. Questions are paraphrased in one line, not copied; open the source for full text and options.
+- item: Levels
+  detail: 'L1 Understand: concept check, no or one step.  L2 Apply: one formula, one step.  L3 Practise: multi-step, NCERT and HC Verma exercise level.  L4 JEE Main: two ideas combined, exam timing.  L5 JEE Advanced: choosing the method is the hard part, or several concepts at once.'
+- item: How the sheets link
+  detail: Each past question carries a Problem type ID (P01 to P63). Problem types belong to one Concept. Counts on the Concepts, Problem types and Coverage plan sheets are live formulas, so re-tagging a question updates them.
+- item: Sheets
+  detail: Concepts · Problem types · PYQ JEE Main · PYQ JEE Advanced · Coverage plan · Teaching approaches · Book map · Misconceptions · Sources
+- item: Concept codes
+  detail: Written as PHY.ROT.<NAME> to match the content format guide, so they can become _concept.yaml files later. Draft codes, not yet agreed with engineering.
+- item: Caveats
+  detail: A few JEE Advanced items had truncated text on the source; they are marked 'Classification approximate'. JEE Main questions before 2019 (about 160 more, 2002 to 2018) are not yet logged. DC Pandey and Cengage were not reviewed in this pass.
+- item: As of
+  detail: 16 Dec 2026

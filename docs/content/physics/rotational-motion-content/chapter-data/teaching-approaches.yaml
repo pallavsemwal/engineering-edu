@@ -1,0 +1,46 @@
+# Exported from rotational-motion-question-research.xlsx, sheet 'Teaching approaches'.
+# Research data, not part of the content format yet.
+sheet: Teaching approaches
+rows:
+- teacher_or_source: NCERT Class 11, Ch 6
+  style: 'Builder: from particles to rigid bodies'
+  order_of_topics: System of particles and CM → rigid body motion → cross product → torque and angular momentum → equilibrium → moment of inertia → fixed-axis kinematics → fixed-axis dynamics → angular momentum about a fixed axis → rolling
+  signature_moves: Derives each rigid-body law from Newton's laws for particles; vector product introduced inside the chapter
+  what_to_borrow_for_proveit: The base order for L1–L3; every concept card can cite its NCERT anchor
+  source: NCERT textbook
+- teacher_or_source: MIT 8.01 (Fall 2016), lessons 28–37
+  style: University mechanics
+  order_of_topics: Rigid body motion → moment of inertia → torque → rotational dynamics → L of a point particle → L of a rigid body about a fixed axis → torque and angular impulse → rolling kinematics → rolling dynamics → rolling KE and L; gyroscopes as an optional deep dive
+  signature_moves: Angular momentum of a single particle about a point comes before rigid bodies; rolling split into three lessons (kinematics, dynamics, energy and L)
+  what_to_borrow_for_proveit: Teach L about a point early (it is the most-asked JEE Advanced tool); split rolling into three cards
+  source: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/assignments
+- teacher_or_source: HC Verma, Concepts of Physics Vol 1, Ch 10
+  style: Graded problem ladder
+  order_of_topics: 'Exercises run: angular kinematics → linear–angular links → MI → torque → constant-torque rotation → pulleys and inclines → equilibrium and ladders → angular momentum → impulses and collisions → energy of pivoted bodies → rolling → rolling with friction → rolling, sliding and impacts'
+  signature_moves: 22 short-answer concept questions, 26 single-correct, 15 multi-correct and 86 numerical exercises; concept questions before numbers
+  what_to_borrow_for_proveit: 'Copy the ladder shape: concept checks, then objective, then numericals, inside each concept'
+  source: https://www.shaalaa.com/textbook-solutions/c/hc-verma-solutions-concepts-of-physics-volume-1-and-2-english-chapter-10-rotational-mechanics_588
+- teacher_or_source: I.E. Irodov, Problems in General Physics, §1.5
+  style: Calculus-heavy stretch
+  order_of_topics: MI by integration → resultant forces and torque → fixed-axis rotation with strings and friction → angular momentum form → rolling
+  signature_moves: Variable-density MI, friction torque that depends on ω, Maxwell disc; problems where the method must be built
+  what_to_borrow_for_proveit: Source of L5 stretch ideas for MOI_INTEGRATION, FRICTION_TORQUE and PULLEY_SYSTEMS
+  source: https://byjus.com/jee/ie-irodov-solutions-part-1-dynamics-of-a-solid-body
+- teacher_or_source: JEE coaching approach (Kota style)
+  style: Exam coach
+  order_of_topics: Prerequisites (work–energy, CM, momentum) → derive MI by integration → torque with right-hand rule → angular momentum → combined translation and rotation, pure rolling
+  signature_moves: 'Derive rather than memorise MI; angular momentum ''at least once a year''; pure rolling ''almost certain''; standard tricks: torque about contact point, conserve L about the pivot'
+  what_to_borrow_for_proveit: Weights for L4–L5; trick cards as 'Spot it in a problem' steps
+  source: https://byjus.com/question-answer/how-to-prepare-rotation-up-to-adv-level-how-to-start-prep ; https://www.pw.live/iit-jee/exams/rotational-motion-weightage-in-jee-main
+- teacher_or_source: Physics education research (Rimoldini and Singh, 2005)
+  style: Diagnose, then teach
+  order_of_topics: Conceptual survey first, then targeted teaching of the ideas students get wrong
+  signature_moves: Found the same rotation errors in algebra-based, calculus-based and upper-level students; more maths did not fix them; friction in rolling was the hardest item
+  what_to_borrow_for_proveit: Put intuition checks before numbers at every level; use the misconceptions sheet for wrong-answer feedback
+  source: https://arxiv.org/abs/physics/0510080
+- teacher_or_source: ProveIt learning loop (our pilot doc)
+  style: Intuition into practice
+  order_of_topics: 'Six ideas: centre of mass → torque and balance → moment of inertia → spinning up → angular momentum → rolling'
+  signature_moves: Notice → name it → watch one solved → practise five → watch for
+  what_to_borrow_for_proveit: The card structure for each concept; this sheet supplies the problems behind 'practise five' at every level
+  source: https://claude.ai/artifact/CfUW7VhbkuFbjq1chg2DC7

@@ -5,8 +5,8 @@ Detailed choices live in docs/adr/.
 
 ## Shape today
 ```
-frontend (React/Vite) --HTTP--> backend (FastAPI) --> Postgres 16 + pgvector
-                                       |------------> Redis (cache, rate limits, Arq queue)
+approver screen (frontend/) ----------HTTP--> backend (FastAPI) --> Postgres 16 + pgvector
+student and guardian screens (elsewhere) --------^      |---------> Redis (cache, rate limits, Arq queue)
 pipelines/ (offline jobs) -----------------------> Postgres
 ```
 Only `GET /health` exists so far.
@@ -14,7 +14,9 @@ Only `GET /health` exists so far.
 ## Big ideas
 - Students solve problems; every action is recorded as an event.
 - Events feed a mastery estimate per concept (simple model first, swappable later).
-- Content is organised as chapters -> concepts -> problems, and only reviewed content is shown.
+- Content is organised as subjects -> units -> chapters -> concepts -> problems, and only approved content is shown.
+- The tutor is an agent built with LangGraph (ADR-0002). Code, not the agent, enforces marking, the solution lock and daily limits.
+- AI models are swappable behind one gateway (ADR-0004), and so is the mastery model (ADR-0006).
 - Background jobs handle anything slow or scheduled.
 
 ## Backend layout

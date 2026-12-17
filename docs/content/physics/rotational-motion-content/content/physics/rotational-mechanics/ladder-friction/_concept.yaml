@@ -1,0 +1,18 @@
+# Torque and equilibrium · Main + Adv
+# A student can: Limiting friction with torque balance; reaction ratios; how high a person can climb
+concept: PHY.ROT.LADDER_FRICTION
+name: Ladders and walls with friction
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.ROT.EQUILIBRIUM
+- PHY.LOM.FRICTION
+misconceptions:
+- code: FRICTION_ALWAYS_LIMITING
+  label: Sets friction to mu N when it is not limiting
+- code: WALL_FRICTION_IGNORED
+  label: Forgets friction at a rough wall
+review:
+  status: draft
+  author: ''
+  reviewer: ''

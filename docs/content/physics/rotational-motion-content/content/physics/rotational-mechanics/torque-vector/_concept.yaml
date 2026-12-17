@@ -1,0 +1,18 @@
+# Torque and equilibrium · Main
+# A student can: τ = r × F from components; direction; about any point
+concept: PHY.ROT.TORQUE_VECTOR
+name: Torque as a cross product
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- MATH.VEC.COMPONENTS
+- MATH.VEC.CROSS_PRODUCT
+misconceptions:
+- code: CROSS_ORDER_REVERSED
+  label: Works out F cross r instead of r cross F
+- code: CONST_FORCE_CONST_TORQUE
+  label: Thinks a constant force gives a constant torque on a moving particle
+review:
+  status: draft
+  author: ''
+  reviewer: ''

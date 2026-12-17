@@ -1,0 +1,18 @@
+# Moment of inertia · Main
+# A student can: I = I_cm + Md² for off-centre, tangent and shifted axes
+concept: PHY.ROT.MOI_PARALLEL
+name: Parallel axis theorem
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.ROT.MOI_STANDARD
+- PHY.ROT.CM_DISCRETE
+misconceptions:
+- code: MOI_PARALLEL_NON_CM
+  label: Shifts by M d squared from an axis that is not through the centre of mass
+- code: PARALLEL_SIGN_WRONG
+  label: Adds M d squared when moving towards the centre-of-mass axis instead of subtracting
+review:
+  status: draft
+  author: ''
+  reviewer: ''

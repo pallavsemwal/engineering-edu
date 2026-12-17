@@ -2,35 +2,60 @@
 
 Read this first in every session. Update it last, in the same PR as the work.
 
-_Last updated: 2026-12-16_
+_Last updated: 2026-12-17_
 
 ## Current milestone
-M0: repo foundation. Skeleton, docs-as-memory and CI, no product features yet.
+M1: foundation and accounts. The work is split into 30 tickets, the sub-issues of #7.
 
 ## Done
-- Root CLAUDE.md, module CLAUDE.md files (backend, frontend, pipelines).
-- Docs skeleton: STATUS, specs/, adr/ (template + ADR-0001 stack), architecture.md, compliance.md.
-- Slash commands: /start-ticket, /wrap-up, /new-spec, /new-adr.
-- backend/: uv project, FastAPI app with GET /health and a test, ruff, mypy (strict), Alembic initialised (no migrations yet).
-- frontend/: Vite + React + TS placeholder page, oxlint, vitest smoke test.
-- infra/docker-compose.yml: Postgres 16 + pgvector, Redis 7.
-- GitHub Actions CI: backend lint (incl. ruff S/Bandit), mypy, pytest with a 90% branch-coverage gate, pip-audit;
-  frontend oxlint, vitest with a 90% coverage gate, pnpm audit, build; gitleaks secret scan.
-- Dependabot for uv, npm and GitHub Actions.
-- Claude Code hooks (.claude/settings.json): lint/types after each edit, tests before stopping,
-  block edits to committed migrations.
+- Repo foundation (PR #1): FastAPI app with GET /health, Alembic set up with no migrations yet, React placeholder,
+  Postgres + pgvector and Redis in Docker.
+- CI: lint (incl. ruff S/Bandit), strict mypy, 90% branch-coverage gates, dependency audits, gitleaks. Dependabot is on.
+- Slash commands and Claude Code hooks.
+- Product design agreed: `GLOSSARY.md`, ADR-0002 to ADR-0006, and the parent spec `docs/specs/0000-proveit-backend.md` (#7).
+- Agent skills set up in `docs/agents/`.
+- First content pack received: Rotational Motion, in `docs/content/`.
 
 ## In flight
-- Nothing.
+- #8: merge the design docs with `main`.
+- #9: database access and real-service tests. Failing tests first, then review, then code.
 
 ## Next 3
-1. Write the first spec (likely the content model: chapters -> concepts -> problems with review states) and stop for review.
-2. Database session and repository base class, plus a query-count test helper for N+1 checks.
-3. Consent ledger spec (guardian consent check before any student data is processed).
+1. #10: background jobs, safe logs and errors.
+2. #11: Google sign-in.
+3. #19: swappable AI gateway (can run beside #11).
+
+## Build order
+1. Foundation: #8 to #10
+2. Accounts: #11 to #14
+3. Content and the AI gateway: #15 to #20
+4. Plans and payments: #21 to #23
+5. Learning: #24 to #29
+6. Tutor and Lessons: #30 to #35. A small private test with adult students comes after the tutor and progress work.
+7. Notebook Photos and the Visitor sample: #36 and #37
+
+## Content questions, needed before #15 and #34
+- **The pack has no Problem files.** It has 39 draft Concepts and one-line paraphrases of 202 past questions.
+  Their full text and answers still need to be written or licensed.
+- **Pilot size.** The pilot is 3 Chapters and 6 Concepts, but this Chapter alone has 39. Which Concepts are in?
+- **No teaching material.** The format has no place for a Concept's main explanation or worked examples. This blocks #34.
+- **No Unit field.** The format has subject and chapter only.
+- **Codes with underscores** such as `PHY-ROT-TORQUE_LEVER-0001` will be accepted. Tell the content team.
+- **Missing prerequisites.** 12 prerequisite Concepts belong to Chapters with no files yet. The import will warn, not fail.
+
+## Before any real student joins
+- AI model chosen by comparing several (ADR-0004), with its cost per student worked out
+- Hosting and email providers chosen and approved
+- Legal and compliance sign-off, owned by the legal team. The retention clean-up job has no ticket until periods are confirmed.
+- Verified Razorpay business account, for real payments
+- Guardian consent live
 
 ## Known issues
-- No layering check yet (import-linter for api -> services -> repositories) and no Playwright e2e in CI;
-  add both with the first real feature. Query-count (N+1) test helper comes with the DB session ticket.
+- No layering check yet (import-linter for api -> services -> repositories); add it with the first real feature.
+  End-to-end tests arrive with the approver screen (#17).
 - CodeQL is not enabled: on a private repo it needs GitHub Advanced Security (paid). Decide before enabling.
 - Arq, KaTeX and the LLM gateway are not installed yet; they arrive with the first ticket that needs them.
 - Starlette warns that `httpx` with TestClient is deprecated; harmless for now.
+- The `triage` and `domain-modelling` skills refer to supporting files that were never copied in.
+- The Claude Code hooks call `python3`, which some Windows machines don't have. There, lint-after-edit and the
+  committed-migration guard silently do nothing.

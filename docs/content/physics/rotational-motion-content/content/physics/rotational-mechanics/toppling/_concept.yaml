@@ -1,0 +1,18 @@
+# Torque and equilibrium · Adv
+# A student can: Find whether a block tips or slides; force to topple; cylinder over a step
+concept: PHY.ROT.TOPPLING
+name: Toppling versus sliding
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.ROT.EQUILIBRIUM
+- PHY.LOM.FRICTION
+misconceptions:
+- code: TOPPLE_HIGH_FRICTION_STICKS
+  label: Thinks very high friction keeps a block still at any angle
+- code: NORMAL_AT_CENTRE
+  label: Keeps the normal force at the centre of the base when the block is about to tip
+review:
+  status: draft
+  author: ''
+  reviewer: ''

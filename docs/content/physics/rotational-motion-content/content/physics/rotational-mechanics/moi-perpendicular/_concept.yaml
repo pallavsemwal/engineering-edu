@@ -1,0 +1,17 @@
+# Moment of inertia · Main
+# A student can: I_z = I_x + I_y for flat bodies; diameters, corners of plates
+concept: PHY.ROT.MOI_PERPENDICULAR
+name: Perpendicular axis theorem
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.ROT.MOI_STANDARD
+misconceptions:
+- code: MOI_PERP_3D
+  label: Applies the perpendicular axis theorem to a 3-D body
+- code: PERP_AXES_NOT_CONCURRENT
+  label: Uses axes that do not meet at one point
+review:
+  status: draft
+  author: ''
+  reviewer: ''

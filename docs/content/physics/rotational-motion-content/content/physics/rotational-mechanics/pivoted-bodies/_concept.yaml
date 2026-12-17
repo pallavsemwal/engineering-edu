@@ -1,0 +1,18 @@
+# Rotational dynamics · Main + Adv
+# A student can: Initial α and hinge force on release; ω at an angle; instant after a string is cut; sliding rods
+concept: PHY.ROT.PIVOTED_BODIES
+name: Pivoted and falling bodies
+subject: Physics
+chapter: Rotational mechanics
+prerequisites:
+- PHY.ROT.FIXED_AXIS_DYNAMICS
+- PHY.ROT.ROT_WORK_ENERGY
+misconceptions:
+- code: HINGE_FORCE_EQUALS_WEIGHT
+  label: Takes the hinge force as equal to the weight
+- code: OLD_TENSION_USED
+  label: Uses the equilibrium tension just after a string is cut
+review:
+  status: draft
+  author: ''
+  reviewer: ''
