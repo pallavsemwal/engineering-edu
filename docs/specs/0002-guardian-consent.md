@@ -1,7 +1,7 @@
 # Spec: Guardian consent
 
 - Ticket: #13
-- Status: in review
+- Status: built
 - Owner: Tech team
 - Last updated: 2026-12-17
 
@@ -41,8 +41,8 @@ can use the app, and the server looks at it on every personal request.
 - Links are sent in a request body, never in an address, so they don't end up in logs.
 
 ## Data
-- `consent_requests`: student, Guardian's email address, hash of the link, when it expires, when it was used. The address is
-  cleared when the request is used, replaced or expired.
+- `consent_requests`: student, Guardian's email address, hash of the link, when it expires, when it was closed. The address is
+  cleared when the request is used or replaced, or within an hour of expiring.
 - `consent_events`: the logbook. Student, who acted, approved or withdrawn, version of the notice, and time. The database
   itself refuses edits and deletes.
 - `guardian_links`: student and Guardian. One Guardian for each student.
@@ -75,13 +75,13 @@ plus a student reaching the app from sign-in to approval.
 ## Acceptance criteria
 As in #13.
 
-## Open questions
-Each has a suggested answer, and "yes" accepts it.
-1. Does the link work for 7 days? *Suggested: yes, as a setting.*
-2. Can the Guardian approve with a Google account that differs from the emailed address? *Suggested: yes. Many people's
+## Decisions
+All agreed on 2026-12-17.
+1. Does the link work for 7 days? *Yes, as a setting.*
+2. Can the Guardian approve with a Google account that differs from the emailed address? *Yes. Many people's
    usual address isn't a Google one.*
-3. When a student turns 18, does the Guardian's access end, and must the student agree for themselves? *Suggested: yes.*
-4. Is withdrawing final, so that data is deleted within 7 days and the student would start again? *Suggested: yes.*
-5. May we add Mailpit, a free test inbox in Docker, for development? *Suggested: yes. It never runs in production.*
-6. Do we send through ordinary SMTP, so that any provider works by changing settings? *Suggested: yes. It needs no new
+3. When a student turns 18, does the Guardian's access end, and must the student agree for themselves? *Yes.*
+4. Is withdrawing final, so that data is deleted within 7 days and the student would start again? *Yes.*
+5. May we add Mailpit, a free test inbox in Docker, for development? *Yes. It never runs in production.*
+6. Do we send through ordinary SMTP, so that any provider works by changing settings? *Yes. It needs no new
    package. Amazon SES in Mumbai is a good first choice for real emails.*

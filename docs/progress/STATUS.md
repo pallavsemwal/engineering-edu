@@ -23,9 +23,11 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 - #11: Google sign-in, profile and date of birth. Built, in review. Not yet tried with a real Google account.
 - #19: swappable AI gateway for Gemini and any service that copies OpenAI's format. Built, in review.
 - #12: staff roles, their record of changes, and a command that makes the first admin. Built, in review.
+- #13: guardian consent, with Mailpit as the test inbox. Built, in review. Built before account deletion (#14), so
+  withdrawing stops access but doesn't delete data yet.
 
 ## Next 3
-1. #13: guardian consent. The spec is in review: `docs/specs/0002-guardian-consent.md`.
+1. #14: account deletion.
 2. #15: import Concepts and Problems. Needs the pilot Concepts.
 3. #16: approve and browse content.
 
@@ -53,7 +55,8 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 - Hosting and email providers chosen and approved
 - Legal and compliance sign-off, owned by the legal team. The retention clean-up job has no ticket until periods are confirmed.
 - Verified Razorpay business account, for real payments
-- Guardian consent live
+- Guardian consent live, with final wording for the notice and email from the legal team (both are drafts in the code)
+- Account deletion (#14) live: withdrawing consent promises deletion within 7 days
 
 ## Known issues
 - No layering check yet (import-linter for api -> services -> repositories); add it with the first real feature.

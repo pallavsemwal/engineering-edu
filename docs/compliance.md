@@ -11,7 +11,9 @@ a PR that breaks one is not merged. When in doubt, ask before building.
 ## Consent
 - Before processing data of a student under 18, check for active guardian consent in the consent ledger.
 - Adult students give their own consent, recorded in the same ledger.
-- The ledger is append-only: grants and withdrawals are events with timestamps.
+- The ledger is append-only: grants and withdrawals are events with timestamps. The database refuses edits and deletes.
+- A Guardian's approval stops counting when the student turns 18. The student must then agree for themselves.
+- Withdrawing is final. The student would have to start again with a new account.
 - Withdrawal or account deletion stops access immediately. Data is deleted within 7 days, except records the law requires, such as payments.
 
 ## What we never do
@@ -31,6 +33,7 @@ a PR that breaks one is not merged. When in doubt, ask before building.
 
 Retention is enforced by scheduled jobs, not by hand. Periods are settings, and the legal team confirms them before real students join.
 Visitor chats are deleted within 24 hours.
+A Guardian's emailed address is cleared when the link is used or replaced, or within an hour of expiring.
 
 ## Guardian visibility
 Guardians see only the Overview: rough overall and chapter progress. Never transcripts, photos, rough work or mistakes.
