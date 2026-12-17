@@ -10,7 +10,8 @@ services:
       POSTGRES_PASSWORD: proveit # local only; never reuse outside dev
       POSTGRES_DB: proveit
     ports:
-      - "5432:5432"
+      # Set PROVEIT_POSTGRES_PORT in infra/.env if 5432 is already taken.
+      - "${PROVEIT_POSTGRES_PORT:-5432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
