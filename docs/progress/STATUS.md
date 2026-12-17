@@ -5,7 +5,7 @@ Read this first in every session. Update it last, in the same PR as the work.
 _Last updated: 2026-12-17_
 
 ## Current milestone
-M1: foundation and accounts. The work is split into 30 tickets, the sub-issues of #7.
+M1: foundation and accounts. The work is split into 31 tickets, the sub-issues of #7.
 
 ## Done
 - Repo foundation (PR #1): FastAPI app with GET /health, Alembic set up with no migrations yet, React placeholder,
@@ -15,15 +15,16 @@ M1: foundation and accounts. The work is split into 30 tickets, the sub-issues o
 - Product design agreed: `GLOSSARY.md`, ADR-0002 to ADR-0006, and the parent spec `docs/specs/0000-proveit-backend.md` (#7).
 - Agent skills set up in `docs/agents/`.
 - First content pack received: Rotational Motion, in `docs/content/`.
+- #9: readiness check, first migration, query counter, tests against real Postgres and Redis.
+- Content is replaceable, in Content Sets (ADR-0007).
 
 ## In flight
-- #8 (design docs merged with `main`) and #9 (readiness check, first migration, query counter, Postgres and Redis in CI)
-  are built on local branches. Neither is pushed or merged yet.
+- #10: background jobs, safe logs and errors. Built, in review.
 
 ## Next 3
-1. #10: background jobs, safe logs and errors.
-2. #11: Google sign-in. Also adds one database session per request, carried over from #9.
-3. #19: swappable AI gateway (can run beside #11).
+1. #11: Google sign-in. Also adds one database session per request, carried over from #9.
+2. #19: swappable AI gateway (can run beside #11).
+3. #12: staff roles.
 
 ## Build order
 1. Foundation: #8 to #10
@@ -55,7 +56,8 @@ M1: foundation and accounts. The work is split into 30 tickets, the sub-issues o
 - No layering check yet (import-linter for api -> services -> repositories); add it with the first real feature.
   End-to-end tests arrive with the approver screen (#17).
 - CodeQL is not enabled: on a private repo it needs GitHub Advanced Security (paid). Decide before enabling.
-- Arq, KaTeX and the LLM gateway are not installed yet; they arrive with the first ticket that needs them.
+- KaTeX and the LLM gateway are not installed yet; they arrive with the first ticket that needs them.
+- `redis` stays on version 5 because `arq` doesn't support newer ones yet.
 - Starlette warns that `httpx` with TestClient is deprecated; harmless for now.
 - The `triage` and `domain-modelling` skills refer to supporting files that were never copied in.
 - The Claude Code hooks call `python3`, which some Windows machines don't have. There, lint-after-edit and the

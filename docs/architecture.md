@@ -9,6 +9,7 @@ approver screen (frontend/) ----------HTTP--> backend (FastAPI) --> Postgres 16 
 student and guardian screens (elsewhere) --------^      |---------> Redis (cache, rate limits, Arq queue)
 pipelines/ (offline jobs) -----------------------> Postgres
 ```
+The same image also runs a background worker (`python -m app.jobs`), which takes jobs from the Arq queue in Redis.
 So far there are two endpoints: `GET /health` (the app is running) and `GET /health/ready` (Postgres and Redis answer).
 
 ## Big ideas
@@ -26,6 +27,7 @@ backend/app/
   services/      business logic (mypy strict)
   repositories/  all database access
   core/          settings and shared plumbing
+  jobs/          background jobs, with shared retries, time limits and logs
   llm/           the only place that talks to LLM providers
 ```
 

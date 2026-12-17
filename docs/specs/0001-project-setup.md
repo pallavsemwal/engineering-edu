@@ -1,7 +1,7 @@
 # Spec: Finish the project setup
 
 - Ticket: #9 and #10
-- Status: approved (#9 built, #10 next)
+- Status: built
 - Owner: Tech team
 - Last updated: 2026-12-17
 
@@ -20,7 +20,8 @@ jobs, safe logs, and tests that run against real services.
 **#10: Background jobs, safe logs and errors**
 - Docker Compose also runs the API and an Arq worker. One small example job proves that the worker runs.
 - Logs are JSON with a request ID. They never hold request bodies, query strings, cookies or auth headers.
-- Errors share one shape: code, message and request ID, with no internal details.
+- Errors share one shape: code, message and request ID, with no internal details. The request ID is also in the `X-Request-ID` header.
+- Jobs are tried up to 3 times, with a time limit.
 - Outside local development, the app refuses to start if a required setting is missing.
 
 ## Out of scope
