@@ -7,11 +7,18 @@ from collections.abc import Callable, Iterator
 import pytest
 from fastapi.testclient import TestClient
 
-from app.core.config import settings
+from app.core.config import LLM_JOBS, ModelSettings, settings
 from app.main import create_app
 from tests.databases import migrated_database
 
 StartApp = Callable[..., TestClient]
+
+
+@pytest.fixture(autouse=True)
+def no_real_ai(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Never call a real model from a test, even if backend/.env sets one up."""
+    for job in LLM_JOBS:
+        monkeypatch.setattr(settings, f"llm_{job}", ModelSettings())
 
 
 @pytest.fixture

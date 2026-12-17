@@ -17,5 +17,7 @@ Run everything from `backend/` with uv. Never `pip install`.
 - Errors: raise `HTTPException` with a message that is safe to show. Every error leaves as code, message and request ID.
 - Jobs: write an async function, then add `job(function)` to `JOBS` in `app/jobs/__main__.py`. Jobs can run up to
   3 times, so running one again must be safe. Pass IDs as arguments, not personal data.
-- LLM calls only through `app/llm/`. Log tokens and cost there; keep PII out of prompts.
+- AI: `async with open_gateway() as gateway: await gateway.ask("tutor", messages, instructions=...)`. Handle `LLMError`.
+  Only `app/llm/` may talk to a provider, and a test checks this. Keep PII out of prompts. Tests always get the
+  stand-in model. To add a provider, see the top of `app/llm/providers.py`.
 - Tests live in `tests/`, mirroring `app/`. Endpoints get API tests; services get unit tests.
