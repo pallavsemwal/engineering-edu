@@ -9,5 +9,10 @@ Run everything from `backend/` with uv. Never `pip install`.
   Routers never touch the session or run SQL.
 - Every new table model must be imported in `alembic/env.py` so autogenerate sees it.
 - Migrations: autogenerate, then read and fix by hand. Never edit one that has been applied.
+- Logs: `structlog.get_logger(__name__)`. Log IDs, names of things and numbers, never what a person typed, request
+  bodies, real addresses, headers or exception messages. `app/core/logs.py` enforces most of this.
+- Errors: raise `HTTPException` with a message that is safe to show. Every error leaves as code, message and request ID.
+- Jobs: write an async function, then add `job(function)` to `JOBS` in `app/jobs/__main__.py`. Jobs can run up to
+  3 times, so running one again must be safe. Pass IDs as arguments, not personal data.
 - LLM calls only through `app/llm/`. Log tokens and cost there; keep PII out of prompts.
 - Tests live in `tests/`, mirroring `app/`. Endpoints get API tests; services get unit tests.
