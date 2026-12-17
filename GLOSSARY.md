@@ -28,6 +28,8 @@ Content is organised as Subject, Unit, Chapter, Concept, Problem.
 
 **Supporting Concept**: another Concept a Problem uses. It gets no progress from a solve.
 
+**Content Set**: a batch of content from one source that can be made live, replaced or brought back for each Concept. _Avoid_: version, which means a change to one Problem.
+
 **Likely Mistake**: a known way of going wrong on a Problem, recorded with that Problem.
 
 **Hint**: an approved piece of help for a Problem. Hints build up step by step.

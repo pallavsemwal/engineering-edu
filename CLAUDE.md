@@ -34,6 +34,7 @@ This repo is backend only, plus one internal screen for approving content. Stude
 - Students solve problems; every action is recorded as an event.
 - Events feed a mastery estimate per concept (simple model first, swappable later).
 - Content is organised as subjects -> units -> chapters -> concepts -> problems, and only approved content is shown.
+- Content is replaceable (ADR-0007): everything belongs to a Content Set, one set is live per concept, and progress attaches to stable concept codes, never to a set.
 - The tutor may reword approved hints and suggest an unlisted mistake as a question. It never invents physics facts or problems.
 - Background jobs handle anything slow or scheduled.
 

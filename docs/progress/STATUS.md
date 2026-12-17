@@ -35,11 +35,12 @@ M1: foundation and accounts. The work is split into 30 tickets, the sub-issues o
 7. Notebook Photos and the Visitor sample: #36 and #37
 
 ## Content questions, needed before #15 and #34
-- **The pack has no Problem files.** It has 39 draft Concepts and one-line paraphrases of 202 past questions.
-  Their full text and answers still need to be written or licensed.
+- **Problems: start from the existing bank, then replace it** (ADR-0007). The content pack itself has no Problem files.
+  The older project's bank has 44,948 live questions, 797 of them on Rotational Motion and the chapter before it.
+  They need our four Hints and Likely Mistakes before students see them. Better content will be regenerated later.
 - **Pilot size.** The pilot is 3 Chapters and 6 Concepts, but this Chapter alone has 39. Which Concepts are in?
 - **No teaching material.** The format has no place for a Concept's main explanation or worked examples. This blocks #34.
-- **No Unit field.** The format has subject and chapter only.
+- **No Unit field.** The format has subject and chapter only. The existing bank has 21 units we can use.
 - **Codes with underscores** such as `PHY-ROT-TORQUE_LEVER-0001` will be accepted. Tell the content team.
 - **Missing prerequisites.** 12 prerequisite Concepts belong to Chapters with no files yet. The import will warn, not fail.
 
