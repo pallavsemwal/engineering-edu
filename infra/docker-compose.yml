@@ -1,6 +1,7 @@
 # Local development stack. Prod runs in an India region (see docs/compliance.md).
 # Usage: docker compose -f infra/docker-compose.yml up
-name: proveit
+# Keep this name unique on your machine. Docker Compose projects with the same name share containers and data.
+name: engineering-edu
 
 services:
   postgres:
