@@ -53,6 +53,33 @@ jobs:
           uv export --format requirements-txt --no-emit-project -q > /tmp/requirements.txt
           uvx pip-audit -r /tmp/requirements.txt --disable-pip
 
+  stack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Start everything from a clean checkout
+        run: docker compose -f infra/docker-compose.yml up -d --build
+      - name: API becomes ready
+        run: curl --fail --silent --show-error --retry 30 --retry-delay 2 --retry-all-errors http://localhost:8000/health/ready
+      - name: Worker runs a job
+        run: |
+          docker compose -f infra/docker-compose.yml exec -T worker python - <<'PY'
+          import asyncio
+          from arq import create_pool
+          from arq.connections import RedisSettings
+          from app.core.config import settings
+
+          async def main() -> None:
+              pool = await create_pool(RedisSettings.from_dsn(settings.redis_url))
+              job = await pool.enqueue_job("ping")
+              assert await job.result(timeout=20) == "pong"
+
+          asyncio.run(main())
+          PY
+      - name: Show logs
+        if: failure()
+        run: docker compose -f infra/docker-compose.yml logs
+
   frontend:
     runs-on: ubuntu-latest
     defaults:

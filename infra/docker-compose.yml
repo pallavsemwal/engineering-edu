@@ -1,7 +1,19 @@
 # Local development stack. Prod runs in an India region (see docs/compliance.md).
-# Usage: docker compose -f infra/docker-compose.yml up
+# Everything: docker compose -f infra/docker-compose.yml up --build
+# Only what the tests need: docker compose -f infra/docker-compose.yml up -d --wait postgres redis
 # Keep this name unique on your machine. Docker Compose projects with the same name share containers and data.
 name: engineering-edu
+
+x-backend: &backend
+  build: ../backend
+  image: engineering-edu-backend
+  environment:
+    PROVEIT_ENV: local
+    PROVEIT_DATABASE_URL: postgresql+psycopg://proveit:proveit@postgres:5432/proveit
+    PROVEIT_REDIS_URL: redis://redis:6379/0
+  depends_on:
+    postgres:
+      condition: service_healthy
 
 services:
   postgres:
@@ -31,6 +43,31 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+
+  # Applies migrations once, then exits.
+  migrate:
+    <<: *backend
+    command: ["alembic", "upgrade", "head"]
+
+  api:
+    <<: *backend
+    depends_on: &after-migrations
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    ports:
+      - "${PROVEIT_API_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://localhost:8000/health/ready')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  worker:
+    <<: *backend
+    command: ["python", "-m", "app.jobs"]
+    depends_on: *after-migrations
 
 volumes:
   pgdata:
