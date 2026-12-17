@@ -22,6 +22,12 @@ def no_real_ai(monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setattr(settings, f"llm_{job}", ModelSettings())
 
 
+@pytest.fixture(autouse=True)
+def own_job_queue(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Keep test jobs away from a worker that is running on this machine."""
+    monkeypatch.setattr(settings, "job_queue", f"test:{uuid.uuid4().hex}")
+
+
 @pytest.fixture
 def start_app(monkeypatch: pytest.MonkeyPatch) -> Iterator[StartApp]:
     """Start the app, optionally pointed at different services, and stop it after the test."""

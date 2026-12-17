@@ -5,10 +5,13 @@ from typing import Annotated, Self
 from fastapi import APIRouter, HTTPException, status
 from pydantic import AfterValidator, BaseModel
 
+from app.api.consent_access import ConsentDep
 from app.api.signed_in import AccountsDep, SignedIn
 from app.models.accounts import Account
+from app.repositories.consent import ConsentRepository
 from app.services import accounts as service
-from app.services.accounts import DateOfBirthAlreadySet, NextStep
+from app.services.accounts import DateOfBirthAlreadySet
+from app.services.consent import NextStep, next_step
 
 router = APIRouter(prefix="/v1/me", tags=["profile"])
 
@@ -27,13 +30,13 @@ class ProfileResponse(BaseModel):
     next_step: NextStep | None
 
     @classmethod
-    def of(cls, account: Account) -> Self:
+    def of(cls, account: Account, consent: ConsentRepository) -> Self:
         return cls(
             id=account.id,
             name=account.name,
             email=account.email,
             date_of_birth=account.date_of_birth,
-            next_step=service.next_step(account),
+            next_step=next_step(consent, account),
         )
 
 
@@ -42,14 +45,14 @@ class DateOfBirthRequest(BaseModel):
 
 
 @router.get("")
-def read_profile(account: SignedIn) -> ProfileResponse:
+def read_profile(account: SignedIn, consent: ConsentDep) -> ProfileResponse:
     """Your own profile, and what is left to do before you can start."""
-    return ProfileResponse.of(account)
+    return ProfileResponse.of(account, consent)
 
 
 @router.put("/date-of-birth")
 def set_date_of_birth(
-    body: DateOfBirthRequest, account: SignedIn, accounts: AccountsDep
+    body: DateOfBirthRequest, account: SignedIn, accounts: AccountsDep, consent: ConsentDep
 ) -> ProfileResponse:
     """Give your date of birth. This can be done only once."""
     try:
@@ -58,4 +61,4 @@ def set_date_of_birth(
         raise HTTPException(
             status.HTTP_409_CONFLICT, "Your date of birth is already set and can't be changed."
         ) from error
-    return ProfileResponse.of(account)
+    return ProfileResponse.of(account, consent)
