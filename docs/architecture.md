@@ -9,7 +9,7 @@ approver screen (frontend/) ----------HTTP--> backend (FastAPI) --> Postgres 16 
 student and guardian screens (elsewhere) --------^      |---------> Redis (cache, rate limits, Arq queue)
 pipelines/ (offline jobs) -----------------------> Postgres
 ```
-Only `GET /health` exists so far.
+So far there are two endpoints: `GET /health` (the app is running) and `GET /health/ready` (Postgres and Redis answer).
 
 ## Big ideas
 - Students solve problems; every action is recorded as an event.
