@@ -1,0 +1,50 @@
+"""Shared fixtures. Tests use the real Postgres and Redis from infra/docker-compose.yml."""
+
+import socket
+from collections.abc import Callable, Iterator
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app.core.config import settings
+from app.main import create_app
+
+StartApp = Callable[..., TestClient]
+
+
+@pytest.fixture
+def start_app(monkeypatch: pytest.MonkeyPatch) -> Iterator[StartApp]:
+    """Start the app, optionally pointed at different services, and stop it after the test."""
+    clients: list[TestClient] = []
+
+    def start(*, database_url: str | None = None, redis_url: str | None = None) -> TestClient:
+        if database_url is not None:
+            monkeypatch.setattr(settings, "database_url", database_url)
+        if redis_url is not None:
+            monkeypatch.setattr(settings, "redis_url", redis_url)
+        client = TestClient(create_app())
+        client.__enter__()
+        clients.append(client)
+        return client
+
+    yield start
+    for client in clients:
+        client.__exit__(None, None, None)
+
+
+@pytest.fixture
+def closed_port() -> int:
+    """A local port where nothing is listening, so connecting to it really fails."""
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        port: int = sock.getsockname()[1]
+    return port
+
+
+@pytest.fixture
+def silent_port() -> Iterator[int]:
+    """A local port that accepts connections but never replies, like a hung service."""
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        sock.listen()
+        yield sock.getsockname()[1]
