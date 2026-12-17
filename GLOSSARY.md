@@ -10,6 +10,10 @@
 
 **Visitor**: a person using ProveIt without signing up.
 
+**Author**: a staff member who writes content or imports it. Can't make it live.
+
+**Admin**: a staff member who gives and removes staff roles.
+
 **Approver**: a teacher who reviews content and decides whether students can see it.
 
 ## Content
