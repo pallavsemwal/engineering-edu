@@ -3,7 +3,8 @@
 concept: PHY.ROT.MOI_COMPOSITE
 name: Composite and cut-out bodies
 subject: Physics
-chapter: Rotational mechanics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
 prerequisites:
 - PHY.ROT.MOI_PARALLEL
 - PHY.ROT.MOI_PERPENDICULAR

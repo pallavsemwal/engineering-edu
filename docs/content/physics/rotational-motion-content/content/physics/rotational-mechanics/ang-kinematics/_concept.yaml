@@ -3,7 +3,8 @@
 concept: PHY.ROT.ANG_KINEMATICS
 name: Rotation with constant angular acceleration
 subject: Physics
-chapter: Rotational mechanics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
 prerequisites:
 - PHY.ROT.ANG_VARIABLES
 misconceptions:

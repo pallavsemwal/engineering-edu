@@ -3,7 +3,8 @@
 concept: PHY.ROT.FRICTION_TORQUE
 name: Distributed friction torque
 subject: Physics
-chapter: Rotational mechanics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
 prerequisites:
 - PHY.ROT.FIXED_AXIS_DYNAMICS
 - MATH.CALC.INTEGRATION

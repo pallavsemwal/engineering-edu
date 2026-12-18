@@ -38,6 +38,7 @@ Each concept has one `_concept.yaml`. Its misconception list is closed: problems
 | `concept` | Yes | The concept code, for example `PHY.ROT.TORQUE` |
 | `name` | Yes | The name students see |
 | `subject`, `chapter` | Yes | As they appear in the syllabus |
+| `unit` | Yes, unless given on upload | The Unit the chapter is in, for example `Mechanics` |
 | `prerequisites` | Yes, can be empty | Concept codes a student needs first |
 | `misconceptions` | Yes, at least 2 | Each has a `code` (capitals and underscores) and a one-line `label` |
 | `review` | Yes | Same as for problems (see Review workflow) |

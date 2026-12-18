@@ -1,0 +1,10 @@
+# Where this chapter sits in the syllabus, and its ids in the older question bank.
+subject: Physics          # subjectId 2
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
+chapter_id: 232           # chapterId in chap.csv
+chapter_folder: rotational-mechanics
+concept_prefix: PHY.ROT
+class: 11
+jee_main_2027_unit: "Unit 5: Rotational Motion"
+jee_advanced_2026_section: Mechanics

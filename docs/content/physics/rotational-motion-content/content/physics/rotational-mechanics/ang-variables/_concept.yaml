@@ -3,7 +3,8 @@
 concept: PHY.ROT.ANG_VARIABLES
 name: Angular variables as vectors
 subject: Physics
-chapter: Rotational mechanics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
 prerequisites:
 - MATH.VEC.COMPONENTS
 - MATH.VEC.CROSS_PRODUCT

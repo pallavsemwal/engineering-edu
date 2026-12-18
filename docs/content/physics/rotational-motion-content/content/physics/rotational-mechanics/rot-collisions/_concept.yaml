@@ -3,7 +3,8 @@
 concept: PHY.ROT.ROT_COLLISIONS
 name: Rotational collisions
 subject: Physics
-chapter: Rotational mechanics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
 prerequisites:
 - PHY.ROT.ANGMOM_CONSERVATION
 - PHY.COL.COLLISIONS

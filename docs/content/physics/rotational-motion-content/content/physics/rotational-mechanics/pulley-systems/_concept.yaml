@@ -3,7 +3,8 @@
 concept: PHY.ROT.PULLEY_SYSTEMS
 name: Pulleys and strings with massive wheels
 subject: Physics
-chapter: Rotational mechanics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
 prerequisites:
 - PHY.ROT.FIXED_AXIS_DYNAMICS
 - PHY.LOM.NEWTON_LAWS

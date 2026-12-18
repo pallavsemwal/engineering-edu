@@ -3,7 +3,8 @@
 concept: PHY.ROT.ROLL_KINEMATICS
 name: Rolling kinematics
 subject: Physics
-chapter: Rotational mechanics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
 prerequisites:
 - PHY.ROT.LINEAR_ANGULAR
 - PHY.ROT.RIGID_BODY

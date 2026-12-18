@@ -3,7 +3,8 @@
 concept: PHY.ROT.PHYSICAL_PENDULUM
 name: Physical and torsional pendulums
 subject: Physics
-chapter: Rotational mechanics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
 prerequisites:
 - PHY.ROT.MOI_PARALLEL
 - PHY.OSC.SHM

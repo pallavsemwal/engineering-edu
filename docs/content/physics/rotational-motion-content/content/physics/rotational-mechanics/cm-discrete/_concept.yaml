@@ -3,7 +3,8 @@
 concept: PHY.ROT.CM_DISCRETE
 name: Centre of mass of particle systems
 subject: Physics
-chapter: Rotational mechanics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
 prerequisites:
 - MATH.GEOM.COORDINATE
 misconceptions:

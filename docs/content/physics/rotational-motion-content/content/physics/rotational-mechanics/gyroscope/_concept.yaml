@@ -3,7 +3,8 @@
 concept: PHY.ROT.GYROSCOPE
 name: Precession and gyroscopes
 subject: Physics
-chapter: Rotational mechanics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
 prerequisites:
 - PHY.ROT.ANGMOM_RIGID
 misconceptions:

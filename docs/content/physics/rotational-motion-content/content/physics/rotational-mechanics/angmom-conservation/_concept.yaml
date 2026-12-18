@@ -3,7 +3,8 @@
 concept: PHY.ROT.ANGMOM_CONSERVATION
 name: Conservation of angular momentum
 subject: Physics
-chapter: Rotational mechanics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
 prerequisites:
 - PHY.ROT.ANGMOM_RIGID
 misconceptions:

@@ -3,7 +3,8 @@
 concept: PHY.ROT.CM_CONTINUOUS
 name: Centre of mass of continuous bodies
 subject: Physics
-chapter: Rotational mechanics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
 prerequisites:
 - PHY.ROT.CM_DISCRETE
 - MATH.CALC.INTEGRATION

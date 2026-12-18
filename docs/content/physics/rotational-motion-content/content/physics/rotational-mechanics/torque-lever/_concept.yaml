@@ -3,7 +3,8 @@
 concept: PHY.ROT.TORQUE_LEVER
 name: Lever arm and line of action
 subject: Physics
-chapter: Rotational mechanics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
 prerequisites:
 - PHY.ROT.TORQUE_VECTOR
 misconceptions:

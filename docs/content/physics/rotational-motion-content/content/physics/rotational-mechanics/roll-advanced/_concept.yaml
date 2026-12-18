@@ -3,7 +3,8 @@
 concept: PHY.ROT.ROLL_ADVANCED
 name: Rolling in complex settings
 subject: Physics
-chapter: Rotational mechanics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
 prerequisites:
 - PHY.ROT.ROLL_DYNAMICS
 - PHY.ROT.ROLL_ENERGY

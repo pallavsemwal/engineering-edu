@@ -3,7 +3,8 @@
 concept: PHY.ROT.RIGID_BODY
 name: Rigid body and kinds of motion
 subject: Physics
-chapter: Rotational mechanics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
 prerequisites:
 - PHY.LOM.NEWTON_LAWS
 misconceptions:

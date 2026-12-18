@@ -3,7 +3,8 @@
 concept: PHY.ROT.EQUILIBRIUM
 name: Static equilibrium of rigid bodies
 subject: Physics
-chapter: Rotational mechanics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
 prerequisites:
 - PHY.ROT.TORQUE_LEVER
 misconceptions:

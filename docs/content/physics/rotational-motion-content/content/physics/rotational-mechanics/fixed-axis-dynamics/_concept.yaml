@@ -3,7 +3,8 @@
 concept: PHY.ROT.FIXED_AXIS_DYNAMICS
 name: τ = Iα about a fixed axis
 subject: Physics
-chapter: Rotational mechanics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
 prerequisites:
 - PHY.ROT.MOI_STANDARD
 - PHY.ROT.TORQUE_LEVER

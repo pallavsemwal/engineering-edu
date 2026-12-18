@@ -3,7 +3,8 @@
 concept: PHY.ROT.MOI_INTEGRATION
 name: Moment of inertia by integration
 subject: Physics
-chapter: Rotational mechanics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
 prerequisites:
 - PHY.ROT.MOI_POINT
 - MATH.CALC.INTEGRATION

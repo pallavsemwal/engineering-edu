@@ -3,7 +3,8 @@
 concept: PHY.ROT.TOPPLING
 name: Toppling versus sliding
 subject: Physics
-chapter: Rotational mechanics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
 prerequisites:
 - PHY.ROT.EQUILIBRIUM
 - PHY.LOM.FRICTION

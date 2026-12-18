@@ -3,7 +3,8 @@
 concept: PHY.ROT.ANG_KIN_CALCULUS
 name: Rotation with variable angular acceleration
 subject: Physics
-chapter: Rotational mechanics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
 prerequisites:
 - PHY.ROT.ANG_KINEMATICS
 - MATH.CALC.INTEGRATION
