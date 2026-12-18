@@ -27,7 +27,7 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 - #14: account deletion, which also deletes the data after consent is withdrawn. Built, in review.
 
 ## Next 3
-1. #15: import Concepts and Problems. Needs the pilot Concepts.
+1. #15: import Concepts and Problems. Can start now: it uses all 39 Concepts and made-up sample Problems.
 2. #16: approve and browse content. Needs #15.
 3. #21: free and Premium access. Needs #16.
 
@@ -40,7 +40,7 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 6. Tutor and Lessons: #30 to #35. A small private test with adult students comes after the tutor and progress work.
 7. Notebook Photos and the Visitor sample: #36 and #37
 
-## Content questions, needed before #15 and #34
+## Content questions, needed before real Problems are prepared and #34
 - **Problems: start from the existing bank, then replace it** (ADR-0007). The content pack itself has no Problem files.
   The older project's bank has 44,948 live questions, 797 of them on Rotational Motion and the chapter before it.
   They need our four Hints and Likely Mistakes before students see them. Better content will be regenerated later.
