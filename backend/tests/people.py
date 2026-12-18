@@ -1,5 +1,6 @@
 """Signed-in people for tests."""
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from typing import Any
@@ -35,6 +36,9 @@ class Person:
     def next_step(self) -> str | None:
         step: str | None = self.call("GET", "/v1/me").json()["next_step"]
         return step
+
+
+SignIn = Callable[..., Person]
 
 
 def sign_in_person(
