@@ -28,17 +28,20 @@ def upgrade() -> None:
         ["deletion_requested_at"],
         postgresql_where=sa.text("deletion_requested_at IS NOT NULL"),
     )
-    # Consent withdrawn before this release was promised deletion too.
+    # Consent withdrawn before this release was promised deletion too. Only a student's newest
+    # event counts, so anyone who consented again is left alone.
     op.execute("""
-        UPDATE accounts SET deletion_requested_at = withdrawn.at
+        UPDATE accounts SET deletion_requested_at = latest.created_at
         FROM (
-            SELECT student_id, min(created_at) AS at FROM consent_events
-            WHERE action = 'withdrawn' GROUP BY student_id
-        ) AS withdrawn
-        WHERE accounts.id = withdrawn.student_id
+            SELECT DISTINCT ON (student_id) student_id, action, created_at
+            FROM consent_events
+            ORDER BY student_id, created_at DESC
+        ) AS latest
+        WHERE accounts.id = latest.student_id AND latest.action = 'withdrawn'
     """)
 
 
 def downgrade() -> None:
+    # Dropping the column discards pending deletion requests: those accounts would never be deleted.
     op.drop_index("ix_accounts_deletion_requested_at", table_name="accounts")
     op.drop_column("accounts", "deletion_requested_at")

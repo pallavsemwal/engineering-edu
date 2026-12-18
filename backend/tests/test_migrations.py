@@ -42,12 +42,12 @@ def test_every_migration_can_be_undone(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_consent_withdrawn_before_deletion_existed_is_deleted_too(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    withdrawn, active = uuid.uuid4(), uuid.uuid4()
+    withdrawn, active, returned = uuid.uuid4(), uuid.uuid4(), uuid.uuid4()
     with empty_database() as url:
         monkeypatch.setattr(settings, "database_url", url)
         command.upgrade(alembic_config(), "0005")
         with connect(url) as connection:
-            for account in (withdrawn, active):
+            for account in (withdrawn, active, returned):
                 connection.execute(
                     "INSERT INTO accounts (id, google_id, email, name, created_at)"
                     " VALUES (%s, %s, 'a@example.com', 'A', now())",
@@ -57,6 +57,8 @@ def test_consent_withdrawn_before_deletion_existed_is_deleted_too(
                 (withdrawn, "approved", "2026-12-01"),
                 (withdrawn, "withdrawn", "2026-12-05"),
                 (active, "approved", "2026-12-01"),
+                (returned, "withdrawn", "2026-12-05"),
+                (returned, "approved", "2026-12-06"),
             ):
                 connection.execute(
                     "INSERT INTO consent_events"
