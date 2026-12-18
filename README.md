@@ -12,6 +12,8 @@ Start with [CLAUDE.md](CLAUDE.md) and [docs/progress/STATUS.md](docs/progress/ST
 | `infra/` | docker-compose for the API, worker, Postgres and Redis |
 | `docs/` | Specs, ADRs, architecture, compliance, status |
 
+Building a frontend? Read [docs/frontend-guide.md](docs/frontend-guide.md).
+
 ```bash
 # Everything in Docker: API on http://localhost:8000/docs, worker, Postgres and Redis
 docker compose -f infra/docker-compose.yml up --build
