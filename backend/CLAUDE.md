@@ -12,7 +12,9 @@ Run everything from `backend/` with uv. Never `pip install`.
 - Logs: `structlog.get_logger(__name__)`. Log IDs, names of things and numbers, never what a person typed, request
   bodies, real addresses, headers or exception messages. `app/core/logs.py` enforces most of this.
 - Signed-in endpoints take `SignedIn` from `app/api/signed_in.py`, and only ever use that account's own data.
-  Anything personal must also check `next_step(account) is None`.
+- Personal student endpoints go under `/v1/student/` and take `ActiveStudent` from `app/api/student_access.py`, which
+  checks consent. A test finds every endpoint and fails if one has no check.
+- Email: `app/core/email.py`, only from a job. Queue jobs with `QueueDep`. Scheduled jobs go in `SCHEDULED`.
 - Staff endpoints go under `/v1/staff` on a router with `needs_role(...)` from `app/api/staff_access.py`. A test finds
   every one and checks that students are refused.
 - Database: repositories get the request's session. Services call `commit()`; anything else is undone.

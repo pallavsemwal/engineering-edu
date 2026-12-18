@@ -22,13 +22,26 @@ def test_env_vars_override_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("PROVEIT_DATABASE_URL", "postgresql+psycopg://u:p@db:5432/x")
     monkeypatch.setenv("PROVEIT_REDIS_URL", "redis://cache:6379/0")
     monkeypatch.setenv("PROVEIT_GOOGLE_CLIENT_ID", "client-id")
+    monkeypatch.setenv("PROVEIT_SMTP_HOST", "smtp.example.com")
+    monkeypatch.setenv("PROVEIT_EMAIL_FROM", "hello@example.com")
+    monkeypatch.setenv("PROVEIT_WEB_APP_URL", "https://app.example.com")
+    monkeypatch.setenv("PROVEIT_SMTP_SECURITY", "starttls")
     settings = Settings(_env_file=None)
     assert settings.env == "staging"
     assert settings.database_url == "postgresql+psycopg://u:p@db:5432/x"
 
 
 @pytest.mark.parametrize(
-    "missing", ["PROVEIT_DATABASE_URL", "PROVEIT_REDIS_URL", "PROVEIT_GOOGLE_CLIENT_ID"]
+    "missing",
+    [
+        "PROVEIT_DATABASE_URL",
+        "PROVEIT_REDIS_URL",
+        "PROVEIT_GOOGLE_CLIENT_ID",
+        "PROVEIT_SMTP_HOST",
+        "PROVEIT_EMAIL_FROM",
+        "PROVEIT_WEB_APP_URL",
+        "PROVEIT_SMTP_SECURITY",
+    ],
 )
 def test_refuses_to_start_outside_local_when_a_setting_is_missing(
     missing: str, tmp_path: Path
@@ -40,6 +53,10 @@ def test_refuses_to_start_outside_local_when_a_setting_is_missing(
         "PROVEIT_DATABASE_URL": "postgresql+psycopg://u:hunter2@db:5432/x",
         "PROVEIT_REDIS_URL": "redis://:hunter2@cache:6379/0",
         "PROVEIT_GOOGLE_CLIENT_ID": "client-id",
+        "PROVEIT_SMTP_HOST": "smtp.example.com",
+        "PROVEIT_EMAIL_FROM": "hello@example.com",
+        "PROVEIT_WEB_APP_URL": "https://app.example.com",
+        "PROVEIT_SMTP_SECURITY": "starttls",
     }
     del env[missing]
 
@@ -88,6 +105,10 @@ def test_the_stand_in_model_is_refused_in_production(monkeypatch: pytest.MonkeyP
     monkeypatch.setenv("PROVEIT_DATABASE_URL", "postgresql+psycopg://u:p@db:5432/x")
     monkeypatch.setenv("PROVEIT_REDIS_URL", "redis://cache:6379/0")
     monkeypatch.setenv("PROVEIT_GOOGLE_CLIENT_ID", "client-id")
+    monkeypatch.setenv("PROVEIT_SMTP_HOST", "smtp.example.com")
+    monkeypatch.setenv("PROVEIT_EMAIL_FROM", "hello@example.com")
+    monkeypatch.setenv("PROVEIT_WEB_APP_URL", "https://app.example.com")
+    monkeypatch.setenv("PROVEIT_SMTP_SECURITY", "starttls")
     with pytest.raises(ValueError, match="PROVEIT_LLM_TUTOR"):
         Settings(_env_file=None)
 

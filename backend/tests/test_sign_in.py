@@ -1,9 +1,7 @@
 import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date, datetime, timedelta
 from typing import Any
-from zoneinfo import ZoneInfo
 
 import pytest
 from fastapi.testclient import TestClient
@@ -11,17 +9,8 @@ from httpx import Response
 
 from app.core.config import settings
 from tests.google import FakeGoogle
+from tests.people import birthday
 from tests.signing_in import as_student, sign_in
-
-
-def birthday(age: int, *, days: int = 0) -> str:
-    """The date of birth of someone who turned `age` today in India, or `days` later."""
-    day = datetime.now(ZoneInfo("Asia/Kolkata")).date() + timedelta(days=days)
-    try:
-        return day.replace(year=day.year - age).isoformat()
-    except ValueError:  # 29 February in a year without one
-        return date(day.year - age, 3, 1).isoformat()
-
 
 # Signing in
 
@@ -177,14 +166,14 @@ def give_date_of_birth(client: TestClient, headers: dict[str, str], value: str) 
 @pytest.mark.parametrize(
     ("date_of_birth", "next_step"),
     [
-        pytest.param(birthday(18), None, id="18 today"),
+        pytest.param(birthday(18), "give_consent", id="18 today"),
         pytest.param(birthday(18, days=1), "get_guardian_consent", id="18 tomorrow"),
         pytest.param(birthday(16), "get_guardian_consent", id="16"),
-        pytest.param(birthday(40), None, id="40"),
+        pytest.param(birthday(40), "give_consent", id="40"),
     ],
 )
 def test_date_of_birth_decides_whether_a_guardian_is_needed(
-    client: TestClient, google: FakeGoogle, date_of_birth: str, next_step: str | None
+    client: TestClient, google: FakeGoogle, date_of_birth: str, next_step: str
 ) -> None:
     headers = as_student(client, google)
 

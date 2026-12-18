@@ -1,0 +1,44 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Try approving as a Guardian</title>
+<style>body { font: 16px system-ui; max-width: 40rem; margin: 3rem auto } pre { white-space: pre-wrap }</style>
+<h1>Try approving as a Guardian</h1>
+<pre id="request"></pre>
+<p>Sign in with a different Google account from the student's, then approve.</p>
+<div id="g_id_onload" data-client_id="CLIENT_ID" data-callback="signedIn" data-auto_prompt="false"></div>
+<div class="g_id_signin"></div>
+<form id="form" hidden>
+  <label>Your date of birth, if you haven't given it yet <input type="date" id="born"></label>
+  <button>Approve</button>
+</form>
+<pre id="result"></pre>
+<script>
+const token = location.hash.slice(1);
+let session, version;
+const write = (id, text) => (document.getElementById(id).textContent = text);
+async function call(method, path, body) {
+  const headers = { "content-type": "application/json" };
+  if (session) headers.authorization = "Bearer " + session;
+  const response = await fetch(path, { method, headers, body: JSON.stringify(body) });
+  const text = await response.text();
+  return { ok: response.ok, data: text ? JSON.parse(text) : {} };
+}
+call("POST", "/v1/consent/requests/open", { token }).then(({ ok, data }) => {
+  version = ok ? data.notice.version : "";
+  write("request", ok ? `${data.student_name} asks for your approval.\n\n${data.notice.text}` : data.message);
+});
+async function signedIn(google) {
+  const { ok, data } = await call("POST", "/v1/auth/google", { id_token: google.credential });
+  if (!ok) return write("result", data.message);
+  session = data.session_token;
+  document.getElementById("form").hidden = false;
+}
+document.getElementById("form").onsubmit = async (event) => {
+  event.preventDefault();
+  const born = document.getElementById("born").value;
+  if (born) await call("PUT", "/v1/me/date-of-birth", { date_of_birth: born });
+  const { ok, data } = await call("POST", "/v1/consent/requests/approve", { token, notice_version: version });
+  write("result", ok ? "Approved. The student can start." : data.message);
+};
+</script>
+<script src="https://accounts.google.com/gsi/client" async></script>

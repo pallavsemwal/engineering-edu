@@ -5,7 +5,14 @@ from pydantic import BaseModel, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # Defaults that only make sense on a developer's machine.
-REQUIRED_OUTSIDE_LOCAL = ("database_url", "redis_url", "google_client_id")
+REQUIRED_OUTSIDE_LOCAL = (
+    "database_url",
+    "redis_url",
+    "google_client_id",
+    "smtp_host",
+    "email_from",
+    "web_app_url",
+)
 
 LLM_JOBS = ("tutor", "draft", "check")
 
@@ -43,6 +50,21 @@ class Settings(BaseSettings):
     sign_in_attempts_per_minute: int = 30  # for each address; a whole school can share one
     session_days: int = 30
 
+    consent_link_days: float = 7
+    consent_requests_per_day: int = 3  # for each student
+    guardian_emails_per_day: int = 5  # to each address
+    web_app_url: str = "http://localhost:8000/dev"  # links in emails start with this
+
+    # Email. The provider must handle messages in India. Locally, Mailpit catches everything.
+    smtp_host: str = "localhost"
+    smtp_port: int = 1025
+    smtp_security: Literal["none", "starttls", "tls"] = "none"
+    smtp_username: str = ""
+    smtp_password: SecretStr = SecretStr("")
+    email_from: str = "ProveIt <no-reply@localhost>"
+
+    job_queue: str = "arq:queue"
+
     llm_tutor: ModelSettings = ModelSettings()  # talking with students
     llm_draft: ModelSettings = ModelSettings()  # drafting Problems
     llm_check: ModelSettings = ModelSettings()  # checking answers in drafts
@@ -68,6 +90,8 @@ class Settings(BaseSettings):
         if self.env != "local" and missing:
             names = ", ".join(f"PROVEIT_{name.upper()}" for name in missing)
             raise ValueError(f"Set these before starting in {self.env}: {names}")
+        if self.env != "local" and self.smtp_security == "none":
+            raise ValueError("Set PROVEIT_SMTP_SECURITY to starttls or tls: emails hold names")
         return self
 
     @model_validator(mode="after")

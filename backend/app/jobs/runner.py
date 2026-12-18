@@ -7,13 +7,14 @@ from typing import Any
 
 import structlog
 from arq.connections import RedisSettings
+from arq.cron import CronJob, cron
 from arq.worker import Function, Retry, Worker, func
+from sqlalchemy import create_engine
 
 from app.core.config import settings
 
 MAX_TRIES = 3
 TIMEOUT_SECONDS = 60
-DEFAULT_QUEUE = "arq:queue"
 
 Job = Callable[..., Awaitable[Any]]
 
@@ -48,13 +49,40 @@ def job(function: Job, *, timeout: float = TIMEOUT_SECONDS, retry_delay: float =
     return func(run, name=function.__name__, max_tries=MAX_TRIES, timeout=timeout + 10)
 
 
+def every_hour(function: Job) -> CronJob:
+    """Run a job at the start of every hour. Only one worker runs it, however many there are."""
+    scheduled = job(function)
+    return cron(
+        scheduled.coroutine,
+        name=scheduled.name,
+        minute=0,
+        max_tries=MAX_TRIES,
+        timeout=scheduled.timeout_s,
+    )
+
+
+async def _open_database(ctx: dict[str, Any]) -> None:
+    ctx["engine"] = create_engine(settings.database_url, pool_pre_ping=True)
+
+
+async def _close_database(ctx: dict[str, Any]) -> None:
+    ctx["engine"].dispose()
+
+
 def create_worker(
-    functions: Sequence[Function], *, queue_name: str = DEFAULT_QUEUE, burst: bool = False
+    functions: Sequence[Function],
+    *,
+    scheduled: Sequence[CronJob] = (),
+    queue_name: str | None = None,
+    burst: bool = False,
 ) -> Worker:
     """Create a worker. With burst, it stops once the queue is empty."""
     return Worker(
         functions,
-        queue_name=queue_name,
+        cron_jobs=scheduled,
+        queue_name=queue_name or settings.job_queue,
         burst=burst,
+        on_startup=_open_database,
+        on_shutdown=_close_database,
         redis_settings=RedisSettings.from_dsn(settings.redis_url),
     )

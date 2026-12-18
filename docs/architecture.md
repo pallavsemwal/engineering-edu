@@ -12,6 +12,8 @@ pipelines/ (offline jobs) -----------------------> Postgres
 The same image also runs a background worker (`python -m app.jobs`), which takes jobs from the Arq queue in Redis.
 People sign in with Google. The app checks Google's token itself, then gives out its own session token, stored only as a
 hash. A date of birth can be set once and decides whether a Guardian must consent.
+Consent is a logbook that can only be added to. One shared check reads it on every personal student request. Emails go out
+through the worker, over ordinary SMTP.
 Staff have roles (author, Approver, admin), checked on every request, and every change is recorded.
 Health endpoints: `GET /health` (the app is running) and `GET /health/ready` (Postgres and Redis answer).
 

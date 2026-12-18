@@ -1,7 +1,6 @@
 import uuid
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass
 from typing import Any
 
 import pytest
@@ -12,8 +11,8 @@ from app.commands.make_admin import main as make_admin
 from app.main import create_app
 from tests.databases import migrated_database
 from tests.google import FakeGoogle
+from tests.people import Person, sign_in_person
 from tests.query_count import expect_queries
-from tests.signing_in import as_student
 
 
 @pytest.fixture
@@ -23,21 +22,11 @@ def database() -> Iterator[str]:
         yield url
 
 
-@dataclass
-class Person:
-    client: TestClient
-    headers: dict[str, str]
-    id: str
-    email: str
-
-    def call(self, method: str, path: str, **options: Any) -> Response:
-        response: Response = self.client.request(method, path, headers=self.headers, **options)
-        return response
-
-    def give(self, person: "Person", role: str) -> Response:
+class Staff(Person):
+    def give(self, person: Person, role: str) -> Response:
         return self.call("PUT", f"/v1/staff/{person.id}/roles/{role}")
 
-    def remove(self, person: "Person", role: str) -> Response:
+    def remove(self, person: Person, role: str) -> Response:
         return self.call("DELETE", f"/v1/staff/{person.id}/roles/{role}")
 
     def roles(self) -> list[str] | None:
@@ -51,18 +40,16 @@ class Person:
 
 @pytest.fixture
 def person(client: TestClient, google: FakeGoogle) -> Any:
-    def person(name: str, **claims: Any) -> Person:
-        email = claims.pop("email", f"{name.lower()}@example.com")
-        headers = as_student(client, google, name=name, email=email, **claims)
-        account = client.get("/v1/me", headers=headers).json()
-        return Person(client, headers, account["id"], email)
+    def person(name: str, **claims: Any) -> Staff:
+        signed_in = sign_in_person(client, google, name, **claims)
+        return Staff(client, signed_in.headers, signed_in.id, signed_in.email)
 
     return person
 
 
 @pytest.fixture
-def admin(person: Any) -> Person:
-    admin: Person = person("Meera")
+def admin(person: Any) -> Staff:
+    admin: Staff = person("Meera")
     assert make_admin([admin.email]) == 0
     return admin
 
@@ -94,7 +81,7 @@ def test_students_and_visitors_are_refused_on_every_staff_endpoint(
     assert student.roles() is None
 
 
-def test_authors_and_approvers_cannot_manage_staff(admin: Person, person: Any) -> None:
+def test_authors_and_approvers_cannot_manage_staff(admin: Staff, person: Any) -> None:
     ravi = person("Ravi")
     admin.give(ravi, "author")
     admin.give(ravi, "approver")
@@ -110,7 +97,7 @@ def test_authors_and_approvers_cannot_manage_staff(admin: Person, person: Any) -
 # Giving and removing roles
 
 
-def test_an_admin_finds_someone_by_email_and_gives_them_roles(admin: Person, person: Any) -> None:
+def test_an_admin_finds_someone_by_email_and_gives_them_roles(admin: Staff, person: Any) -> None:
     ravi = person("Ravi", email="Ravi@Example.com")
 
     found = admin.call("POST", "/v1/staff/find", json={"email": " ravi@example.com "}).json()
@@ -123,7 +110,7 @@ def test_an_admin_finds_someone_by_email_and_gives_them_roles(admin: Person, per
     assert ravi.roles() == ["approver", "author"]
 
 
-def test_finding_someone_shows_everyone_who_shares_the_address(admin: Person, person: Any) -> None:
+def test_finding_someone_shows_everyone_who_shares_the_address(admin: Staff, person: Any) -> None:
     """An address can pass to someone else, so the admin must see both and choose."""
     people = {person("Ravi", email="shared@example.com").id for _ in range(2)}
 
@@ -132,7 +119,7 @@ def test_finding_someone_shows_everyone_who_shares_the_address(admin: Person, pe
     assert {item["id"] for item in found["items"]} == people
 
 
-def test_a_removed_role_stops_working_at_once(admin: Person, person: Any) -> None:
+def test_a_removed_role_stops_working_at_once(admin: Staff, person: Any) -> None:
     ravi = person("Ravi")
     admin.give(ravi, "author")
     admin.give(ravi, "approver")
@@ -144,12 +131,12 @@ def test_a_removed_role_stops_working_at_once(admin: Person, person: Any) -> Non
     assert ravi.roles() is None
 
 
-def test_rejects_an_unknown_person_or_role(admin: Person, person: Any) -> None:
+def test_rejects_an_unknown_person_or_role(admin: Staff, person: Any) -> None:
     assert admin.call("PUT", f"/v1/staff/{uuid.uuid4()}/roles/author").status_code == 404
     assert admin.give(person("Ravi"), "superuser").status_code == 422
 
 
-def test_there_is_always_at_least_one_admin(admin: Person, person: Any) -> None:
+def test_there_is_always_at_least_one_admin(admin: Staff, person: Any) -> None:
     assert admin.remove(admin, "admin").status_code == 409
     assert admin.roles() == ["admin"]
 
@@ -159,7 +146,7 @@ def test_there_is_always_at_least_one_admin(admin: Person, person: Any) -> None:
     assert admin.roles() is None
 
 
-def test_two_admins_cannot_remove_each_other_at_the_same_moment(admin: Person, person: Any) -> None:
+def test_two_admins_cannot_remove_each_other_at_the_same_moment(admin: Staff, person: Any) -> None:
     ravi = person("Ravi")
     for _ in range(5):
         admin.give(ravi, "admin")
@@ -179,7 +166,7 @@ def test_two_admins_cannot_remove_each_other_at_the_same_moment(admin: Person, p
 # The record of changes
 
 
-def test_every_change_is_recorded_with_who_made_it(admin: Person, person: Any) -> None:
+def test_every_change_is_recorded_with_who_made_it(admin: Staff, person: Any) -> None:
     ravi = person("Ravi")
     admin.give(ravi, "author")
     admin.give(ravi, "author")  # already has it, so nothing changed
@@ -196,7 +183,7 @@ def test_every_change_is_recorded_with_who_made_it(admin: Person, person: Any) -
     assert all(change["created_at"] for change in changes)
 
 
-def test_changes_come_in_pages_newest_first(admin: Person, person: Any) -> None:
+def test_changes_come_in_pages_newest_first(admin: Staff, person: Any) -> None:
     ravi = person("Ravi")
     admin.give(ravi, "author")
     admin.give(ravi, "approver")
@@ -214,7 +201,7 @@ def test_changes_come_in_pages_newest_first(admin: Person, person: Any) -> None:
 # Listing staff
 
 
-def test_lists_only_staff_in_pages(admin: Person, person: Any) -> None:
+def test_lists_only_staff_in_pages(admin: Staff, person: Any) -> None:
     ravi, sana = person("Ravi"), person("Sana")
     person("Asha")  # a student
     admin.give(ravi, "author")
@@ -233,7 +220,7 @@ def test_lists_only_staff_in_pages(admin: Person, person: Any) -> None:
     }
 
 
-def test_listing_more_staff_takes_no_more_queries(admin: Person, person: Any) -> None:
+def test_listing_more_staff_takes_no_more_queries(admin: Staff, person: Any) -> None:
     for number in range(5):
         admin.give(person(f"Teacher{number}"), "author")
 
@@ -241,7 +228,7 @@ def test_listing_more_staff_takes_no_more_queries(admin: Person, person: Any) ->
         assert len(admin.call("GET", "/v1/staff").json()["items"]) == 6
 
 
-def test_refuses_an_unreasonable_page_size(admin: Person) -> None:
+def test_refuses_an_unreasonable_page_size(admin: Staff) -> None:
     assert admin.call("GET", "/v1/staff", params={"limit": 1000}).status_code == 422
 
 
@@ -268,6 +255,6 @@ def test_the_command_refuses_an_address_shared_by_two_accounts(
     assert (one.roles(), two.roles()) == (["admin"], None)
 
 
-def test_the_command_can_be_run_again(admin: Person) -> None:
+def test_the_command_can_be_run_again(admin: Staff) -> None:
     assert make_admin([admin.email]) == 0
     assert admin.roles() == ["admin"]

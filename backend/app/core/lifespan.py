@@ -1,8 +1,8 @@
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
+from arq import ArqRedis
 from fastapi import FastAPI
-from redis.asyncio import Redis
 from sqlalchemy import create_engine
 
 from app.core.config import settings
@@ -21,7 +21,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         pool_pre_ping=True,
         connect_args={"connect_timeout": CONNECT_TIMEOUT_SECONDS},
     )
-    app.state.redis = Redis.from_url(
+    app.state.redis = ArqRedis.from_url(
         settings.redis_url, socket_connect_timeout=CONNECT_TIMEOUT_SECONDS
     )
     yield
