@@ -10,7 +10,9 @@ student and guardian screens (elsewhere) --------^      |---------> Redis (cache
 pipelines/ (offline jobs) -----------------------> Postgres
 ```
 The same image also runs a background worker (`python -m app.jobs`), which takes jobs from the Arq queue in Redis.
-So far there are two endpoints: `GET /health` (the app is running) and `GET /health/ready` (Postgres and Redis answer).
+People sign in with Google. The app checks Google's token itself, then gives out its own session token, stored only as a
+hash. A date of birth can be set once and decides whether a Guardian must consent.
+Health endpoints: `GET /health` (the app is running) and `GET /health/ready` (Postgres and Redis answer).
 
 ## Big ideas
 - Students solve problems; every action is recorded as an event.
@@ -26,6 +28,7 @@ backend/app/
   api/           routers only: validate input, call a service, shape output
   services/      business logic (mypy strict)
   repositories/  all database access
+  models/        database tables
   core/          settings and shared plumbing
   jobs/          background jobs, with shared retries, time limits and logs
   llm/           the only place that talks to LLM providers

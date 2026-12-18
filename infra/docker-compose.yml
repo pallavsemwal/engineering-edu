@@ -11,6 +11,7 @@ x-backend: &backend
     PROVEIT_ENV: local
     PROVEIT_DATABASE_URL: postgresql+psycopg://proveit:proveit@postgres:5432/proveit
     PROVEIT_REDIS_URL: redis://redis:6379/0
+    PROVEIT_GOOGLE_CLIENT_ID: ${PROVEIT_GOOGLE_CLIENT_ID:-} # from infra/.env
   depends_on:
     postgres:
       condition: service_healthy
