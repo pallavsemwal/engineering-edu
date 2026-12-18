@@ -33,6 +33,15 @@ KEPT = {
     "consent_events": "Proof of what was agreed and when. Account IDs only.",
     "staff_role_changes": "The record of who could do what. Account IDs only.",
     "llm_requests": "Costs only. Never says who a request was for.",
+    "subjects": "Content, not about people.",
+    "units": "Content, not about people.",
+    "chapters": "Content, not about people.",
+    "concepts": "Content, not about people.",
+    "content_sets": "Content, not about people.",
+    "problems": "Content, not about people.",
+    "concept_versions": "Content. Its author's account ID only.",
+    "problem_versions": "Content. Its author's account ID only.",
+    "content_imports": "Who uploaded, by account ID only. The files are cleared when finished.",
 }
 
 BATCH = 100

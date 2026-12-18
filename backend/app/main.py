@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from app.api import auth, consent, dev, guardian, health, me, staff
+from app.api import auth, consent, content, dev, guardian, health, me, staff
 from app.core.config import settings
 from app.core.errors import ErrorResponse, add_error_handlers
 from app.core.lifespan import lifespan
@@ -25,6 +25,7 @@ def create_app() -> FastAPI:
     app.include_router(guardian.router)
     app.include_router(staff.any_staff)
     app.include_router(staff.admins)
+    app.include_router(content.authors)
     if settings.env == "local":
         app.include_router(dev.router)
     return app

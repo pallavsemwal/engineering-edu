@@ -66,6 +66,8 @@ class Settings(BaseSettings):
     smtp_password: SecretStr = SecretStr("")
     email_from: str = "ProveIt <no-reply@localhost>"
 
+    content_upload_max_mb: float = 20
+
     job_queue: str = "arq:queue"
 
     llm_tutor: ModelSettings = ModelSettings()  # talking with students
