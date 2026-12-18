@@ -17,6 +17,10 @@ class DateOfBirthAlreadySet(Exception):
     """It can't be changed, or a student under 18 could claim to be an adult."""
 
 
+class AccountBeingDeleted(Exception):
+    pass
+
+
 @dataclass(frozen=True)
 class NewSession:
     token: str
@@ -33,6 +37,8 @@ def sign_in_with_google(accounts: AccountRepository, google_token: str) -> NewSe
     account_id = accounts.save_google_account(
         google_id=person.google_id, email=person.email, name=person.name
     )
+    if account_id is None:
+        raise AccountBeingDeleted
     accounts.delete_expired_sessions(account_id, now=now)
     session = NewSession(token=new_token(), expires_at=now + timedelta(days=settings.session_days))
     accounts.add_session(

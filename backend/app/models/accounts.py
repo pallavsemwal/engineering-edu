@@ -13,7 +13,14 @@ class Account(SQLModel, table=True):
     """A person who signs in. Holds personal data, so it is deleted with the account."""
 
     __tablename__ = "accounts"
-    __table_args__ = (Index("ix_accounts_lower_email", text("lower(email)")),)
+    __table_args__ = (
+        Index("ix_accounts_lower_email", text("lower(email)")),
+        Index(
+            "ix_accounts_deletion_requested_at",
+            "deletion_requested_at",
+            postgresql_where=text("deletion_requested_at IS NOT NULL"),
+        ),
+    )
 
     id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
     google_id: str = Field(unique=True)  # identifies the person; an email address can change hands
@@ -21,6 +28,8 @@ class Account(SQLModel, table=True):
     name: str
     date_of_birth: date | None = None
     created_at: datetime = Field(default_factory=_now, sa_type=DateTime(timezone=True))
+    # Set when they delete their account or consent is withdrawn. A job deletes it some days later.
+    deletion_requested_at: datetime | None = Field(default=None, sa_type=DateTime(timezone=True))
 
 
 class SignInSession(SQLModel, table=True):

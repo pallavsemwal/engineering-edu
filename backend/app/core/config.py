@@ -1,7 +1,7 @@
 from decimal import Decimal
 from typing import Literal, Self
 
-from pydantic import BaseModel, SecretStr, model_validator
+from pydantic import BaseModel, Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # Defaults that only make sense on a developer's machine.
@@ -49,6 +49,9 @@ class Settings(BaseSettings):
     google_keys_url: str = "https://www.googleapis.com/oauth2/v3/certs"
     sign_in_attempts_per_minute: int = 30  # for each address; a whole school can share one
     session_days: int = 30
+
+    # We promise deletion within 7 days. At most 6 leaves a day for retries if the job fails.
+    deletion_wait_days: float = Field(default=6, ge=0, le=6)
 
     consent_link_days: float = 7
     consent_requests_per_day: int = 3  # for each student
