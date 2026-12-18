@@ -1,7 +1,7 @@
 import uuid
 from datetime import UTC, date, datetime
 
-from sqlalchemy import DateTime
+from sqlalchemy import DateTime, Index, text
 from sqlmodel import Field, SQLModel
 
 
@@ -13,6 +13,7 @@ class Account(SQLModel, table=True):
     """A person who signs in. Holds personal data, so it is deleted with the account."""
 
     __tablename__ = "accounts"
+    __table_args__ = (Index("ix_accounts_lower_email", text("lower(email)")),)
 
     id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
     google_id: str = Field(unique=True)  # identifies the person; an email address can change hands

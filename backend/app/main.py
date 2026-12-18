@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from app.api import auth, dev, health, me
+from app.api import auth, dev, health, me, staff
 from app.core.config import settings
 from app.core.errors import ErrorResponse, add_error_handlers
 from app.core.lifespan import lifespan
@@ -21,6 +21,8 @@ def create_app() -> FastAPI:
     app.include_router(health.router)
     app.include_router(auth.router)
     app.include_router(me.router)
+    app.include_router(staff.any_staff)
+    app.include_router(staff.admins)
     if settings.env == "local":
         app.include_router(dev.router)
     return app

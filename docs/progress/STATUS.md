@@ -22,11 +22,12 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 ## In flight
 - #11: Google sign-in, profile and date of birth. Built, in review. Not yet tried with a real Google account.
 - #19: swappable AI gateway for Gemini and any service that copies OpenAI's format. Built, in review.
+- #12: staff roles, their record of changes, and a command that makes the first admin. Built, in review.
 
 ## Next 3
-1. #12: staff roles.
-2. #13: guardian consent. Needs a short spec first.
-3. #15: import Concepts and Problems. Needs the pilot Concepts.
+1. #13: guardian consent. Needs a short spec first.
+2. #15: import Concepts and Problems. Needs the pilot Concepts.
+3. #16: approve and browse content.
 
 ## Build order
 1. Foundation: #8 to #10
