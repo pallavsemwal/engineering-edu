@@ -43,7 +43,8 @@ def give_role(
     staff: StaffRepository, account_id: uuid.UUID, role: Role, *, changed_by: uuid.UUID | None
 ) -> None:
     """Give someone a role. changed_by is None when it's done from the command line."""
-    if staff.get_account(account_id) is None:
+    account = staff.get_account(account_id, lock=True)
+    if account is None or account.deletion_requested_at is not None:
         raise AccountNotFound
     if staff.give(account_id, role):
         _record(staff, account_id, role, "given", changed_by)
@@ -53,11 +54,23 @@ def give_role(
 def remove_role(
     staff: StaffRepository, account_id: uuid.UUID, role: Role, *, changed_by: uuid.UUID
 ) -> None:
+    _remove(staff, account_id, role, changed_by)
+    staff.commit()
+
+
+def remove_own_roles(staff: StaffRepository, account_id: uuid.UUID) -> None:
+    """For someone who is deleting their account. The caller commits."""
+    for role in roles_of(staff, account_id):
+        _remove(staff, account_id, role, changed_by=account_id)
+
+
+def _remove(
+    staff: StaffRepository, account_id: uuid.UUID, role: Role, changed_by: uuid.UUID
+) -> None:
     if role == Role.ADMIN and staff.lock_admins() == {account_id}:
         raise LastAdmin
     if staff.remove(account_id, role):
         _record(staff, account_id, role, "removed", changed_by)
-    staff.commit()
 
 
 def _record(

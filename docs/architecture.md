@@ -14,6 +14,8 @@ People sign in with Google. The app checks Google's token itself, then gives out
 hash. A date of birth can be set once and decides whether a Guardian must consent.
 Consent is a logbook that can only be added to. One shared check reads it on every personal student request. Emails go out
 through the worker, over ordinary SMTP.
+Deleting an account, or withdrawing consent, stops access at once and marks the account. An hourly job deletes it within
+7 days, and Postgres deletes every row that belongs to it. Consent events and staff role changes stay, with account IDs only.
 Staff have roles (author, Approver, admin), checked on every request, and every change is recorded.
 Health endpoints: `GET /health` (the app is running) and `GET /health/ready` (Postgres and Redis answer).
 

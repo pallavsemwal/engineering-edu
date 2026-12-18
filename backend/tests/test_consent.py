@@ -1,113 +1,38 @@
 import asyncio
 import uuid
-from collections.abc import Callable, Iterator, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
 import psycopg
 import pytest
 from arq import ArqRedis
-from arq.worker import Function
 from fastapi.testclient import TestClient
-from httpx import Response
-from sqlalchemy import Engine, create_engine
+from sqlalchemy import Engine
 
 from app.api.student_access import ActiveStudent
 from app.core.config import settings
 from app.core.email import EmailNotSent, send_email
-from app.jobs.__main__ import JOBS
 from app.jobs.consent import forget_guardian_addresses
-from app.jobs.runner import create_worker, job
+from app.jobs.runner import job
 from app.main import create_app
 from app.services.consent import send_request_email
+from tests.consenting import (
+    approve,
+    ask,
+    link_for,
+    new_address,
+    notice_version,
+    open_link,
+    run_queued_jobs,
+    status,
+    withdraw,
+)
 from tests.databases import connect
-from tests.google import FakeGoogle
-from tests.inbox import Inbox, open_inbox
-from tests.people import Person, birthday, sign_in_person
+from tests.inbox import Inbox
+from tests.people import Person, SignIn, birthday
 from tests.query_count import expect_queries
 
 GUARDIAN = "parent@example.com"
-SignIn = Callable[..., Person]
-
-
-@pytest.fixture
-def inbox(monkeypatch: pytest.MonkeyPatch) -> Iterator[Inbox]:
-    with open_inbox() as inbox:
-        monkeypatch.setattr(settings, "smtp_host", "127.0.0.1")
-        monkeypatch.setattr(settings, "smtp_port", inbox.port)
-        yield inbox
-
-
-@pytest.fixture
-def person(client: TestClient, google: FakeGoogle) -> SignIn:
-    def person(name: str, **options: Any) -> Person:
-        return sign_in_person(client, google, name, **options)
-
-    return person
-
-
-@pytest.fixture
-def engine(database: str) -> Iterator[Engine]:
-    engine = create_engine(database)
-    yield engine
-    engine.dispose()
-
-
-def run_queued_jobs(jobs: Sequence[Function] = JOBS) -> None:
-    async def run() -> None:
-        worker = create_worker(jobs, burst=True)
-        await worker.async_run()
-        await worker.close()
-
-    asyncio.run(run())
-
-
-def new_address() -> str:
-    """Each address can get only 5 emails a day, so tests don't share one."""
-    return f"{uuid.uuid4().hex}@example.com"
-
-
-def ask(student: Person, email: str | None = None) -> Response:
-    body = {"guardian_email": email or new_address()}
-    return student.call("POST", "/v1/consent/requests", json=body)
-
-
-def notice_version(person: Person) -> str:
-    version: str = person.call("GET", "/v1/consent").json()["notice"]["version"]
-    return version
-
-
-def status(person: Person) -> str:
-    value: str = person.call("GET", "/v1/consent").json()["status"]
-    return value
-
-
-def open_link(client: TestClient, token: str) -> Response:
-    response: Response = client.post("/v1/consent/requests/open", json={"token": token})
-    return response
-
-
-def approve(guardian: Person, token: str) -> Response:
-    body = {"token": token, "notice_version": notice_version(guardian)}
-    return guardian.call("POST", "/v1/consent/requests/approve", json=body)
-
-
-def withdraw(guardian: Person, student: Person) -> Response:
-    return guardian.call("DELETE", f"/v1/guardian/students/{student.id}/consent")
-
-
-def link_for(student: Person, inbox: Inbox) -> str:
-    assert ask(student).status_code == 202
-    run_queued_jobs()
-    return inbox.link_token()
-
-
-@pytest.fixture
-def family(person: SignIn, inbox: Inbox) -> tuple[Person, Person]:
-    """A student under 18 and the Guardian who approved."""
-    student, guardian = person("Asha Verma", age=16), person("Meera Verma", age=45)
-    assert approve(guardian, link_for(student, inbox)).status_code == 204
-    return student, guardian
 
 
 # From sign-in to approval

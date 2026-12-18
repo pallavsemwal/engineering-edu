@@ -2,7 +2,7 @@
 
 Read this first in every session. Update it last, in the same PR as the work.
 
-_Last updated: 2026-12-17_
+_Last updated: 2026-12-18_
 
 ## Current milestone
 M1: foundation and accounts. The work is split into 31 tickets, the sub-issues of #7.
@@ -18,18 +18,18 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 - #9: readiness check, first migration, query counter, tests against real Postgres and Redis.
 - #10: background jobs, safe logs, standard errors and a one-command Docker stack.
 - Content is replaceable, in Content Sets (ADR-0007).
+- #11: Google sign-in, profile and date of birth. Not yet tried with a real Google account.
+- #19: swappable AI gateway for Gemini and any service that copies OpenAI's format.
+- #12: staff roles, their record of changes, and a command that makes the first admin.
+- #13: guardian consent, with Mailpit as the test inbox.
 
 ## In flight
-- #11: Google sign-in, profile and date of birth. Built, in review. Not yet tried with a real Google account.
-- #19: swappable AI gateway for Gemini and any service that copies OpenAI's format. Built, in review.
-- #12: staff roles, their record of changes, and a command that makes the first admin. Built, in review.
-- #13: guardian consent, with Mailpit as the test inbox. Built, in review. Built before account deletion (#14), so
-  withdrawing stops access but doesn't delete data yet.
+- #14: account deletion, which also deletes the data after consent is withdrawn. Built, in review.
 
 ## Next 3
-1. #14: account deletion.
-2. #15: import Concepts and Problems. Needs the pilot Concepts.
-3. #16: approve and browse content.
+1. #15: import Concepts and Problems. Can start now: it uses all 39 Concepts and made-up sample Problems.
+2. #16: approve and browse content. Needs #15.
+3. #21: free and Premium access. Needs #16.
 
 ## Build order
 1. Foundation: #8 to #10
@@ -40,7 +40,7 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 6. Tutor and Lessons: #30 to #35. A small private test with adult students comes after the tutor and progress work.
 7. Notebook Photos and the Visitor sample: #36 and #37
 
-## Content questions, needed before #15 and #34
+## Content questions, needed before real Problems are prepared and #34
 - **Problems: start from the existing bank, then replace it** (ADR-0007). The content pack itself has no Problem files.
   The older project's bank has 44,948 live questions, 797 of them on Rotational Motion and the chapter before it.
   They need our four Hints and Likely Mistakes before students see them. Better content will be regenerated later.
@@ -56,7 +56,7 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 - Legal and compliance sign-off, owned by the legal team. The retention clean-up job has no ticket until periods are confirmed.
 - Verified Razorpay business account, for real payments
 - Guardian consent live, with final wording for the notice and email from the legal team (both are drafts in the code)
-- Account deletion (#14) live: withdrawing consent promises deletion within 7 days
+- Account deletion (#14) live, with an alert if the hourly job stops or fails, and a limit on how long backups are kept
 
 ## Known issues
 - No layering check yet (import-linter for api -> services -> repositories); add it with the first real feature.

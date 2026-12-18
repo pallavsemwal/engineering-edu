@@ -14,7 +14,7 @@ from sqlmodel import Session
 from app.core.config import settings
 from app.models.staff import Role
 from app.repositories.staff import StaffRepository
-from app.services.staff import find_by_email, give_role
+from app.services.staff import AccountNotFound, find_by_email, give_role
 
 
 def main(arguments: list[str]) -> int:
@@ -38,7 +38,11 @@ def _make_admin(staff: StaffRepository, person: str) -> int:
         print("Several accounts use this address, newest first. Run this again with one ID:")
         print("\n".join(str(account_id) for account_id in ids))
         return 1
-    give_role(staff, ids[0], Role.ADMIN, changed_by=None)
+    try:
+        give_role(staff, ids[0], Role.ADMIN, changed_by=None)
+    except AccountNotFound:
+        print("This account is being deleted, so it can't be an admin.")
+        return 1
     print("Done. They are an admin.")
     return 0
 

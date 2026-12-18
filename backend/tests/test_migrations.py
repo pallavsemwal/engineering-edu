@@ -1,5 +1,7 @@
 """Run every migration against a new, empty Postgres database."""
 
+import uuid
+
 import pytest
 from alembic import command
 
@@ -35,3 +37,41 @@ def test_every_migration_can_be_undone(monkeypatch: pytest.MonkeyPatch) -> None:
 
         command.downgrade(alembic_config(), "base")
         command.upgrade(alembic_config(), "head")
+
+
+def test_consent_withdrawn_before_deletion_existed_is_deleted_too(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    withdrawn, active, returned = uuid.uuid4(), uuid.uuid4(), uuid.uuid4()
+    with empty_database() as url:
+        monkeypatch.setattr(settings, "database_url", url)
+        command.upgrade(alembic_config(), "0005")
+        with connect(url) as connection:
+            for account in (withdrawn, active, returned):
+                connection.execute(
+                    "INSERT INTO accounts (id, google_id, email, name, created_at)"
+                    " VALUES (%s, %s, 'a@example.com', 'A', now())",
+                    (account, str(account)),
+                )
+            for account, action, day in (
+                (withdrawn, "approved", "2026-12-01"),
+                (withdrawn, "withdrawn", "2026-12-05"),
+                (active, "approved", "2026-12-01"),
+                (returned, "withdrawn", "2026-12-05"),
+                (returned, "approved", "2026-12-06"),
+            ):
+                connection.execute(
+                    "INSERT INTO consent_events"
+                    " (student_id, actor_id, action, notice_version, created_at)"
+                    " VALUES (%s, %s, %s, 'draft-1', %s)",
+                    (account, uuid.uuid4(), action, f"{day}T00:00:00Z"),
+                )
+
+        command.upgrade(alembic_config(), "head")
+
+        with connect(url) as connection:
+            waiting = connection.execute(
+                "SELECT id, (deletion_requested_at AT TIME ZONE 'UTC')::date::text"
+                " FROM accounts WHERE deletion_requested_at IS NOT NULL"
+            ).fetchall()
+    assert waiting == [(withdrawn, "2026-12-05")]

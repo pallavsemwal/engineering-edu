@@ -15,6 +15,9 @@ a PR that breaks one is not merged. When in doubt, ask before building.
 - A Guardian's approval stops counting when the student turns 18. The student must then agree for themselves.
 - Withdrawing is final. The student would have to start again with a new account.
 - Withdrawal or account deletion stops access immediately. Data is deleted within 7 days, except records the law requires, such as payments.
+- An hourly job deletes accounts after a wait, set by `PROVEIT_DELETION_WAIT_DAYS` (6 days, and never more). It can't be undone.
+- `app/services/deletion.py` lists every table as deleted or kept. Kept records hold account IDs only, never names or addresses.
+- A Guardian must withdraw consent for their current students before deleting their own account.
 
 ## What we never do
 - Profiling for ads, behavioural tracking for marketing, biometrics.
@@ -44,4 +47,5 @@ Adult students have no guardian view.
 - [ ] Where is the data stored, and is it in India?
 - [ ] Can any PII reach logs, traces, errors or an LLM prompt?
 - [ ] What is the retention rule, and which job enforces it?
+- [ ] Is it deleted with the account? List new tables in `app/services/deletion.py`.
 - [ ] What can a guardian see?

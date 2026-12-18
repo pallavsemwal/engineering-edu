@@ -13,11 +13,14 @@ class ConsentRepository:
     def __init__(self, session: Session) -> None:
         self._session = session
 
-    def lock_student(self, student_id: uuid.UUID) -> Account | None:
-        """Everything that changes a student's consent takes this lock first, one at a time."""
+    def lock_account(self, account_id: uuid.UUID) -> Account | None:
+        """Everything that changes a student's consent takes this lock first, one at a time.
+
+        Deleting an account takes it too. If you need both, lock the student before the Guardian.
+        """
         statement = (
             select(Account)
-            .where(col(Account.id) == student_id)
+            .where(col(Account.id) == account_id)
             .with_for_update()
             .execution_options(populate_existing=True)
         )
@@ -126,6 +129,20 @@ class ConsentRepository:
         if after is not None:
             statement = statement.where(col(Account.id) > after)
         return list(self._session.exec(statement))
+
+    def has_current_students(self, guardian_id: uuid.UUID, *, born_after: date) -> bool:
+        """Whether anyone under 18 still relies on this Guardian."""
+        statement = (
+            select(Account.id)
+            .join(GuardianLink, col(GuardianLink.student_id) == col(Account.id))
+            .where(
+                col(GuardianLink.guardian_id) == guardian_id,
+                col(Account.date_of_birth) > born_after,
+                col(Account.deletion_requested_at).is_(None),
+            )
+            .limit(1)
+        )
+        return self._session.exec(statement).first() is not None
 
     def commit(self) -> None:
         self._session.commit()

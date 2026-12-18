@@ -7,6 +7,7 @@ from app.api.signed_in import AccountsDep, SessionToken, SignedIn
 from app.core.config import settings
 from app.core.rate_limit import limit_per_address
 from app.services import accounts as service
+from app.services.accounts import AccountBeingDeleted
 from app.services.google import GoogleUnavailable, InvalidGoogleToken
 
 router = APIRouter(prefix="/v1/auth", tags=["sign-in"])
@@ -40,6 +41,11 @@ def sign_in_with_google(body: GoogleSignInRequest, accounts: AccountsDep) -> Ses
         raise HTTPException(
             status.HTTP_503_SERVICE_UNAVAILABLE,
             "Google sign-in isn't available right now. Please try again later.",
+        ) from error
+    except AccountBeingDeleted as error:
+        raise HTTPException(
+            status.HTTP_403_FORBIDDEN,
+            "This account is being deleted. You can start again once that's done, within 7 days.",
         ) from error
     return SessionResponse(session_token=session.token, expires_at=session.expires_at)
 

@@ -3,14 +3,19 @@
 import socket
 import uuid
 from collections.abc import Callable, Iterator
+from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import Engine, create_engine
 
 from app.core.config import LLM_JOBS, ModelSettings, settings
 from app.main import create_app
+from tests.consenting import approve, link_for
 from tests.databases import migrated_database
 from tests.google import CLIENT_ID, FakeGoogle, fake_google
+from tests.inbox import Inbox, open_inbox
+from tests.people import Person, SignIn, sign_in_person
 
 StartApp = Callable[..., TestClient]
 
@@ -88,3 +93,34 @@ def client(
     monkeypatch.setattr(settings, "google_client_id", CLIENT_ID)
     monkeypatch.setattr(settings, "google_keys_url", google.keys_url)
     return start_app(database_url=database)
+
+
+@pytest.fixture
+def inbox(monkeypatch: pytest.MonkeyPatch) -> Iterator[Inbox]:
+    with open_inbox() as inbox:
+        monkeypatch.setattr(settings, "smtp_host", "127.0.0.1")
+        monkeypatch.setattr(settings, "smtp_port", inbox.port)
+        yield inbox
+
+
+@pytest.fixture
+def person(client: TestClient, google: FakeGoogle) -> SignIn:
+    def person(name: str, **options: Any) -> Person:
+        return sign_in_person(client, google, name, **options)
+
+    return person
+
+
+@pytest.fixture
+def engine(database: str) -> Iterator[Engine]:
+    engine = create_engine(database)
+    yield engine
+    engine.dispose()
+
+
+@pytest.fixture
+def family(person: SignIn, inbox: Inbox) -> tuple[Person, Person]:
+    """A student under 18 and the Guardian who approved."""
+    student, guardian = person("Asha Verma", age=16), person("Meera Verma", age=45)
+    assert approve(guardian, link_for(student, inbox)).status_code == 204
+    return student, guardian

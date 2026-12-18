@@ -14,8 +14,10 @@ class StaffRepository:
     def __init__(self, session: Session) -> None:
         self._session = session
 
-    def get_account(self, account_id: uuid.UUID) -> Account | None:
-        return self._session.get(Account, account_id)
+    def get_account(self, account_id: uuid.UUID, *, lock: bool = False) -> Account | None:
+        return self._session.get(
+            Account, account_id, with_for_update=lock or None, populate_existing=lock
+        )
 
     def find_accounts(self, email: str, *, limit: int) -> list[Account]:
         statement = (

@@ -166,6 +166,34 @@ def test_two_admins_cannot_remove_each_other_at_the_same_moment(admin: Staff, pe
 # The record of changes
 
 
+def test_deleting_an_account_ends_its_roles_but_the_last_admin_must_stay(
+    admin: Staff, person: Any
+) -> None:
+    refused = admin.call("DELETE", "/v1/me")
+    assert refused.status_code == 409
+    assert "admin" in refused.json()["message"]
+
+    second = person("Ravi")
+    admin.give(second, "admin")
+    assert admin.call("DELETE", "/v1/me").status_code == 204
+
+    assert admin.call("GET", "/v1/staff/me").status_code == 401
+    [change, *_] = second.call("GET", "/v1/staff/changes").json()["items"]
+    assert (change["account_id"], change["change"]) == (admin.id, "removed")
+    assert change["changed_by"] == admin.id
+    assert second.call("DELETE", "/v1/me").status_code == 409
+
+
+def test_two_admins_cannot_leave_at_the_same_moment(admin: Staff, person: Any) -> None:
+    second = person("Ravi")
+    admin.give(second, "admin")
+
+    with ThreadPoolExecutor(2) as pool:
+        codes = pool.map(lambda each: each.call("DELETE", "/v1/me").status_code, [admin, second])
+
+    assert sorted(codes) == [204, 409]
+
+
 def test_every_change_is_recorded_with_who_made_it(admin: Staff, person: Any) -> None:
     ravi = person("Ravi")
     admin.give(ravi, "author")
@@ -253,6 +281,16 @@ def test_the_command_refuses_an_address_shared_by_two_accounts(
     assert two.id in output
     assert make_admin([one.id]) == 0
     assert (one.roles(), two.roles()) == (["admin"], None)
+
+
+def test_the_command_refuses_an_account_that_is_being_deleted(
+    person: Any, capsys: pytest.CaptureFixture[str]
+) -> None:
+    leaving = person("Ravi")
+    leaving.call("DELETE", "/v1/me")
+
+    assert make_admin([leaving.id]) == 1
+    assert "being deleted" in capsys.readouterr().out
 
 
 def test_the_command_can_be_run_again(admin: Staff) -> None:

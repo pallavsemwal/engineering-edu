@@ -23,7 +23,7 @@ from app.services.guardian_check import may_approve
 NextStep = Literal[
     "give_date_of_birth", "get_guardian_consent", "give_consent", "consent_withdrawn"
 ]
-Status = Literal["not_given", "waiting", "active", "withdrawn"]
+Status = Literal["not_given", "waiting", "active", "withdrawn", "account_deleted"]
 
 
 class NotAllowed(Exception):
@@ -85,10 +85,7 @@ def agree_for_self(consent: ConsentRepository, account: Account, *, notice_versi
     student = _lock(consent, account.id)
     if not is_adult(student):
         raise NotAllowed("Only students who are 18 or over can agree for themselves.")
-    current = _status(consent.latest_event(student.id), student)
-    if current == "withdrawn":
-        raise NotAllowed("Consent was withdrawn.")
-    if current != "active":
+    if _status(consent.latest_event(student.id), student) != "active":
         _record(consent, student.id, student.id, ConsentAction.APPROVED)
     consent.commit()
 
@@ -165,12 +162,16 @@ def approve(
     found = consent.find_request(hash_token(token))
     if found is None:
         raise LinkNotValid
-    student = consent.lock_student(found.student_id)
+    student = consent.lock_account(found.student_id)
     # Read it again now that we hold the lock: someone else may have just used it.
     request = consent.get_request(found.id)
     if student is None or request is None or not _works(request) or is_adult(student):
         raise LinkNotValid
     if not may_approve(guardian, student):
+        raise GuardianNotAccepted
+    # They may be deleting their account at this moment.
+    approver = consent.lock_account(guardian.id)
+    if approver is None or approver.deletion_requested_at is not None:
         raise GuardianNotAccepted
     consent.close_requests(student.id, now=datetime.now(UTC))
     consent.link_guardian(student_id=student.id, guardian_id=guardian.id)
@@ -193,12 +194,13 @@ def list_students(
 
 
 def withdraw(consent: ConsentRepository, guardian: Account, student_id: uuid.UUID) -> None:
-    """Stop the student's access. This is final: their data will be deleted."""
-    student = consent.lock_student(student_id)
+    """Stop the student's access. This is final: a job deletes their account within 7 days."""
+    student = consent.lock_account(student_id)
     if student is None or is_adult(student) or not consent.is_guardian_of(guardian.id, student.id):
         raise StudentNotFound
     if _status(consent.latest_event(student.id), student) == "active":
         _record(consent, student.id, guardian.id, ConsentAction.WITHDRAWN)
+        student.deletion_requested_at = datetime.now(UTC)
     consent.commit()
 
 
@@ -210,10 +212,12 @@ def forget_expired_addresses(engine: Engine) -> None:
 
 
 def _status(event: ConsentEvent | None, student: Account) -> Status:
+    if event is not None and event.action == ConsentAction.WITHDRAWN:
+        return "withdrawn"
+    if student.deletion_requested_at is not None:
+        return "account_deleted"
     if event is None:
         return "not_given"
-    if event.action == ConsentAction.WITHDRAWN:
-        return "withdrawn"
     # Adults must agree for themselves, and nobody under 18 can.
     agreed_for_self = event.actor_id == student.id
     return "active" if agreed_for_self == is_adult(student) else "not_given"
@@ -224,9 +228,9 @@ def _works(request: ConsentRequest) -> bool:
 
 
 def _lock(consent: ConsentRepository, student_id: uuid.UUID) -> Account:
-    student = consent.lock_student(student_id)
-    if student is None:
-        raise NotAllowed("This account no longer exists.")
+    student = consent.lock_account(student_id)
+    if student is None or student.deletion_requested_at is not None:
+        raise NotAllowed("This account is deleted or being deleted.")
     return student
 
 
