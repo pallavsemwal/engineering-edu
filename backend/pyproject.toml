@@ -12,6 +12,7 @@ dependencies = [
     "psycopg[binary]>=3.3.10",
     "pydantic-settings>=2.16.4",
     "pyjwt[crypto]>=2.15.1",
+    "pyyaml>=6.0.5",
     "redis>=5.3.1",
     "sqlmodel>=0.0.50",
     "structlog>=26.1.0",
@@ -46,6 +47,10 @@ python_version = "3.12"
 strict = true
 plugins = ["pydantic.mypy"]
 exclude = ["^alembic/versions/"]
+
+[[tool.mypy.overrides]]
+module = "yaml"  # has no type information of its own
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

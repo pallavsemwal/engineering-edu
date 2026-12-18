@@ -17,6 +17,8 @@ through the worker, over ordinary SMTP.
 Deleting an account, or withdrawing consent, stops access at once and marks the account. An hourly job deletes it within
 7 days, and Postgres deletes every row that belongs to it. Consent events and staff role changes stay, with account IDs only.
 Staff have roles (author, Approver, admin), checked on every request, and every change is recorded.
+Authors upload content as a zip. A background job checks every file and saves all of it as drafts, or nothing. Concept codes
+are shared, and what a Concept says and its Problems belong to a Content Set (ADR-0007). See `docs/content/importing.md`.
 Health endpoints: `GET /health` (the app is running) and `GET /health/ready` (Postgres and Redis answer).
 
 ## Big ideas
