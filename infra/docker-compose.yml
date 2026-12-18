@@ -7,11 +7,13 @@ name: engineering-edu
 x-backend: &backend
   build: ../backend
   image: engineering-edu-backend
+  # To use the keys and model choices in backend/.env, put PROVEIT_ENV_FILE=.env in infra/.env.
+  # The addresses below win over the ones in that file.
+  env_file: ../backend/${PROVEIT_ENV_FILE:-.env.example}
   environment:
     PROVEIT_ENV: local
     PROVEIT_DATABASE_URL: postgresql+psycopg://proveit:proveit@postgres:5432/proveit
     PROVEIT_REDIS_URL: redis://redis:6379/0
-    PROVEIT_GOOGLE_CLIENT_ID: ${PROVEIT_GOOGLE_CLIENT_ID:-} # from infra/.env
   depends_on:
     postgres:
       condition: service_healthy

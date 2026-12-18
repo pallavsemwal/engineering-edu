@@ -61,3 +61,64 @@ def test_rejects_an_unknown_environment_name(monkeypatch: pytest.MonkeyPatch) ->
     monkeypatch.setenv("PROVEIT_ENV", "prod")
     with pytest.raises(ValueError, match="env"):
         Settings(_env_file=None)
+
+
+def test_reads_the_model_for_each_job_from_the_environment(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("PROVEIT_LLM_TUTOR__PROVIDER", "openai")
+    monkeypatch.setenv("PROVEIT_LLM_TUTOR__MODEL", "qwen3")
+    monkeypatch.setenv("PROVEIT_LLM_TUTOR__BASE_URL", "http://localhost:11434/v1")
+
+    settings = Settings(_env_file=None)
+
+    assert settings.llm_tutor.provider == "openai"
+    assert settings.llm_tutor.model == "qwen3"
+    assert settings.llm_tutor.base_url == "http://localhost:11434/v1"
+    assert settings.llm_draft.provider == "stand-in"
+
+
+def test_gemini_needs_a_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("PROVEIT_LLM_DRAFT__PROVIDER", "gemini")
+    monkeypatch.setenv("PROVEIT_LLM_DRAFT__MODEL", "gemini-3.5-flash")
+    with pytest.raises(ValueError, match="PROVEIT_GEMINI_API_KEY"):
+        Settings(_env_file=None)
+
+
+def test_the_stand_in_model_is_refused_in_production(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("PROVEIT_ENV", "production")
+    monkeypatch.setenv("PROVEIT_DATABASE_URL", "postgresql+psycopg://u:p@db:5432/x")
+    monkeypatch.setenv("PROVEIT_REDIS_URL", "redis://cache:6379/0")
+    monkeypatch.setenv("PROVEIT_GOOGLE_CLIENT_ID", "client-id")
+    with pytest.raises(ValueError, match="PROVEIT_LLM_TUTOR"):
+        Settings(_env_file=None)
+
+
+def test_openai_needs_a_key_but_a_local_copy_of_it_does_not(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("PROVEIT_LLM_CHECK__PROVIDER", "openai")
+    monkeypatch.setenv("PROVEIT_LLM_CHECK__MODEL", "some-model")
+    with pytest.raises(ValueError, match="PROVEIT_OPENAI_API_KEY"):
+        Settings(_env_file=None)
+
+    monkeypatch.setenv("PROVEIT_LLM_CHECK__BASE_URL", "http://localhost:11434/v1")
+    Settings(_env_file=None)
+
+
+def test_a_real_provider_needs_a_model_name(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("PROVEIT_LLM_CHECK__PROVIDER", "openai")
+    with pytest.raises(ValueError, match="PROVEIT_LLM_CHECK__MODEL"):
+        Settings(_env_file=None)
+
+
+def test_a_job_can_have_its_own_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("PROVEIT_GEMINI_API_KEY", "shared")
+    for job in ("TUTOR", "DRAFT"):
+        monkeypatch.setenv(f"PROVEIT_LLM_{job}__PROVIDER", "gemini")
+        monkeypatch.setenv(f"PROVEIT_LLM_{job}__MODEL", "some-model")
+    monkeypatch.setenv("PROVEIT_LLM_DRAFT__API_KEY", "its-own")
+
+    settings = Settings(_env_file=None)
+
+    assert settings.key_for(settings.llm_tutor) == "shared"
+    assert settings.key_for(settings.llm_draft) == "its-own"
+    assert "its-own" not in repr(settings)

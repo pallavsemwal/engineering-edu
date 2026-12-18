@@ -1,10 +1,26 @@
+from decimal import Decimal
 from typing import Literal, Self
 
-from pydantic import model_validator
+from pydantic import BaseModel, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # Defaults that only make sense on a developer's machine.
 REQUIRED_OUTSIDE_LOCAL = ("database_url", "redis_url", "google_client_id")
+
+LLM_JOBS = ("tutor", "draft", "check")
+
+
+class ModelSettings(BaseModel):
+    """The AI model for one job. For example, PROVEIT_LLM_TUTOR__MODEL sets the tutor's model."""
+
+    # "openai" also covers every service that copies OpenAI's format, such as Ollama.
+    provider: Literal["stand-in", "gemini", "openai"] = "stand-in"
+    model: str = ""
+    # Where requests go, so this also decides the region. Empty means the provider's own address.
+    base_url: str = ""
+    api_key: SecretStr = SecretStr("")  # only if this job needs a different key
+    input_price: Decimal = Decimal(0)  # rupees for a million tokens
+    output_price: Decimal = Decimal(0)
 
 
 class Settings(BaseSettings):
@@ -13,6 +29,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_prefix="PROVEIT_",
         env_file=".env",
+        env_nested_delimiter="__",
         extra="ignore",
         hide_input_in_errors=True,  # settings hold passwords
     )
@@ -26,6 +43,21 @@ class Settings(BaseSettings):
     sign_in_attempts_per_minute: int = 30  # for each address; a whole school can share one
     session_days: int = 30
 
+    llm_tutor: ModelSettings = ModelSettings()  # talking with students
+    llm_draft: ModelSettings = ModelSettings()  # drafting Problems
+    llm_check: ModelSettings = ModelSettings()  # checking answers in drafts
+    gemini_api_key: SecretStr = SecretStr("")
+    openai_api_key: SecretStr = SecretStr("")
+    llm_timeout_seconds: float = 30  # for each try
+    llm_retry_seconds: float = 1  # before the second try, then doubles
+
+    def model_for(self, job: Literal["tutor", "draft", "check"]) -> ModelSettings:
+        return {"tutor": self.llm_tutor, "draft": self.llm_draft, "check": self.llm_check}[job]
+
+    def key_for(self, model: ModelSettings) -> str:
+        shared = self.gemini_api_key if model.provider == "gemini" else self.openai_api_key
+        return (model.api_key or shared).get_secret_value()
+
     @model_validator(mode="after")
     def _require_settings_outside_local(self) -> Self:
         missing = [
@@ -36,6 +68,23 @@ class Settings(BaseSettings):
         if self.env != "local" and missing:
             names = ", ".join(f"PROVEIT_{name.upper()}" for name in missing)
             raise ValueError(f"Set these before starting in {self.env}: {names}")
+        return self
+
+    @model_validator(mode="after")
+    def _require_complete_models(self) -> Self:
+        for job in LLM_JOBS:
+            model: ModelSettings = getattr(self, f"llm_{job}")
+            name = f"PROVEIT_LLM_{job.upper()}"
+            if model.provider == "stand-in":
+                if self.env == "production":
+                    raise ValueError(f"Set {name}__PROVIDER. Production needs a real model")
+                continue
+            if not model.model:
+                raise ValueError(f"Set {name}__MODEL")
+            # Services that copy OpenAI's format, such as Ollama, may not need a key.
+            needs_key = model.provider == "gemini" or not model.base_url
+            if needs_key and not self.key_for(model):
+                raise ValueError(f"Set PROVEIT_{model.provider.upper()}_API_KEY for {name}")
         return self
 
 

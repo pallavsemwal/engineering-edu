@@ -20,6 +20,7 @@ Health endpoints: `GET /health` (the app is running) and `GET /health/ready` (Po
 - Content is organised as subjects -> units -> chapters -> concepts -> problems, and only approved content is shown.
 - The tutor is an agent built with LangGraph (ADR-0002). Code, not the agent, enforces marking, the solution lock and daily limits.
 - AI models are swappable behind one gateway (ADR-0004), and so is the mastery model (ADR-0006).
+  Every AI request is recorded in `llm_requests` with its model, tokens, cost and time, but not its text or who it was for.
 - Background jobs handle anything slow or scheduled.
 
 ## Backend layout
