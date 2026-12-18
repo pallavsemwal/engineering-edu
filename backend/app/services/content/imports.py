@@ -22,6 +22,7 @@ from app.repositories.content import ContentRepository
 from app.services.content.checks import check_concept, check_problem, issue
 from app.services.content.format import ConceptContent, to_saved
 from app.services.content.format import Problem as ProblemContent
+from app.services.content.reviews import add_contributor
 from app.services.content.sources import (
     CONCEPT_FILE,
     SOURCES,
@@ -243,7 +244,7 @@ def _save_concepts(
             batch.concept_counts["unchanged"] += 1
         elif current is not None and current.status == ContentStatus.DRAFT:
             current.content, current.updated_at = saved, now
-            current.created_by = upload.uploaded_by
+            current.contributors = add_contributor(current.contributors, upload.uploaded_by)
             batch.concept_counts["updated"] += 1
         else:
             added = ConceptVersion(
@@ -252,6 +253,7 @@ def _save_concepts(
                 version=current.version + 1 if current else 1,
                 content=saved,
                 created_by=upload.uploaded_by,
+                contributors=[upload.uploaded_by],
             )
             newest[concept.concept] = added
             if not batch.has_errors:
@@ -314,7 +316,8 @@ def _save_problems(
             if is_draft:
                 current.version, current.content = problem.version, saved
                 current.type, current.difficulty = problem.type, problem.difficulty
-                current.created_by, current.updated_at = upload.uploaded_by, now
+                current.updated_at = now
+                current.contributors = add_contributor(current.contributors, upload.uploaded_by)
                 batch.problem_counts["updated"] += 1
                 continue
         added_versions.append(
@@ -325,6 +328,7 @@ def _save_problems(
                 difficulty=problem.difficulty,
                 content=saved,
                 created_by=upload.uploaded_by,
+                contributors=[upload.uploaded_by],
             )
         )
         batch.problem_counts["updated" if current else "created"] += 1

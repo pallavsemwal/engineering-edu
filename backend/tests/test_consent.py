@@ -438,6 +438,10 @@ WORKS_WITHOUT_CONSENT = {
     "/v1/consent/requests/open",
     "/v1/consent/requests/approve",
     "/v1/guardian/students",
+    # The catalogue is public and holds nothing personal.
+    "/v1/catalogue/chapters",
+    "/v1/catalogue/chapters/{chapter}/concepts",
+    "/v1/catalogue/concepts/{concept}/problems",
     "/v1/guardian/students/{student_id}/consent",
 }
 

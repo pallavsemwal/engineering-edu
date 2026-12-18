@@ -93,17 +93,20 @@ def test_names_in_the_files_are_not_kept(author: Person, database: str) -> None:
     assert makers == [(author.id,)]
 
 
-def test_all_39_rotational_motion_concepts_import(author: Person) -> None:
+def test_all_39_rotational_motion_concepts_import(author: Person, database: str) -> None:
     files = {
         f"content/physics/rotational-mechanics/{path.parent.name}/{path.name}": path.read_bytes()
         for path in CHAPTER.glob("*/_concept.yaml")
     }
     assert len(files) == 39
 
-    report = import_content(author, files, unit="Rotational motion")
+    report = import_content(author, files)
 
     assert report["status"] == "imported", report["issues"]
     assert report["concepts"]["created"] == 39
+    assert query(
+        database, "SELECT c.code, c.name, u.name FROM chapters c JOIN units u ON u.id = c.unit_id"
+    ) == [("PHY.ROT", "System of Particles and Rotational Motion", "Mechanics")]
     # Prerequisites from Chapters that have no files yet
     assert {issue["level"] for issue in report["issues"]} == {"warning"}
     missing = {issue["message"].split()[0] for issue in report["issues"]}
