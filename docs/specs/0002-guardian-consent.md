@@ -23,14 +23,14 @@ can use the app, and the server looks at it on every personal request.
 
 ## Out of scope
 - Stronger ID checks. The Guardian check is one replaceable function, so they can be added later.
-- Deleting the data after consent is withdrawn (#14), and refunds (#23). This ticket stops access.
+- Deleting the data after consent is withdrawn (added in #14), and refunds (#23). This ticket stops access.
 - The screens, and the final wording of the email and the consent notice
 
 ## API
 | Endpoint | Who | What it does |
 | --- | --- | --- |
 | `POST /v1/consent/requests` | Student under 18 | Email a Guardian. Replaces any earlier request |
-| `GET /v1/consent` | Student | Waiting, active or withdrawn |
+| `GET /v1/consent` | Student | Waiting, active, withdrawn or account deleted |
 | `POST /v1/consent` | Adult student | Agree for themselves |
 | `POST /v1/consent/requests/open` | Anyone with the link | The student's name and the notice. Doesn't use up the link |
 | `POST /v1/consent/requests/approve` | Guardian | Approve. Uses up the link |
