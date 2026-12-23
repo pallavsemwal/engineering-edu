@@ -1,6 +1,6 @@
 # ADR-0008: Keep tutor conversations in our own tables
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-23
 - Deciders: Tech team
 

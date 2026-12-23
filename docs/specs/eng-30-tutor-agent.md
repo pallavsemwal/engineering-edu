@@ -1,7 +1,7 @@
 # Spec: Tutor agent
 
 - Ticket: #30 (conversation) and #31 (choosing the next step). One spec, built as two tickets.
-- Status: in review
+- Status: approved
 - Owner: Tech team
 - Last updated: 2026-12-23
 

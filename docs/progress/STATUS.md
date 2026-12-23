@@ -42,7 +42,8 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 4. Plans and payments: #21 to #23
 5. Learning: #24 to #29
 6. Tutor and Lessons: #30 to #35. A small private test with adult students comes after the tutor and progress work.
-   The spec for #30 and #31 is in review: `docs/specs/eng-30-tutor-agent.md`.
+   The spec for #30 and #31 is approved: `docs/specs/eng-30-tutor-agent.md`.
+   Built so far: streamed replies through the AI gateway. The conversation itself needs #25.
 7. Notebook Photos and the Visitor sample: #36 and #37
 
 ## Content questions, needed before real Problems are prepared and #34
