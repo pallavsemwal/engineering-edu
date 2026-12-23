@@ -21,6 +21,8 @@ Authors upload content as a zip. A background job checks every file and saves al
 are shared, and what a Concept says and its Problems belong to a Content Set (ADR-0007). See `docs/content/importing.md`.
 Approvers approve drafts and choose the live Content Set for each Concept, and both are recorded. The public catalogue shows
 only live, approved content, without questions or answers. It is cached in Redis until the next approval or switch.
+The approver screen in `frontend/` does this in a browser. It calls the same staff endpoints as anyone else, and keeps its
+session token only in memory, so reloading the page means signing in again.
 Every Concept needs Premium unless an Approver makes it free. An admin can give a student Premium until a date. One shared check
 (`app/api/plan_access.py`) reads both on every request that uses a Concept, so Premium ends by itself.
 Health endpoints: `GET /health` (the app is running) and `GET /health/ready` (Postgres and Redis answer).

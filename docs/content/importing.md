@@ -27,6 +27,8 @@ How an author gets Concept and Problem files into ProveIt. The files follow the
 - **Limits:** 20 MB for a zip, 1,000 content files, 256 KB for each file.
 
 ## Approving
+The easiest way is the approver screen: see `frontend/README.md`. It uses the endpoints below.
+
 An Approver decides what students see, and nobody can approve something they wrote or changed.
 
 1. **See what is waiting:** `GET /v1/staff/content/concepts` and `GET /v1/staff/content/problems` list the drafts.

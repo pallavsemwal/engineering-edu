@@ -25,16 +25,16 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 - #14: account deletion, which also deletes the data after consent is withdrawn.
 - #15: import Concepts and Problems into Content Sets. Pictures wait for #18, and a converter for the older question bank
   still needs writing. `chapter-data/syllabus-map.yaml` holds its Chapter ID for Rotational Motion.
-
 - #16: approve content, choose the live Content Set, and the public catalogue.
+- #17: the approver screen.
 
 ## In flight
 - #21: free and Premium access. Built, in review.
 
 ## Next 3
-1. #17: the approver screen. Needs #16.
+1. #24: attempt and mark a Problem. Needs #21.
 2. #18: images in Problems. Needs #16.
-3. #24: attempt and mark a Problem. Needs #21.
+3. #41: import the older question bank. Needs #18.
 
 ## Build order
 1. Foundation: #8 to #10
@@ -66,9 +66,7 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 
 ## Known issues
 - No layering check yet (import-linter for api -> services -> repositories); add it with the first real feature.
-  End-to-end tests arrive with the approver screen (#17).
 - CodeQL is not enabled: on a private repo it needs GitHub Advanced Security (paid). Decide before enabling.
-- KaTeX is not installed yet; it arrives with the first ticket that needs it.
 - **No AI service that runs in India is set up.** Gemini's ordinary API has no region setting, and its free plan lets Google
   use what is sent. Use made-up text only. Vertex AI in an India region would need a new adapter, because it signs in
   differently. A service that copies OpenAI's format and runs in India needs only settings.
