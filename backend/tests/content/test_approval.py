@@ -223,17 +223,6 @@ def test_likely_mistakes_must_match_the_approved_concept(author: Person, approve
     assert "WHOLE_FORCE" in refused.json()["message"]
 
 
-def test_a_problem_with_a_picture_waits_until_pictures_work(
-    author: Person, approver: Person
-) -> None:
-    picture = "images:\n  - {file: a.svg, alt: A lever, placement: stem}\nanswer:\n"
-    import_content(author, PACK | {NUMERIC_FILE: NUMERIC.replace("answer:\n", picture, 1)})
-    decide(approver, "concepts", find(approver, CODE, "concepts"))
-    refused = decide(approver, "problems", find(approver, FIRST))
-    assert refused.status_code == 409
-    assert "picture" in refused.json()["message"]
-
-
 # Editing
 
 

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /** The approver screen as staff use it. Only the network and Google's button are stand-ins. */
-import { cleanup, render, screen, waitFor, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
@@ -10,6 +10,8 @@ import {
   concept,
   type Draft,
   GOOGLE_CREDENTIAL,
+  illustratedProblem,
+  linksTo,
   ME,
   numericProblem,
   SESSION_TOKEN,
@@ -352,6 +354,84 @@ describe('deciding', () => {
     await click('Approve')
     await screen.findByText('Nothing is waiting for review.')
     expect(backend.sent('POST', /\/approve$/).at(-1)?.body).toEqual({ updated_at: newer })
+  })
+})
+
+describe('images', () => {
+  const PLACES = [
+    ['Question', 'question'],
+    ['Options', 'option'],
+    ['Solution', 'step'],
+    ['Hints', 'hint'],
+    ['Other explanations', 'explanation'],
+  ]
+  const imageIn = async (place: string) => within(await region(place)).findByRole<HTMLImageElement>('img')
+
+  it.each(PLACES)('shows the one in %s, with its alt text to check', async (place, name) => {
+    await openProblem(illustratedProblem())
+    const image = await imageIn(place)
+    expect(image.getAttribute('src')).toBe(`/v1/images/${name}?signature=first`)
+    expect(image.alt).toBe(`What the ${name} image shows`)
+    // Students with a screen reader get only these words, so the Approver must see them too.
+    expect(within(await region(place)).getByText(new RegExp(`What the ${name} image shows`))).toBeTruthy()
+  })
+
+  it('still shows the words of a Hint that has an image', async () => {
+    await openProblem(illustratedProblem())
+    expect((await region('Hints')).textContent).toContain('If you pushed along the lever, would it turn?')
+  })
+
+  it('says so when an image cannot be shown, and gets new links', async () => {
+    const backend = await openProblem(illustratedProblem())
+    backend.replace('problems', { ...illustratedProblem(), image_links: linksTo('second') })
+
+    fireEvent.error(await imageIn('Question'))
+    expect((await screen.findByRole('alert')).textContent).toMatch(/image can.t be shown/i)
+    await click('Load it again')
+
+    await waitFor(async () =>
+      expect((await imageIn('Question')).getAttribute('src')).toBe('/v1/images/question?signature=second'),
+    )
+    expect(screen.queryByRole('alert')).toBeNull()
+  })
+
+  it('says so when an image was never uploaded', async () => {
+    await openProblem({ ...illustratedProblem(), image_links: {} })
+    expect((await region('Question')).textContent).toMatch(/question\.svg.*never uploaded/i)
+    expect(screen.queryByRole('img')).toBeNull()
+  })
+
+  it('lets them correct the alt text and a Hint, and keeps every image', async () => {
+    const original = illustratedProblem()
+    const backend = await openProblem(illustratedProblem())
+    await click('Edit')
+    for (const [name, value] of [
+      ['Alt text for question.svg', 'A 10 N force on a lever'],
+      ['Alt text for hint.svg', 'A push along the lever'],
+      ['Hint 1', 'Think about direction.'],
+    ]) {
+      const field = await screen.findByRole('textbox', { name })
+      await user.clear(field)
+      await user.type(field, value)
+    }
+    await click('Save changes')
+    await region('Question')
+
+    const { content } = original as { content: any }
+    expect(backend.sent('PUT', /content\/problems\//)[0].body).toEqual({
+      updated_at: UPDATED_AT,
+      content: {
+        ...content,
+        images: [{ file: 'question.svg', alt: 'A 10 N force on a lever', placement: 'stem' }],
+        hints: {
+          ...content.hints,
+          nudge: {
+            text: 'Think about direction.',
+            image: { file: 'hint.svg', alt: 'A push along the lever' },
+          },
+        },
+      },
+    })
   })
 })
 

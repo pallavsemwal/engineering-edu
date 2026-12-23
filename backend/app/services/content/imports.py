@@ -10,6 +10,7 @@ from datetime import UTC, datetime
 from sqlalchemy import Engine
 from sqlmodel import Session
 
+from app.core.storage import open_storage
 from app.models.content import (
     ConceptVersion,
     ContentImport,
@@ -22,6 +23,7 @@ from app.repositories.content import ContentRepository
 from app.services.content.checks import check_concept, check_problem, issue
 from app.services.content.format import ConceptContent, to_saved
 from app.services.content.format import Problem as ProblemContent
+from app.services.content.images import check_image, images_in
 from app.services.content.reviews import add_contributor
 from app.services.content.sources import (
     CONCEPT_FILE,
@@ -31,6 +33,7 @@ from app.services.content.sources import (
     Issue,
     Upload,
 )
+from app.services.content.yaml_files import NotReadable
 
 MAX_ISSUES = 500  # in a report
 
@@ -58,6 +61,8 @@ class _Batch:
     issues: list[Issue] = field(default_factory=list)
     concept_counts: Counter[str] = field(default_factory=Counter)
     problem_counts: Counter[str] = field(default_factory=Counter)
+    images: dict[str, dict[str, str]] = field(default_factory=dict)  # by Problem file
+    to_store: list[tuple[Document, dict[str, str]]] = field(default_factory=list)
 
     @property
     def has_errors(self) -> bool:
@@ -102,6 +107,7 @@ def run_import(engine: Engine, import_id: uuid.UUID) -> None:
                     _save(content, upload, batch)
                     if batch.has_errors:
                         raise _Refused
+                    _store_images(batch)
                 upload.status = ImportStatus.IMPORTED
             except _Refused:
                 upload.status = ImportStatus.REFUSED
@@ -138,11 +144,38 @@ def _read(archive: bytes, source: str) -> _Batch:
                 batch.issues += issues
                 if problem is not None:
                     batch.problems.append((found, problem))
+                    _check_images(batch, found, problem)
     except DamagedZip:
         return _Batch(issues=[Issue("error", "This zip file is damaged or has a password.")])
     _refuse_repeats(batch, ((document, concept.concept) for document, concept in batch.concepts))
     _refuse_repeats(batch, ((document, problem.id) for document, problem in batch.problems))
     return batch
+
+
+def _check_images(batch: _Batch, document: Document, problem: ProblemContent) -> None:
+    """Work out where each image will be stored. Its contents aren't kept: together they can be
+    far larger than the zip."""
+    stored = batch.images[document.file] = {}
+    for path, name in images_in(to_saved(problem)):
+        try:
+            data = document.image(name)
+            if data is None:
+                raise NotReadable(
+                    f"{name} isn't in the upload. Put it in the same folder as this file."
+                )
+            stored[name] = check_image(name, data)
+        except NotReadable as error:
+            batch.issues.append(issue(document, path, error.message))
+
+
+def _store_images(batch: _Batch) -> None:
+    """Before saving, so a Problem never points at an image that isn't there."""
+    storage = open_storage()
+    for document, images in batch.to_store:
+        for name, stored in images.items():
+            data = document.image(name)
+            if data is not None:  # always true: it was read once already
+                storage.put(stored, data)
 
 
 def _refuse_repeats(batch: _Batch, codes: Iterable[tuple[Document, str]]) -> None:
@@ -291,14 +324,15 @@ def _save_problems(
     added: list[Problem] = []
     added_versions: list[ProblemVersion] = []
     for document, problem in batch.problems:
-        saved = to_saved(problem)
+        saved, images = to_saved(problem), batch.images[document.file]
         row = existing.get(problem.id)
         current = newest.get(row.id) if row else None
         if row is None:
             row = Problem(content_set_id=set_id, code=problem.id, concept_code=problem.concept)
             added.append(row)
         if current is not None:
-            if current.content == saved and current.version == problem.version:
+            same = current.content == saved and current.images == images
+            if same and current.version == problem.version:
                 batch.problem_counts["unchanged"] += 1
                 continue
             is_draft = current.status == ContentStatus.DRAFT
@@ -316,8 +350,9 @@ def _save_problems(
             if is_draft:
                 current.version, current.content = problem.version, saved
                 current.type, current.difficulty = problem.type, problem.difficulty
-                current.updated_at = now
+                current.images, current.updated_at = images, now
                 current.contributors = add_contributor(current.contributors, upload.uploaded_by)
+                batch.to_store.append((document, images))
                 batch.problem_counts["updated"] += 1
                 continue
         added_versions.append(
@@ -327,10 +362,12 @@ def _save_problems(
                 type=problem.type,
                 difficulty=problem.difficulty,
                 content=saved,
+                images=images,
                 created_by=upload.uploaded_by,
                 contributors=[upload.uploaded_by],
             )
         )
+        batch.to_store.append((document, images))
         batch.problem_counts["updated" if current else "created"] += 1
     if not batch.has_errors:
         content.add(*added)

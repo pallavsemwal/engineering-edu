@@ -32,14 +32,18 @@ export type Concept = {
 }
 
 export type Key = 'A' | 'B' | 'C' | 'D'
-export type Hints = { nudge: string; principle: string; guided_step: string; walkthrough: string }
+export type Image = { file: string; alt: string }
+/** Plain text, unless the Hint has an image. */
+export type Hint = string | { text: string; image: Image }
+export type Hints = Record<'nudge' | 'principle' | 'guided_step' | 'walkthrough', Hint>
 type ProblemParts = {
   stem: string
+  images: Image[]
   difficulty: number
   estimated_minutes: number
-  solution_steps: { text: string; latex: string }[]
+  solution_steps: { text: string; latex: string; image: Image | null }[]
   hints: Hints
-  alternate_explanations: { style: string; text: string }[]
+  alternate_explanations: { style: string; text: string; image: Image | null }[]
 }
 export type NumericProblem = ProblemParts & {
   type: 'numeric'
@@ -48,14 +52,14 @@ export type NumericProblem = ProblemParts & {
 }
 export type ChoiceProblem = ProblemParts & {
   type: 'mcq_single' | 'mcq_multi'
-  options: { key: Key; text: string }[]
+  options: { key: Key; text: string; image: Image | null }[]
   answer: { keys: Key[] }
   misconceptions: { code: string; wrong_answer: Key[]; feedback: string }[]
 }
 export type Problem = NumericProblem | ChoiceProblem
 export type Content = Concept | Problem
 
-export type Draft = Summary & { contributors: string[]; content: Content }
+export type Draft = Summary & { contributors: string[]; content: Content; image_links: Record<string, string> }
 
 export const isProblem = (content: Content): content is Problem => 'stem' in content
 

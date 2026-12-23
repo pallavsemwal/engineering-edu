@@ -3,6 +3,7 @@ import { type Api, ApiError, type Content, type Draft, explain, isProblem, type 
 import { ConceptView, ProblemView } from './ContentView'
 import { EditForm } from './EditForm'
 import { hasBrokenMaths } from './latex'
+import { Pictures } from './pictures'
 import { TryAgain } from './TryAgain'
 import { useLoaded } from './useLoaded'
 
@@ -101,7 +102,15 @@ export function Review({ api, kind, id, me, canDecide, onDone }: Props) {
       )}
       {problems}
       <div className="columns">
-        <div>{isProblem(content) ? <ProblemView problem={content} /> : <ConceptView concept={content} />}</div>
+        <div>
+          {isProblem(content) ? (
+            <Pictures value={{ links: draft.image_links, reload: loaded.reload }}>
+              <ProblemView problem={content} />
+            </Pictures>
+          ) : (
+            <ConceptView concept={content} />
+          )}
+        </div>
         <aside>
           {canDecide && draft.contributors.includes(me) && (
             <p>You worked on this, so someone else must approve it.</p>

@@ -40,6 +40,10 @@ test('an Approver approves a Concept, then approves, rejects and edits Problems'
   await expect(question.locator('.katex')).toHaveCount(3)
   await expect(question.locator('.katex').first()).toBeVisible()
   await expect(question).not.toContainText('$')
+  // The browser really loaded and drew the picture, through its short-lived link.
+  const image = question.getByRole('img', { name: 'A 10 N force on a lever' })
+  await expect(image).toBeVisible()
+  await expect.poll(() => image.evaluate((each) => (each as unknown as { naturalWidth: number }).naturalWidth)).toBeGreaterThan(0)
   await page.getByRole('button', { name: 'Approve', exact: true }).click()
 
   await page.getByRole('button', { name: /TORQUE_LEVER-0002/ }).click()

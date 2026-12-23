@@ -25,6 +25,7 @@ export type Draft = {
   updated_at: string
   contributors: string[]
   content: Content
+  image_links: Record<string, string>
   reviews: unknown[]
 }
 
@@ -43,6 +44,7 @@ function draft(id: string, code: string, content: Content, changes: Partial<Draf
     updated_at: UPDATED_AT,
     contributors: [AUTHOR],
     content,
+    image_links: {},
     reviews: [],
     ...changes,
   }
@@ -135,6 +137,31 @@ export function choiceProblem(changes: Partial<Draft> = {}): Draft {
     changes,
   )
 }
+
+/** An image in every place that can have one. */
+export function illustratedProblem(): Draft {
+  const image = (name: string) => ({ file: `${name}.svg`, alt: `What the ${name} image shows` })
+  const problem = choiceProblem()
+  const { options, hints } = problem.content as { options: object[]; hints: { nudge: string } }
+  problem.content = {
+    ...problem.content,
+    images: [{ ...image('question'), placement: 'stem' }],
+    options: options.map((option, n) => (n === 1 ? { ...option, image: image('option') } : option)),
+    solution_steps: [{ text: 'Split the force.', latex: '', image: image('step') }],
+    hints: { ...hints, nudge: { text: hints.nudge, image: image('hint') } },
+    alternate_explanations: [{ style: 'analogy', text: 'Push a door.', image: image('explanation') }],
+  }
+  problem.image_links = linksTo('first')
+  return problem
+}
+
+export const linksTo = (signature: string) =>
+  Object.fromEntries(
+    ['question', 'option', 'step', 'hint', 'explanation'].map((name) => [
+      `${name}.svg`,
+      `/v1/images/${name}?signature=${signature}`,
+    ]),
+  )
 
 type Options = {
   roles?: Role[] // none means the person isn't staff
@@ -243,7 +270,7 @@ export class Backend {
     const items = waiting.slice(start, start + this.pageSize)
     const more = start + this.pageSize < waiting.length
     return json({
-      items: items.map(({ contributors: _c, content: _t, reviews: _r, ...summary }) => summary),
+      items: items.map(({ contributors: _c, content: _t, image_links: _i, reviews: _r, ...summary }) => summary),
       next: more ? items[items.length - 1].id : null,
     })
   }

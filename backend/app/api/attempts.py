@@ -14,10 +14,12 @@ from app.api import plan_access
 from app.api.plan_access import PlansDep
 from app.api.student_access import ActiveStudent
 from app.core.database import SessionDep
+from app.core.storage import links_to
 from app.models.attempts import Attempt, AttemptAnswer, AttemptStatus, Result
 from app.repositories.attempts import AttemptRepository
 from app.services import attempt_rules as rules
 from app.services import attempts as service
+from app.services.content.images import question_images
 
 router = APIRouter(prefix="/v1/student/attempts", tags=["attempts"])
 
@@ -62,9 +64,18 @@ class AnswerRequest(BaseModel):
         return self
 
 
+class ImageResponse(BaseModel):
+    link: str = Field(
+        description="Where to load it. Stops working after a few minutes. If it starts with /, it"
+        " is on this API's own address"
+    )
+    alt: str = Field(description="What the image shows, for screen readers")
+
+
 class OptionResponse(BaseModel):
     key: str
     text: str
+    image: ImageResponse | None
 
 
 class ProblemResponse(BaseModel):
@@ -73,6 +84,7 @@ class ProblemResponse(BaseModel):
     type: Literal["numeric", "mcq_single", "mcq_multi"]
     difficulty: int
     question: str
+    images: list[ImageResponse] = Field(description="Shown with the question")
     unit: str | None = Field(description="Only for a numerical Problem")
     options: list[OptionResponse]
 
@@ -95,11 +107,13 @@ class HintResponse(BaseModel):
     number: int
     kind: rules.HintKind
     text: str
+    image: ImageResponse | None
 
 
 class StepResponse(BaseModel):
     text: str
     latex: str = Field(description="All maths, without $ signs. Can be empty")
+    image: ImageResponse | None
 
 
 class SolutionResponse(BaseModel):
@@ -134,6 +148,13 @@ class AttemptResponse(BaseModel):
     @classmethod
     def of(cls, opened: service.OpenedAttempt) -> Self:
         attempt, content = opened.attempt, opened.version.content
+        # Links only to what the question shows. The other images give something away.
+        shown = question_images(content)
+        links = links_to({n: file for n, file in opened.version.images.items() if n in shown})
+
+        def image(named: dict[str, str]) -> ImageResponse:
+            return ImageResponse(link=links[named["file"]], alt=named["alt"])
+
         return cls(
             id=attempt.id,
             status=rules.status_of(attempt),
@@ -143,9 +164,14 @@ class AttemptResponse(BaseModel):
                 type=content["type"],
                 difficulty=content["difficulty"],
                 question=content["stem"],
+                images=[image(each) for each in content["images"]],
                 unit=content["answer"].get("unit"),
                 options=[
-                    OptionResponse(key=option["key"], text=option["text"])
+                    OptionResponse(
+                        key=option["key"],
+                        text=option["text"],
+                        image=image(option["image"]) if option["image"] else None,
+                    )
                     for option in content.get("options", [])
                 ],
             ),
@@ -318,7 +344,7 @@ def open_solution(
     with _explained():
         steps = service.open_solution(attempts, plans, student.id, attempt_id)
     return SolutionResponse(
-        steps=[StepResponse(text=step["text"], latex=step["latex"]) for step in steps]
+        steps=[StepResponse.model_validate(step, from_attributes=True) for step in steps]
     )
 
 

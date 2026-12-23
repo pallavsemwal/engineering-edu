@@ -10,6 +10,8 @@ Run everything from `backend/` with uv. Never `pip install`.
 - Every new table model must be imported in `alembic/env.py` so autogenerate sees it, and listed in
   `app/services/deletion.py` as deleted with the account or kept.
 - Content: `app/services/content/`. `format.py` is the only format the app knows. A new source is one converter in `sources.py`.
+- Files: `app/core/storage.py`. Give `links_to` only the images this person may see. For a student who has had no help, that is
+  `question_images` from `app/services/content/images.py`.
 - Cache: `CacheDep` from `app/core/cache.py`, for public data only. Call `forget` after committing a change to it.
 - Migrations: autogenerate, then read and fix by hand. Never edit one that has been applied.
 - Logs: `structlog.get_logger(__name__)`. Log IDs, names of things and numbers, never what a person typed, request

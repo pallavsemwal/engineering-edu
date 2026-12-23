@@ -19,6 +19,7 @@ from app.services.attempt_rules import (
     restarts_tries,
     status_of,
 )
+from app.services.content.images import LinkedImage, linked
 from app.services.content.marking import mark_number, mark_options
 from app.services.plans import check_access
 
@@ -62,6 +63,14 @@ class Hint:
     number: int
     kind: HintKind
     text: str
+    image: LinkedImage | None
+
+
+@dataclass(frozen=True)
+class Step:
+    text: str
+    latex: str
+    image: LinkedImage | None
 
 
 @dataclass(frozen=True)
@@ -199,7 +208,7 @@ def unlock_hint(
 
 def open_solution(
     attempts: AttemptRepository, plans: PlanRepository, student_id: uuid.UUID, attempt_id: uuid.UUID
-) -> list[dict[str, Any]]:
+) -> list[Step]:
     """The approved steps. Opening them before solving counts as help."""
     attempt = _own(attempts, plans, student_id, attempt_id, lock=True)
     if not is_solution_unlocked(attempt):
@@ -212,8 +221,10 @@ def open_solution(
         _record(attempts, attempt, "solution_opened")
         attempts.commit()
     version = attempts.get_version(attempt.problem_version_id)
-    steps: list[dict[str, Any]] = version.content["solution_steps"]
-    return steps
+    return [
+        Step(step["text"], step["latex"], linked(step["image"], version.images))
+        for step in version.content["solution_steps"]
+    ]
 
 
 def find_fresh_problem(
@@ -229,11 +240,13 @@ def find_fresh_problem(
 
 def hints_of(attempt: Attempt, version: ProblemVersion) -> list[Hint]:
     """Only the unlocked ones."""
-    hints = version.content["hints"]
-    return [
-        Hint(number, kind, hints[kind])
-        for number, kind in enumerate(HINT_KINDS[: attempt.hints_unlocked], start=1)
-    ]
+    shown = []
+    for number, kind in enumerate(HINT_KINDS[: attempt.hints_unlocked], start=1):
+        hint = version.content["hints"][kind]
+        if isinstance(hint, str):  # a Hint with no image is plain text
+            hint = {"text": hint, "image": None}
+        shown.append(Hint(number, kind, hint["text"], linked(hint["image"], version.images)))
+    return shown
 
 
 def _own(
