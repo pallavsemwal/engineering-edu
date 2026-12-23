@@ -89,6 +89,7 @@ This repo is backend only, plus one internal screen for approving content. Stude
 - docs/specs/ — one spec per feature
 - docs/adr/ — numbered decision records
 - docs/architecture.md — system map
+- docs/frontend-guide.md — how a frontend uses the API. Update it in any PR that changes an endpoint
 - docs/compliance.md — DPDP rules in detail
 - .claude/commands/ — /start-ticket, /wrap-up, /new-spec, /new-adr
 - docs/content/ — content packs and the content format guide
