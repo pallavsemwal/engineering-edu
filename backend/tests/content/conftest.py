@@ -5,7 +5,7 @@ import pytest
 from app.commands.make_admin import main as make_admin
 from tests.consenting import notice_version
 from tests.content.pack import PACK, import_content
-from tests.content.test_approval import approve_all
+from tests.content.test_approval import CODE, approve_all
 from tests.databases import connect, migrated_database
 from tests.people import Person, SignIn
 
@@ -54,3 +54,17 @@ def student(person: SignIn) -> Person:
 def live_concept(author: Person, approver: Person) -> None:
     import_content(author, PACK)
     approve_all(approver)
+
+
+@pytest.fixture
+def free_concept(live_concept: None, approver: Person) -> None:
+    path = f"/v1/staff/concepts/{CODE}/free"
+    assert approver.call("PUT", path, json={"free": True}).status_code == 204
+
+
+@pytest.fixture
+def other_student(person: SignIn) -> Person:
+    other = person("Kabir", age=20)
+    body = {"notice_version": notice_version(other)}
+    assert other.call("POST", "/v1/consent", json=body).status_code == 204
+    return other

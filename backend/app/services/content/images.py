@@ -3,10 +3,12 @@
 import hashlib
 import re
 from collections.abc import Iterator
+from dataclasses import dataclass
 from pathlib import PurePath
 from typing import Any
 from xml.parsers import expat
 
+from app.core.storage import links_to
 from app.services.content.yaml_files import NotReadable, Path
 
 MAX_WIDTH = 1600  # pixels, for PNG and JPG. An SVG has no size of its own
@@ -95,6 +97,20 @@ def images_in(content: dict[str, Any]) -> Iterator[tuple[Path, str]]:
 def question_images(content: dict[str, Any]) -> set[str]:
     """What a student may see from the start. The others give something away."""
     return {name for _, name in _question_images(content)}
+
+
+@dataclass(frozen=True)
+class LinkedImage:
+    link: str
+    alt: str
+
+
+def linked(named: dict[str, str] | None, stored: dict[str, str]) -> LinkedImage | None:
+    """An image that this person may see, ready to load. `stored` is the version's `images`."""
+    if named is None:
+        return None
+    file = named["file"]
+    return LinkedImage(links_to({file: stored[file]})[file], named["alt"])
 
 
 def _question_images(content: dict[str, Any]) -> Iterator[tuple[Path, str]]:

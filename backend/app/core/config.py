@@ -68,6 +68,10 @@ class Settings(BaseSettings):
 
     attempt_open_days: float = Field(default=30, gt=0)  # without work, then it is read-only
 
+    # The full solution opens after this many Hints, and then this many more tries.
+    solution_needs_hints: int = Field(default=4, ge=0, le=4)
+    solution_needs_tries: int = Field(default=1, ge=0)
+
     content_upload_max_mb: float = 20
 
     # Where images are kept. "s3" is any service that speaks Amazon S3's format, in an India region.

@@ -2,15 +2,24 @@
 
 import uuid
 from dataclasses import dataclass
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 from decimal import Decimal
 from typing import Any
 
-from app.core.config import settings
 from app.models.attempts import Attempt, AttemptAnswer, AttemptStatus, Result, SessionEvent
 from app.models.content import ProblemVersion
 from app.repositories.attempts import AttemptRepository
 from app.repositories.plans import PlanRepository
+from app.services.attempt_rules import (
+    HINT_KINDS,
+    HintKind,
+    is_solution_unlocked,
+    offers_fresh_problem,
+    open_since,
+    restarts_tries,
+    status_of,
+)
+from app.services.content.images import LinkedImage, linked
 from app.services.content.marking import mark_number, mark_options
 from app.services.plans import check_access
 
@@ -33,8 +42,35 @@ class DoesNotFit(Exception):
     """This kind of answer doesn't belong to this kind of Problem."""
 
 
+class OutOfOrder(Exception):
+    """An earlier Hint is still locked."""
+
+
+class SolutionLocked(Exception):
+    """It needs every Hint and another try."""
+
+
 class RequestReused(Exception):
     """The same request ID came with a different answer."""
+
+
+class NotFinished(Exception):
+    """A Fresh Problem comes after this one is solved, or its solution was opened."""
+
+
+@dataclass(frozen=True)
+class Hint:
+    number: int
+    kind: HintKind
+    text: str
+    image: LinkedImage | None
+
+
+@dataclass(frozen=True)
+class Step:
+    text: str
+    latex: str
+    image: LinkedImage | None
 
 
 @dataclass(frozen=True)
@@ -68,6 +104,7 @@ def open_problem(
             problem_version_id=version.id,
             problem_code=code,
             concept_code=concept_code,
+            fresh=not attempts.has_opened(student_id, code),
         )
         attempts.add(attempt)
         _record(attempts, attempt, "attempt_started")
@@ -90,7 +127,7 @@ def list_attempts(
     limit: int,
 ) -> list[Attempt]:
     return attempts.list_newest(
-        student_id, open_since=_open_since() if only_open else None, after=after, limit=limit
+        student_id, open_since=open_since() if only_open else None, after=after, limit=limit
     )
 
 
@@ -138,6 +175,7 @@ def answer(
         result=_mark(content, number, chosen),
     )
     attempts.add(given)
+    attempt.tries_since_hint += 1
     if given.result == Result.CORRECT:
         attempt.status = AttemptStatus.SOLVED
     _record(attempts, attempt, "answered", answer_id=str(given.id), result=given.result)
@@ -145,14 +183,70 @@ def answer(
     return given, attempt.status
 
 
-def status_of(attempt: Attempt) -> AttemptStatus:
-    if attempt.status == AttemptStatus.OPEN and attempt.last_active_at <= _open_since():
-        return AttemptStatus.READ_ONLY
-    return AttemptStatus(attempt.status)
+def unlock_hint(
+    attempts: AttemptRepository,
+    plans: PlanRepository,
+    student_id: uuid.UUID,
+    attempt_id: uuid.UUID,
+    number: int,
+) -> Hint:
+    """Unlock the next Hint. Asking for one that is already unlocked shows it again."""
+    attempt = _own(attempts, plans, student_id, attempt_id, lock=True)
+    if number > attempt.hints_unlocked:
+        _check_open(attempt)
+        if number != attempt.hints_unlocked + 1:
+            raise OutOfOrder
+        attempt.hints_unlocked = number
+        if restarts_tries(number):
+            attempt.tries_since_hint = 0
+        attempt.assisted = True
+        _record(attempts, attempt, "hint_unlocked", number=number)
+        attempts.commit()
+    version = attempts.get_version(attempt.problem_version_id)
+    return hints_of(attempt, version)[number - 1]
 
 
-def _open_since() -> datetime:
-    return datetime.now(UTC) - timedelta(days=settings.attempt_open_days)
+def open_solution(
+    attempts: AttemptRepository, plans: PlanRepository, student_id: uuid.UUID, attempt_id: uuid.UUID
+) -> list[Step]:
+    """The approved steps. Opening them before solving counts as help."""
+    attempt = _own(attempts, plans, student_id, attempt_id, lock=True)
+    if not is_solution_unlocked(attempt):
+        _check_open(attempt)
+        raise SolutionLocked
+    if not attempt.solution_opened:
+        attempt.solution_opened = True
+        if attempt.status != AttemptStatus.SOLVED:
+            attempt.assisted = True
+        _record(attempts, attempt, "solution_opened")
+        attempts.commit()
+    version = attempts.get_version(attempt.problem_version_id)
+    return [
+        Step(step["text"], step["latex"], linked(step["image"], version.images))
+        for step in version.content["solution_steps"]
+    ]
+
+
+def find_fresh_problem(
+    attempts: AttemptRepository, plans: PlanRepository, student_id: uuid.UUID, attempt_id: uuid.UUID
+) -> ProblemVersion | None:
+    """A Problem on the same Concept that they never opened, or None if none is left."""
+    attempt = _own(attempts, plans, student_id, attempt_id)
+    if not offers_fresh_problem(attempt):
+        raise NotFinished
+    difficulty = attempts.get_version(attempt.problem_version_id).difficulty
+    return attempts.find_unseen(student_id, attempt.concept_code, difficulty=difficulty)
+
+
+def hints_of(attempt: Attempt, version: ProblemVersion) -> list[Hint]:
+    """Only the unlocked ones."""
+    shown = []
+    for number, kind in enumerate(HINT_KINDS[: attempt.hints_unlocked], start=1):
+        hint = version.content["hints"][kind]
+        if isinstance(hint, str):  # a Hint with no image is plain text
+            hint = {"text": hint, "image": None}
+        shown.append(Hint(number, kind, hint["text"], linked(hint["image"], version.images)))
+    return shown
 
 
 def _own(
@@ -194,7 +288,7 @@ def _mark(content: dict[str, Any], number: Decimal | None, options: list[str] | 
     return mark_options(options, key["keys"])
 
 
-def _record(attempts: AttemptRepository, attempt: Attempt, kind: str, **details: str) -> None:
+def _record(attempts: AttemptRepository, attempt: Attempt, kind: str, **details: str | int) -> None:
     """Every action counts as work, so it also keeps the Attempt open."""
     attempt.last_active_at = datetime.now(UTC)
     attempts.add(

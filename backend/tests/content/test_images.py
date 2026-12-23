@@ -553,6 +553,48 @@ def test_a_student_sees_only_the_images_of_the_question(
         assert secret not in opened.text
 
 
+def test_images_in_hints_and_steps_come_only_when_unlocked(
+    client: TestClient, author: Person, approver: Person, student: Person
+) -> None:
+    nudge = "  nudge: |\n    If you pushed along the lever, would it turn?\n"
+    assert nudge in NUMERIC
+    text = NUMERIC.replace(
+        nudge, "  nudge:\n    text: Would it turn?\n    image: {file: hint.png, alt: A push}\n"
+    ).replace("  - latex:", "  - image: {file: step.svg, alt: The last step}\n    latex:")
+    files: Files = {
+        **PACK,
+        NUMERIC_FILE: text,
+        f"{FOLDER}hint.png": png(),
+        f"{FOLDER}step.svg": SVG,
+    }
+    assert import_content(author, files)["status"] == "imported"
+    approve_all(approver)
+    path = f"/v1/staff/concepts/{CODE}/free"
+    assert approver.call("PUT", path, json={"free": True}).status_code == 204
+    opened = student.call("POST", "/v1/student/attempts", json={"problem": FIRST})
+    attempt = f"/v1/student/attempts/{opened.json()['id']}"
+    locked = opened.text + student.call("POST", f"{attempt}/solution").text
+    for secret in ("A push", "The last step", "/v1/images/"):
+        assert secret not in locked
+
+    hint = student.call("PUT", f"{attempt}/hints/1").json()
+
+    assert (hint["text"], hint["image"]["alt"]) == ("Would it turn?", "A push")
+    assert client.get(hint["image"]["link"]).content == png()
+    resumed = student.call("GET", attempt)
+    assert resumed.json()["hints"][0]["image"]["alt"] == "A push"
+    assert "The last step" not in resumed.text
+    second = student.call("PUT", f"{attempt}/hints/2").json()
+    assert second["image"] is None
+
+    body = {"request_id": str(uuid.uuid4()), "number": 2.5}
+    assert student.call("POST", f"{attempt}/answers", json=body).json()["result"] == "correct"
+    steps = student.call("POST", f"{attempt}/solution").json()["steps"]
+    assert steps[0]["image"] is None
+    assert steps[1]["image"]["alt"] == "The last step"
+    assert client.get(steps[1]["image"]["link"]).content == SVG
+
+
 # Another place to keep the files
 
 

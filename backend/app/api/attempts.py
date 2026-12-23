@@ -7,7 +7,7 @@ from datetime import datetime
 from decimal import Decimal
 from typing import Annotated, Literal, Self
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, status
 from pydantic import AfterValidator, BaseModel, Field, model_validator
 
 from app.api import plan_access
@@ -17,6 +17,7 @@ from app.core.database import SessionDep
 from app.core.storage import links_to
 from app.models.attempts import Attempt, AttemptAnswer, AttemptStatus, Result
 from app.repositories.attempts import AttemptRepository
+from app.services import attempt_rules as rules
 from app.services import attempts as service
 from app.services.content.images import question_images
 
@@ -102,12 +103,45 @@ class MarkedResponse(BaseModel):
     status: AttemptStatus
 
 
+class HintResponse(BaseModel):
+    number: int
+    kind: rules.HintKind
+    text: str
+    image: ImageResponse | None
+
+
+class StepResponse(BaseModel):
+    text: str
+    latex: str = Field(description="All maths, without $ signs. Can be empty")
+    image: ImageResponse | None
+
+
+class SolutionResponse(BaseModel):
+    steps: list[StepResponse]
+
+
+class FreshProblem(BaseModel):
+    code: str
+    type: Literal["numeric", "mcq_single", "mcq_multi"]
+    difficulty: int
+    estimated_minutes: float
+
+
+class FreshProblemResponse(BaseModel):
+    problem: FreshProblem | None = Field(description="Empty when there are no unseen ones left")
+
+
 class AttemptResponse(BaseModel):
     id: uuid.UUID
     status: AttemptStatus
     problem: ProblemResponse
     working: str
     answers: list[AnswerResponse] = Field(description="Oldest first, the latest 100")
+    hints: list[HintResponse] = Field(description="The unlocked ones")
+    hints_left: int
+    solution_unlocked: bool
+    solve: rules.Solve | None = Field(description="Empty until solved")
+    fresh: bool = Field(description="They had never opened this Problem before")
     started_at: datetime
     last_active_at: datetime
 
@@ -123,7 +157,7 @@ class AttemptResponse(BaseModel):
 
         return cls(
             id=attempt.id,
-            status=service.status_of(attempt),
+            status=rules.status_of(attempt),
             problem=ProblemResponse(
                 code=attempt.problem_code,
                 concept=attempt.concept_code,
@@ -143,6 +177,14 @@ class AttemptResponse(BaseModel):
             ),
             working=attempt.working,
             answers=[_answer(each) for each in opened.answers],
+            hints=[
+                HintResponse.model_validate(hint, from_attributes=True)
+                for hint in service.hints_of(attempt, opened.version)
+            ],
+            hints_left=len(rules.HINT_KINDS) - attempt.hints_unlocked,
+            solution_unlocked=rules.is_solution_unlocked(attempt),
+            solve=rules.solve_of(attempt),
+            fresh=attempt.fresh,
             started_at=attempt.started_at,
             last_active_at=attempt.last_active_at,
         )
@@ -162,7 +204,7 @@ class AttemptSummary(BaseModel):
             id=attempt.id,
             problem=attempt.problem_code,
             concept=attempt.concept_code,
-            status=service.status_of(attempt),
+            status=rules.status_of(attempt),
             started_at=attempt.started_at,
             last_active_at=attempt.last_active_at,
         )
@@ -194,6 +236,14 @@ def _explained() -> Iterator[None]:
         raise HTTPException(
             status.HTTP_409_CONFLICT, "This request ID was used for a different answer."
         ) from error
+    except service.OutOfOrder as error:
+        raise HTTPException(status.HTTP_409_CONFLICT, "Unlock the earlier Hint first.") from error
+    except service.SolutionLocked as error:
+        raise HTTPException(
+            status.HTTP_409_CONFLICT, "Use the Hints, then try again to see the solution."
+        ) from error
+    except service.NotFinished as error:
+        raise HTTPException(status.HTTP_409_CONFLICT, "Finish this Problem first.") from error
     except service.DoesNotFit as error:
         raise HTTPException(
             status.HTTP_422_UNPROCESSABLE_CONTENT, "This answer doesn't fit the Problem."
@@ -267,3 +317,51 @@ def answer(
             options=None if body.options is None else list(body.options),
         )
     return MarkedResponse(id=given.id, result=given.result, status=now)
+
+
+@router.put("/{attempt_id}/hints/{number}")
+def unlock_hint(
+    attempt_id: uuid.UUID,
+    number: Annotated[int, Path(ge=1, le=len(rules.HINT_KINDS))],
+    student: ActiveStudent,
+    attempts: AttemptsDep,
+    plans: PlansDep,
+) -> HintResponse:
+    """Unlock the next Hint, by its number. Asking for the same one again shows it again.
+
+    Any Hint makes a later correct answer an Assisted Solve.
+    """
+    with _explained():
+        hint = service.unlock_hint(attempts, plans, student.id, attempt_id, number)
+    return HintResponse.model_validate(hint, from_attributes=True)
+
+
+@router.post("/{attempt_id}/solution")
+def open_solution(
+    attempt_id: uuid.UUID, student: ActiveStudent, attempts: AttemptsDep, plans: PlansDep
+) -> SolutionResponse:
+    """The full solution, once it is unlocked. Opening it before solving counts as help."""
+    with _explained():
+        steps = service.open_solution(attempts, plans, student.id, attempt_id)
+    return SolutionResponse(
+        steps=[StepResponse.model_validate(step, from_attributes=True) for step in steps]
+    )
+
+
+@router.get("/{attempt_id}/fresh-problem")
+def find_fresh_problem(
+    attempt_id: uuid.UUID, student: ActiveStudent, attempts: AttemptsDep, plans: PlansDep
+) -> FreshProblemResponse:
+    """A Problem on the same Concept that you have never opened, to try alone."""
+    with _explained():
+        version = service.find_fresh_problem(attempts, plans, student.id, attempt_id)
+    if version is None:
+        return FreshProblemResponse(problem=None)
+    return FreshProblemResponse(
+        problem=FreshProblem(
+            code=version.content["id"],
+            type=version.content["type"],
+            difficulty=version.difficulty,
+            estimated_minutes=version.content["estimated_minutes"],
+        )
+    )
