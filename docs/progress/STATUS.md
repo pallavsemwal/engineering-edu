@@ -2,7 +2,7 @@
 
 Read this first in every session. Update it last, in the same PR as the work.
 
-_Last updated: 2026-12-18_
+_Last updated: 2026-12-23_
 
 ## Current milestone
 M1: foundation and accounts. The work is split into 31 tickets, the sub-issues of #7.
@@ -28,11 +28,12 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 
 ## In flight
 - #16: approve content, choose the live Content Set, and the public catalogue. Built, in review.
+- #17: the approver screen. Its failing tests are written and wait for review. The screen isn't built yet.
 
 ## Next 3
-1. #17: the approver screen. Needs #16.
-2. #18: images in Problems. Needs #16.
-3. #21: free and Premium access. Needs #16.
+1. #18: images in Problems. Needs #16.
+2. #21: free and Premium access. Needs #16.
+3. #41: import the older question bank. Needs #18.
 
 ## Build order
 1. Foundation: #8 to #10
