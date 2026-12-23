@@ -29,16 +29,6 @@ LIVE = f"/v1/staff/concepts/{CODE}/live-set"
 PROBLEMS = f"/v1/catalogue/concepts/{CODE}/problems"
 
 
-@pytest.fixture
-def approver(person: SignIn, database: str) -> Person:
-    approver = person("Meera Approver")
-    with connect(database) as connection:
-        connection.execute(
-            "INSERT INTO staff_roles (account_id, role) VALUES (%s, 'approver')", (approver.id,)
-        )
-    return approver
-
-
 def drafts(staff: Person, kind: str = "problems", **params: str) -> list[dict[str, Any]]:
     items: list[dict[str, Any]] = staff.call("GET", f"{STAFF}/{kind}", params=params).json()[
         "items"
@@ -105,7 +95,7 @@ def test_approved_content_appears_in_the_catalogue(
         }
     ]
     assert public(client, "/v1/catalogue/chapters/PHY.TST/concepts") == [
-        {"code": CODE, "name": "Lever arm", "problems": 3}
+        {"code": CODE, "name": "Lever arm", "problems": 3, "free": False}
     ]
     shown = public(client, PROBLEMS)
     assert shown[0] == {
