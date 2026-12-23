@@ -70,3 +70,21 @@ def messages_to(ai: FakeProvider) -> list[tuple[str, str]]:
     """The conversation in the latest request, without the instructions."""
     messages = ai.requests[-1]["body"]["messages"]
     return [(each["role"], each["content"]) for each in messages if each["role"] != "system"]
+
+
+ACTIONS = {"ask", "explain", "unlock_hint", "suggest_retry", "offer_fresh_problem"}
+
+
+def will_choose(chooser: FakeProvider, action: str, **details: str) -> None:
+    """The AI that decides picks this next."""
+    chooser.will_reply(json.dumps({"action": action, **details}))
+
+
+def allowed(chooser: FakeProvider) -> set[str]:
+    """The actions that the AI could pick from in the latest request."""
+    return {action for action in ACTIONS if f'"{action}"' in instructions_to(chooser)}
+
+
+def instructions_to(ai: FakeProvider) -> str:
+    text: str = ai.requests[-1]["body"]["messages"][0]["content"]
+    return text

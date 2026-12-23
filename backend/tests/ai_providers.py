@@ -36,8 +36,8 @@ class FakeProvider:
     plan: list[tuple[int, dict[str, Any], float] | Stream] = field(default_factory=list)
     requests: list[dict[str, Any]] = field(default_factory=list)
 
-    def will_reply(self, text: str, *, cut_short: bool = False) -> None:
-        self.plan.append((200, self._reply(text, cut_short), 0))
+    def will_reply(self, text: str, *, cut_short: bool = False, after: float = 0) -> None:
+        self.plan.append((200, self._reply(text, cut_short), after))
 
     def will_refuse(self) -> None:
         """The provider's safety filter blocks the conversation."""
