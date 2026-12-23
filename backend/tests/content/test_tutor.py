@@ -561,6 +561,24 @@ def test_the_reply_is_finished_and_saved_if_the_student_leaves(
     assert (turn["status"], turn["reply"]) == ("done", "Think of a door. Which way does it swing?")
 
 
+def test_a_restart_in_the_middle_of_a_reply_does_not_block_the_student(
+    student: Person, ai: FakeProvider
+) -> None:
+    ai.will_stream("Think of a door. ", "Which way does it swing?", pause=3)
+    ai.will_stream(QUESTION)
+    attempt = start(student)
+    body = {"request_id": str(uuid.uuid4()), "text": STUCK}
+    with real_server() as (client, _):
+        address = f"{attempt}/tutor/messages"
+        with client.stream("POST", address, headers=student.headers, json=body) as response:
+            next(response.iter_text())
+
+    [turn] = turns(student, attempt)
+    assert turn["status"] == "failed"
+    assert turn["reply"].startswith("Think of a door. ")
+    assert say(student, attempt, "Hello?").text == QUESTION
+
+
 # Privacy
 
 

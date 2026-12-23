@@ -30,9 +30,9 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 - #21: free and Premium access.
 - #24: attempt and mark a Problem.
 - #25: Hints, the solution lock and Fresh Problems.
+- #18: images in Problems. Not yet tried with a real storage service.
 
 ## In flight
-- #18: images in Problems. Built, in review. Not yet tried with a real storage service.
 - #30: the tutor conversation. Built, in review. Only tried with a stand-in AI: comparing real models is #33.
 
 ## Next 3
