@@ -1,8 +1,11 @@
 from collections.abc import Iterator
 
 import pytest
+from pydantic import SecretStr
 
 from app.commands.make_admin import main as make_admin
+from app.core.config import ModelSettings, settings
+from tests.ai_providers import KEY, FakeProvider, fake_provider
 from tests.consenting import notice_version
 from tests.content.pack import PACK, import_content
 from tests.content.test_approval import CODE, approve_all
@@ -68,3 +71,14 @@ def other_student(person: SignIn) -> Person:
     body = {"notice_version": notice_version(other)}
     assert other.call("POST", "/v1/consent", json=body).status_code == 204
     return other
+
+
+@pytest.fixture
+def ai(request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch) -> Iterator[FakeProvider]:
+    """A stand-in AI for the tutor. Speaks OpenAI's format unless the test asks for another."""
+    with fake_provider(getattr(request, "param", "openai")) as provider:
+        monkeypatch.setattr(settings, "gemini_api_key", SecretStr(KEY))
+        monkeypatch.setattr(settings, "llm_retry_seconds", 0.01)
+        model = ModelSettings(provider=provider.name, model="small", base_url=provider.base_url)
+        monkeypatch.setattr(settings, "llm_tutor", model)
+        yield provider
