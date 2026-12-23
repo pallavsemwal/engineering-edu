@@ -3,7 +3,8 @@
 concept: PHY.ROT.ANGULAR_IMPULSE
 name: Torque as rate of change of L, angular impulse
 subject: Physics
-chapter: Rotational mechanics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
 prerequisites:
 - PHY.ROT.ANGMOM_RIGID
 - PHY.LOM.IMPULSE

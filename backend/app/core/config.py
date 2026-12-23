@@ -68,6 +68,7 @@ class Settings(BaseSettings):
 
     content_upload_max_mb: float = 20
 
+    cache_prefix: str = "cache"
     job_queue: str = "arq:queue"
 
     llm_tutor: ModelSettings = ModelSettings()  # talking with students

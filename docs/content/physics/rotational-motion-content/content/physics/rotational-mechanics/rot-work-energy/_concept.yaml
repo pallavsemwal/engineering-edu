@@ -3,7 +3,8 @@
 concept: PHY.ROT.ROT_WORK_ENERGY
 name: Rotational work, energy and power
 subject: Physics
-chapter: Rotational mechanics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
 prerequisites:
 - PHY.ROT.FIXED_AXIS_DYNAMICS
 - PHY.WEP.WORK_ENERGY

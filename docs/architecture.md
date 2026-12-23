@@ -19,6 +19,8 @@ Deleting an account, or withdrawing consent, stops access at once and marks the 
 Staff have roles (author, Approver, admin), checked on every request, and every change is recorded.
 Authors upload content as a zip. A background job checks every file and saves all of it as drafts, or nothing. Concept codes
 are shared, and what a Concept says and its Problems belong to a Content Set (ADR-0007). See `docs/content/importing.md`.
+Approvers approve drafts and choose the live Content Set for each Concept, and both are recorded. The public catalogue shows
+only live, approved content, without questions or answers. It is cached in Redis until the next approval or switch.
 Health endpoints: `GET /health` (the app is running) and `GET /health/ready` (Postgres and Redis answer).
 
 ## Big ideas
@@ -43,6 +45,6 @@ backend/app/
 ```
 
 ## Later (not built yet; each gets an ADR when built)
-- Redis cache for approved content; idempotency keys on retried writes.
+- Idempotency keys on retried writes.
 - Rate limits per student and per IP; LLM tokens and cost logged per request.
 - Monthly partitioning of session_events; read replicas.

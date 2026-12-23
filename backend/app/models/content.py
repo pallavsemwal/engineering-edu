@@ -9,8 +9,8 @@ from datetime import UTC, datetime
 from enum import StrEnum
 from typing import Any
 
-from sqlalchemy import CheckConstraint, DateTime, String, UniqueConstraint
-from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy import CheckConstraint, DateTime, Index, String, UniqueConstraint, Uuid, text
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlmodel import Field, SQLModel
 
 
@@ -22,6 +22,11 @@ class ContentStatus(StrEnum):
     DRAFT = "draft"
     APPROVED = "approved"
     REJECTED = "rejected"
+
+
+class ContentKind(StrEnum):
+    CONCEPTS = "concepts"
+    PROBLEMS = "problems"
 
 
 class ImportStatus(StrEnum):
@@ -60,6 +65,8 @@ class Concept(SQLModel, table=True):
 
     code: str = Field(primary_key=True)  # PHY.ROT.TORQUE
     chapter_code: str = Field(foreign_key="chapters.code", index=True)
+    # The Content Set students see. Set only once the Concept is approved in it.
+    live_set_id: uuid.UUID | None = Field(default=None, foreign_key="content_sets.id")
 
 
 class ContentSet(SQLModel, table=True):
@@ -79,6 +86,7 @@ class ConceptVersion(SQLModel, table=True):
         CheckConstraint(
             "status IN ('draft', 'approved', 'rejected')", name="concept_versions_status"
         ),
+        Index("ix_concept_versions_drafts", "id", postgresql_where=text("status = 'draft'")),
     )
 
     id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
@@ -88,6 +96,7 @@ class ConceptVersion(SQLModel, table=True):
     status: ContentStatus = Field(default=ContentStatus.DRAFT, sa_type=String)
     content: dict[str, Any] = Field(sa_type=JSONB)
     created_by: uuid.UUID  # no foreign key, so content outlives its author's account
+    contributors: list[uuid.UUID] = Field(sa_type=ARRAY(Uuid))  # none of them may approve it
     created_at: datetime = Field(default_factory=_now, sa_type=DateTime(timezone=True))
     updated_at: datetime = Field(default_factory=_now, sa_type=DateTime(timezone=True))
 
@@ -111,6 +120,7 @@ class ProblemVersion(SQLModel, table=True):
         CheckConstraint(
             "status IN ('draft', 'approved', 'rejected')", name="problem_versions_status"
         ),
+        Index("ix_problem_versions_drafts", "id", postgresql_where=text("status = 'draft'")),
     )
 
     id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
@@ -121,8 +131,39 @@ class ProblemVersion(SQLModel, table=True):
     difficulty: int
     content: dict[str, Any] = Field(sa_type=JSONB)  # in the format of services/content/format.py
     created_by: uuid.UUID  # no foreign key, so content outlives its author's account
+    contributors: list[uuid.UUID] = Field(sa_type=ARRAY(Uuid))  # none of them may approve it
     created_at: datetime = Field(default_factory=_now, sa_type=DateTime(timezone=True))
     updated_at: datetime = Field(default_factory=_now, sa_type=DateTime(timezone=True))
+
+
+class ContentReview(SQLModel, table=True):
+    """The record of every decision. Rows are only ever added, one for each version."""
+
+    __tablename__ = "content_reviews"
+    __table_args__ = (UniqueConstraint("kind", "version_id"),)
+
+    id: int | None = Field(default=None, primary_key=True)
+    kind: ContentKind = Field(sa_type=String)
+    version_id: uuid.UUID
+    code: str
+    version: int
+    decision: ContentStatus = Field(sa_type=String)
+    note: str
+    reviewed_by: uuid.UUID
+    created_at: datetime = Field(default_factory=_now, sa_type=DateTime(timezone=True))
+
+
+class LiveSetChange(SQLModel, table=True):
+    """The record of every switch. Rows are only ever added."""
+
+    __tablename__ = "live_set_changes"
+
+    id: int | None = Field(default=None, primary_key=True)
+    concept_code: str = Field(foreign_key="concepts.code", index=True)
+    from_set: str | None
+    to_set: str
+    changed_by: uuid.UUID
+    created_at: datetime = Field(default_factory=_now, sa_type=DateTime(timezone=True))
 
 
 class ContentImport(SQLModel, table=True):

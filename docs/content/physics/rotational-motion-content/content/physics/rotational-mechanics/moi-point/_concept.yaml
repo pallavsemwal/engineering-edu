@@ -3,7 +3,8 @@
 concept: PHY.ROT.MOI_POINT
 name: Moment of inertia of point masses
 subject: Physics
-chapter: Rotational mechanics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
 prerequisites:
 - PHY.ROT.ANG_VARIABLES
 misconceptions:

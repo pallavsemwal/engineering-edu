@@ -3,7 +3,8 @@
 concept: PHY.ROT.ROTATING_FRAME
 name: Rotating frames and rotating fluids
 subject: Physics
-chapter: Rotational mechanics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
 prerequisites:
 - PHY.KIN.CIRCULAR_MOTION
 - PHY.ROT.LINEAR_ANGULAR

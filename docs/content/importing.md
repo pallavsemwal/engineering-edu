@@ -7,8 +7,7 @@ How an author gets Concept and Problem files into ProveIt. The files follow the
 1. Zip the folder that holds your files. If it has a `content` folder inside, only that is read.
 2. Send it to `POST /v1/staff/content-imports`, with:
    - `content_set`: the name of the set, such as `starter`. A new name creates a new set.
-   - `unit`: the Unit of these Chapters, such as `Rotational motion`. The format has no Unit field, so give it here. You can
-     also add an optional `unit:` line to a `_concept.yaml`.
+   - `unit`: only if your `_concept.yaml` files have no `unit:` line. For example, `Mechanics`.
 3. Read the report at `GET /v1/staff/content-imports/{id}`.
 
 | Status | Meaning |
@@ -26,6 +25,25 @@ How an author gets Concept and Problem files into ProveIt. The files follow the
 - **Underscores in codes are fine.** A prerequisite with no file yet gives a warning.
 - **Pictures are not imported yet** (#18). You get a warning, and only the name and alt text are saved.
 - **Limits:** 20 MB for a zip, 1,000 content files, 256 KB for each file.
+
+## Approving
+An Approver decides what students see, and nobody can approve something they wrote or changed.
+
+1. **See what is waiting:** `GET /v1/staff/content/concepts` and `GET /v1/staff/content/problems` list the drafts.
+2. **Read one in full:** `GET /v1/staff/content/problems/{id}`.
+3. **Decide:** `POST .../approve`, or `POST .../reject` with a note. Send back the `updated_at` you saw. If the draft has changed
+   since, you are asked to look again.
+
+- Approve a Concept before its Problems.
+- A Problem with a picture can't be approved until pictures work (#18).
+- To change something approved, upload it with a higher `version`, or edit it with `PUT`. The approved one stays live until the
+  new one is approved.
+
+## Which Content Set students see
+Each Concept has one live set. The first set it is approved in goes live by itself. After that, an Approver switches with
+`PUT /v1/staff/concepts/{code}/live-set`, and can switch back in the same way. Nothing is deleted.
+
+Anyone can browse what is live at `GET /v1/catalogue/chapters`.
 
 ## Adding another source
 Each source has one converter in `backend/app/services/content/sources.py` that turns its files into our format. Add a function

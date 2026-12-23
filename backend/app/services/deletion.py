@@ -41,6 +41,8 @@ KEPT = {
     "problems": "Content, not about people.",
     "concept_versions": "Content. Its author's account ID only.",
     "problem_versions": "Content. Its author's account ID only.",
+    "content_reviews": "Who approved what, by account ID only. Notes are about the content.",
+    "live_set_changes": "Who switched the live set, by account ID only.",
     "content_imports": "Who uploaded, by account ID only. The files are cleared when finished.",
 }
 

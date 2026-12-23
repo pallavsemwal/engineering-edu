@@ -2,7 +2,8 @@
 concept: PHY.ROT.CONCEPT_NAME        # SUBJECT.CHAPTER.CONCEPT in capitals
 name: Name students see
 subject: Physics
-chapter: Rotational mechanics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
 prerequisites:                       # concept codes a student needs first; can be empty: []
   - MATH.VEC.COMPONENTS
 misconceptions:                      # at least 2; problems may only use these codes

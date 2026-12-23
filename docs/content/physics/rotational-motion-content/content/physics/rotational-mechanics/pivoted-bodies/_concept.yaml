@@ -3,7 +3,8 @@
 concept: PHY.ROT.PIVOTED_BODIES
 name: Pivoted and falling bodies
 subject: Physics
-chapter: Rotational mechanics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
 prerequisites:
 - PHY.ROT.FIXED_AXIS_DYNAMICS
 - PHY.ROT.ROT_WORK_ENERGY

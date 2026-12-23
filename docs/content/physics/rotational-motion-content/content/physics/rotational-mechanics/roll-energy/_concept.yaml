@@ -3,7 +3,8 @@
 concept: PHY.ROT.ROLL_ENERGY
 name: Energy in rolling
 subject: Physics
-chapter: Rotational mechanics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
 prerequisites:
 - PHY.ROT.ROLL_KINEMATICS
 - PHY.ROT.ROT_WORK_ENERGY

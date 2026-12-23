@@ -3,7 +3,8 @@
 concept: PHY.ROT.ROLL_TRANSITION
 name: Sliding to rolling, impulse to start rolling
 subject: Physics
-chapter: Rotational mechanics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
 prerequisites:
 - PHY.ROT.ROLL_DYNAMICS
 - PHY.ROT.ANGULAR_IMPULSE

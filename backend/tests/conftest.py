@@ -33,6 +33,12 @@ def own_job_queue(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(settings, "job_queue", f"test:{uuid.uuid4().hex}")
 
 
+@pytest.fixture(autouse=True)
+def own_cache(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Tests use different databases, so they must not share answers."""
+    monkeypatch.setattr(settings, "cache_prefix", f"test:{uuid.uuid4().hex}")
+
+
 @pytest.fixture
 def start_app(monkeypatch: pytest.MonkeyPatch) -> Iterator[StartApp]:
     """Start the app, optionally pointed at different services, and stop it after the test."""

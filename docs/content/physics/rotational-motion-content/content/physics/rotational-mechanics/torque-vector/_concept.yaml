@@ -3,7 +3,8 @@
 concept: PHY.ROT.TORQUE_VECTOR
 name: Torque as a cross product
 subject: Physics
-chapter: Rotational mechanics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
 prerequisites:
 - MATH.VEC.COMPONENTS
 - MATH.VEC.CROSS_PRODUCT

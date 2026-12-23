@@ -3,7 +3,8 @@
 concept: PHY.ROT.ANGMOM_PARTICLE
 name: Angular momentum of a particle
 subject: Physics
-chapter: Rotational mechanics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
 prerequisites:
 - PHY.ROT.TORQUE_VECTOR
 - PHY.LOM.MOMENTUM

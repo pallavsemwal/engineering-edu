@@ -3,7 +3,8 @@
 concept: PHY.ROT.LINEAR_ANGULAR
 name: Linking linear and angular motion
 subject: Physics
-chapter: Rotational mechanics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
 prerequisites:
 - PHY.ROT.ANG_KINEMATICS
 misconceptions:

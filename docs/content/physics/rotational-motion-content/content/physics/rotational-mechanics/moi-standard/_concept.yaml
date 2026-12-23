@@ -3,7 +3,8 @@
 concept: PHY.ROT.MOI_STANDARD
 name: Standard bodies and reshaping
 subject: Physics
-chapter: Rotational mechanics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
 prerequisites:
 - PHY.ROT.MOI_POINT
 misconceptions:

@@ -3,7 +3,8 @@
 concept: PHY.ROT.ANGMOM_RIGID
 name: Angular momentum of a rigid body
 subject: Physics
-chapter: Rotational mechanics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
 prerequisites:
 - PHY.ROT.ANGMOM_PARTICLE
 - PHY.ROT.MOI_PARALLEL

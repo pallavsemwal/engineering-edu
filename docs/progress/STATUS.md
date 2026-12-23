@@ -22,15 +22,15 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 - #19: swappable AI gateway for Gemini and any service that copies OpenAI's format.
 - #12: staff roles, their record of changes, and a command that makes the first admin.
 - #13: guardian consent, with Mailpit as the test inbox.
-
 - #14: account deletion, which also deletes the data after consent is withdrawn.
+- #15: import Concepts and Problems into Content Sets. Pictures wait for #18, and a converter for the older question bank
+  still needs writing. `chapter-data/syllabus-map.yaml` holds its Chapter ID for Rotational Motion.
 
 ## In flight
-- #15: import Concepts and Problems into Content Sets. Built, in review. Pictures wait for #18, and a converter for the older
-  question bank still needs writing.
+- #16: approve content, choose the live Content Set, and the public catalogue. Built, in review.
 
 ## Next 3
-1. #16: approve and browse content. Needs #15.
+1. #17: the approver screen. Needs #16.
 2. #18: images in Problems. Needs #16.
 3. #21: free and Premium access. Needs #16.
 
@@ -49,7 +49,7 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
   They need our four Hints and Likely Mistakes before students see them. Better content will be regenerated later.
 - **Pilot size.** The pilot is 3 Chapters and 6 Concepts, but this Chapter alone has 39. Which Concepts are in?
 - **No teaching material.** The format has no place for a Concept's main explanation or worked examples. This blocks #34.
-- **No Unit field.** For now the author names the Unit on upload. The existing bank has 21 units we can use.
+- **Unit.** `_concept.yaml` can now have a `unit:` line, and Rotational Motion is in Mechanics. Tell the content team.
 - **Codes with underscores** such as `PHY-ROT-TORQUE_LEVER-0001` are accepted. Tell the content team.
 - **Missing prerequisites.** 12 prerequisite Concepts belong to Chapters with no files yet. The import will warn, not fail.
 
