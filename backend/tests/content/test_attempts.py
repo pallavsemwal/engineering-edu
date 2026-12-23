@@ -1,5 +1,6 @@
 """Attempting a Problem: opening, answering, marking and carrying on later."""
 
+import re
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any
@@ -445,6 +446,7 @@ def test_nothing_gives_the_answer_away(student: Person) -> None:
         seen += answer(student, attempt, wrong).text
         seen += student.call("GET", attempt).text
     seen += student.call("GET", ATTEMPTS).text
+    seen = re.sub(r"T\d\d:\d\d:[\d.]+Z", "", seen)  # a time can have 2.5 in it, as in 10:15:02.5Z
 
     for secret in (
         *("misconception", "tolerance", "FULL_FORCE", "explanation", "pushed along"),
