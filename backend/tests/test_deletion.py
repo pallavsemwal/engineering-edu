@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 import pytest
 from arq import ArqRedis
 from fastapi.testclient import TestClient
-from httpx import Response
+from httpx2 import Response
 from psycopg import sql
 from pydantic import ValidationError
 from sqlalchemy import Engine
@@ -28,6 +28,7 @@ from app.models.content import (
     Unit,
 )
 from app.models.staff import Role
+from app.models.tutor import TutorConversation, TutorTurn
 from app.repositories.plans import PlanRepository
 from app.repositories.staff import StaffRepository
 from app.services.accounts import today_in_india
@@ -395,6 +396,7 @@ def _work_on_a_problem(session: Session, account_id: uuid.UUID, *, working: str)
         concept_code=code,
         working=working,
     )
+    conversation = TutorConversation(account_id=account_id, attempt_id=attempt.id)
     for row in (
         Subject(code=code, name=code),
         unit,
@@ -412,6 +414,14 @@ def _work_on_a_problem(session: Session, account_id: uuid.UUID, *, working: str)
             result=Result.WRONG,
         ),
         SessionEvent(account_id=account_id, attempt_id=attempt.id, type="answered"),
+        conversation,
+        TutorTurn(
+            account_id=account_id,
+            conversation_id=conversation.id,
+            request_id=uuid.uuid4(),
+            text=working,
+            reply=working,
+        ),
     ):
         session.add(row)
         session.flush()

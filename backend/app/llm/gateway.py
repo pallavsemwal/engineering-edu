@@ -28,7 +28,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlmodel import Session
 
 from app.core.config import ModelSettings, settings
-from app.core.lifespan import CONNECT_TIMEOUT_SECONDS
+from app.core.database import CONNECT_TIMEOUT_SECONDS
 from app.llm.providers import PROVIDERS, Answer, Message, Piece, Question
 from app.models.llm import LLMRequest
 from app.repositories.llm_requests import LLMRequestRepository

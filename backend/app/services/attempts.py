@@ -109,13 +109,13 @@ def open_problem(
         attempts.add(attempt)
         _record(attempts, attempt, "attempt_started")
     attempts.commit()
-    return _opened(attempts, attempt)
+    return open_for(attempts, attempt)
 
 
 def read_attempt(
     attempts: AttemptRepository, plans: PlanRepository, student_id: uuid.UUID, attempt_id: uuid.UUID
 ) -> OpenedAttempt:
-    return _opened(attempts, _own(attempts, plans, student_id, attempt_id))
+    return open_for(attempts, find_own(attempts, plans, student_id, attempt_id))
 
 
 def list_attempts(
@@ -138,7 +138,7 @@ def save_working(
     attempt_id: uuid.UUID,
     text: str,
 ) -> None:
-    attempt = _own(attempts, plans, student_id, attempt_id, lock=True)
+    attempt = find_own(attempts, plans, student_id, attempt_id, lock=True)
     _check_open(attempt)
     attempt.working = text
     _record(attempts, attempt, "working_saved")
@@ -156,7 +156,7 @@ def answer(
     options: list[str] | None,
 ) -> tuple[AttemptAnswer, AttemptStatus]:
     """Mark an answer. Sending the same request again gives the same result."""
-    attempt = _own(attempts, plans, student_id, attempt_id, lock=True)
+    attempt = find_own(attempts, plans, student_id, attempt_id, lock=True)
     written = None if number is None else str(number)
     chosen = None if options is None else sorted(options)
     earlier = attempts.find_answer(attempt.id, request_id)
@@ -191,7 +191,7 @@ def unlock_hint(
     number: int,
 ) -> Hint:
     """Unlock the next Hint. Asking for one that is already unlocked shows it again."""
-    attempt = _own(attempts, plans, student_id, attempt_id, lock=True)
+    attempt = find_own(attempts, plans, student_id, attempt_id, lock=True)
     if number > attempt.hints_unlocked:
         _check_open(attempt)
         if number != attempt.hints_unlocked + 1:
@@ -210,7 +210,7 @@ def open_solution(
     attempts: AttemptRepository, plans: PlanRepository, student_id: uuid.UUID, attempt_id: uuid.UUID
 ) -> list[Step]:
     """The approved steps. Opening them before solving counts as help."""
-    attempt = _own(attempts, plans, student_id, attempt_id, lock=True)
+    attempt = find_own(attempts, plans, student_id, attempt_id, lock=True)
     if not is_solution_unlocked(attempt):
         _check_open(attempt)
         raise SolutionLocked
@@ -231,7 +231,7 @@ def find_fresh_problem(
     attempts: AttemptRepository, plans: PlanRepository, student_id: uuid.UUID, attempt_id: uuid.UUID
 ) -> ProblemVersion | None:
     """A Problem on the same Concept that they never opened, or None if none is left."""
-    attempt = _own(attempts, plans, student_id, attempt_id)
+    attempt = find_own(attempts, plans, student_id, attempt_id)
     if not offers_fresh_problem(attempt):
         raise NotFinished
     difficulty = attempts.get_version(attempt.problem_version_id).difficulty
@@ -249,7 +249,7 @@ def hints_of(attempt: Attempt, version: ProblemVersion) -> list[Hint]:
     return shown
 
 
-def _own(
+def find_own(
     attempts: AttemptRepository,
     plans: PlanRepository,
     student_id: uuid.UUID,
@@ -264,12 +264,22 @@ def _own(
     return attempt
 
 
+def record_tutor_reply(attempts: AttemptRepository, attempt_id: uuid.UUID) -> None:
+    """Any reply is help, but help after solving changes nothing."""
+    attempt = attempts.get(attempt_id, lock=True)
+    if attempt is None:  # deleted with the account
+        return
+    if attempt.status != AttemptStatus.SOLVED:
+        attempt.assisted = True
+    _record(attempts, attempt, "tutor_replied")
+
+
 def _check_open(attempt: Attempt) -> None:
     if status_of(attempt) != AttemptStatus.OPEN:
         raise NotOpen
 
 
-def _opened(attempts: AttemptRepository, attempt: Attempt) -> OpenedAttempt:
+def open_for(attempts: AttemptRepository, attempt: Attempt) -> OpenedAttempt:
     return OpenedAttempt(
         attempt,
         attempts.get_version(attempt.problem_version_id),

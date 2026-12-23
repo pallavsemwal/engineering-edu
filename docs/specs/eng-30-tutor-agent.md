@@ -62,8 +62,12 @@ answer key, checks every sentence before it is sent:
   student's own messages.
 - **Multiple choice:** a sentence that calls an option right or wrong, or states the correct option's text as the answer.
 
-A sentence that fails is dropped, and the reply ends with a fixed line pointing to the next Hint. If the student asks
-"is it 2.5?", the tutor tells them to submit it, because only the answer key marks answers.
+A sentence that fails is dropped with everything after it, and the reply ends with a fixed line: submit your answer to find
+out, or open the next Hint. If the student asks "is it 2.5?", the same line stops the AI from confirming it, because only the
+answer key marks answers.
+
+The check is cautious, so it also stops some harmless sentences. If the answer is 2, "there are 2 forces" is stopped unless
+the student already has that number. #33 measures this too.
 
 This check can't catch every wording. #33 measures how often answers get through, and that number decides whether a
 model is good enough. The check stops once the solution is unlocked.

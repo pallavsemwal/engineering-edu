@@ -13,6 +13,7 @@ The exact fields of every request and response are at `/docs` on a running backe
 - [Guardian screens](#guardian-screens)
 - [The catalogue](#the-catalogue)
 - [Solving Problems](#solving-problems)
+- [The tutor](#the-tutor)
 - [Account settings](#account-settings)
 - [Staff screens](#staff-screens)
 
@@ -20,12 +21,13 @@ The exact fields of every request and response are at `/docs` on a running backe
 
 | Ready | Not built yet |
 | --- | --- |
-| Google sign-in and profile | The tutor |
-| Date of birth and consent | Lessons, progress and revision |
-| Guardian approval and withdrawal | Payments |
-| Public catalogue of Chapters and Concepts | |
+| Google sign-in and profile | Lessons, progress and revision |
+| Date of birth and consent | Payments |
+| Guardian approval and withdrawal | The tutor choosing the next step |
+| Public catalogue of Chapters and Concepts | The daily limit on tutor replies |
 | Free and Premium plans | |
 | Solving Problems, with images, Hints and solutions | |
+| Talking to the tutor | |
 | Deleting an account | Notebook Photos |
 | Staff roles, content upload and review, with images | The Guardian's Overview |
 
@@ -351,14 +353,64 @@ A student's work on one Problem is an Attempt.
   answering, but not once the Attempt is solved or read-only.
 - **The solution:** show the button when `solution_unlocked` is `true`. That is after every Hint and one more try, or once the
   Problem is solved. Before that, the endpoint gives a 409.
-- **`solve`** is `null` until the Problem is solved, then `independent` or `assisted`. Any Hint, or opening the solution, before
-  solving makes it `assisted`. Tell the student before their first Hint.
+- **`solve`** is `null` until the Problem is solved, then `independent` or `assisted`. Any Hint, tutor reply, or opening the
+  solution before solving makes it `assisted`. Tell the student before their first Hint or message to the tutor.
 - **`fresh`** is `true` if they had never opened this Problem before.
 - **Fresh Problem:** offer one after an `assisted` solve. It is ready once the Problem is solved or its solution was opened, and gives
   a 409 before that. Open it like any other Problem, with its `code`. When `problem` is `null`, say there are no unseen ones left.
 - **Images:** `problem.images` go with the question. An option, a Hint and a solution step can each have an `image`, or `null`. Each
   image has a `link` and an `alt` text. Show it with `<img src={image.link} alt={image.alt}>`. A link works for 10 minutes, so if an
   image fails to load, read the Attempt or open the solution again.
+
+## The tutor
+
+A student can talk to the tutor about an Attempt.
+
+| Endpoint | What it does |
+| --- | --- |
+| `GET /v1/student/attempts/{id}/tutor/messages` | `opening`, a line to show first, and past turns, newest first |
+| `POST /v1/student/attempts/{id}/tutor/messages` with `{ request_id, text }` | Send a message, up to 2,000 characters, and receive the reply |
+
+The reply arrives as it is written, as server-sent events:
+
+| Event | Data |
+| --- | --- |
+| `text` | `{ text }`: the next sentence. Add it to the end of the reply |
+| `done` | `{ id, assisted }`: the reply is finished. `assisted` says whether the Attempt has had help |
+| `error` | `{ message }`: show the message. Keep any text that already arrived |
+
+`EventSource` can't send a `POST`, so read the stream with `fetch`:
+
+```js
+const response = await fetch(`${API}/v1/student/attempts/${id}/tutor/messages`, {
+  method: "POST",
+  headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+  body: JSON.stringify({ request_id: requestId, text }),
+});
+if (!response.ok) throw await response.json(); // the usual error, before any reply
+
+const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+let waiting = "";
+for (;;) {
+  const { done, value } = await reader.read();
+  if (done) break;
+  waiting += value;
+  const events = waiting.split("\n\n");
+  waiting = events.pop(); // not complete yet
+  for (const event of events) {
+    const [, name, data] = event.match(/^event: (.*)\ndata: (.*)$/);
+    handle(name, JSON.parse(data));
+  }
+}
+```
+
+- **`request_id`:** works as it does for answers. If the connection drops, send the same one again to get the saved reply. A 409 means
+  the reply is still being written, so wait a second or two. If nothing arrived before an `error`, the same one tries again.
+- **A turn's `status`** is `writing`, `done` or `failed`. A `failed` turn can have part of a reply, or none.
+- One message at a time: a second gives a 409 until the first reply ends. More than 10 a minute gives a 429 with `Retry-After`.
+- Students can keep talking after solving, but not once the Attempt is read-only. That gives a 409, and the `GET` still works.
+- The tutor never says whether an answer is right. Keep the answer box in view, so that they can submit it.
+- Text can contain maths between `$` signs.
 
 ## Account settings
 

@@ -7,6 +7,7 @@ from typing import Any
 from urllib.parse import parse_qs, urlsplit
 
 import httpx
+import httpx2
 import pytest
 from fastapi.testclient import TestClient
 from pydantic import SecretStr
@@ -81,9 +82,9 @@ def image_error(author: Person, files: Files) -> dict[str, Any]:
 
 def open_link(
     client: TestClient, version: dict[str, Any], name: str = "lever.svg"
-) -> httpx.Response:
+) -> httpx2.Response:
     """As a browser does for a picture: with the link alone, and no session."""
-    response: httpx.Response = client.get(version["image_links"][name])
+    response: httpx2.Response = client.get(version["image_links"][name])
     return response
 
 

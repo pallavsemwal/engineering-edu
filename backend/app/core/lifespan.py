@@ -6,8 +6,8 @@ from fastapi import FastAPI
 from sqlalchemy import create_engine
 
 from app.core.config import settings
-
-CONNECT_TIMEOUT_SECONDS = 2
+from app.core.database import CONNECT_TIMEOUT_SECONDS
+from app.services.tutor.desk import open_desk
 
 
 @asynccontextmanager
@@ -24,6 +24,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.redis = ArqRedis.from_url(
         settings.redis_url, socket_connect_timeout=CONNECT_TIMEOUT_SECONDS
     )
-    yield
+    async with open_desk(app.state.engine) as app.state.tutor:
+        yield
     await app.state.redis.aclose()
     app.state.engine.dispose()

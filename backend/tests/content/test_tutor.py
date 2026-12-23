@@ -21,10 +21,12 @@ from tests.ai_providers import FakeProvider
 from tests.conftest import StartApp
 from tests.content.pack import (
     CONCEPT_FILE,
+    FOLDER,
     NUMERIC,
     NUMERIC_FILE,
     PACK,
     SINGLE,
+    SINGLE_FILE,
     import_content,
     query,
 )
@@ -42,6 +44,7 @@ from tests.content.test_attempts import (
 from tests.content.test_hints import solution, unlock
 from tests.databases import connect
 from tests.people import Person, SignIn
+from tests.pictures import SVG
 from tests.test_logs import running_server
 from tests.tutoring import (
     Heard,
@@ -283,6 +286,48 @@ def test_the_ai_sees_the_options(student: Person, ai: FakeProvider) -> None:
 
     assert "1.50" in sent_to(ai)
     assert sent_to(ai).count("Uses the full force") == 2  # in the list, and for their answer
+
+
+def test_the_ai_gets_the_description_of_a_picture(
+    student: Person,
+    author: Person,
+    approver: Person,
+    ai: FakeProvider,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Only of the pictures the student can see, and never the file or its link."""
+    monkeypatch.setattr(settings, "storage_folder", str(tmp_path / "images"))
+    ai.will_stream(QUESTION)
+    text = (
+        SINGLE.replace("version: 1", "version: 2")
+        .replace(
+            "options:\n",
+            "images:\n  - {file: lever.svg, alt: A force on a lever, placement: stem}\noptions:\n",
+        )
+        .replace("text: No\n", "text: No\n    image: {file: option.svg, alt: No push}\n")
+        .replace("  - latex:", "  - image: {file: step.svg, alt: The angle is square}\n    latex:")
+        .replace(
+            "  nudge: |\n    If you pushed along the lever, would it turn?\n",
+            "  nudge:\n    text: Try it.\n    image: {file: nudge.svg, alt: A push along it}\n",
+        )
+    )
+    files: dict[str, str | bytes] = {CONCEPT_FILE: PACK[CONCEPT_FILE], SINGLE_FILE: text}
+    for name in ("lever", "option", "step", "nudge"):
+        files[f"{FOLDER}{name}.svg"] = SVG
+    assert import_content(author, files)["status"] == "imported"
+    approve_all(approver)
+    attempt = start(student, SINGLE_CODE)
+
+    say(student, attempt, STUCK)
+    for known in ("A force on a lever", "No push"):
+        assert known in sent_to(ai)
+    for hidden in ("A push along it", "The angle is square", ".svg"):
+        assert hidden not in sent_to(ai)
+    unlock(student, attempt, 1)
+    say(student, attempt, STUCK)
+    assert "A push along it" in sent_to(ai)
+    assert ".svg" not in sent_to(ai)
 
 
 def test_the_ai_never_gets_anything_locked_or_personal(student: Person, ai: FakeProvider) -> None:

@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
 import pytest
-from httpx import Response
+from httpx2 import Response
 
 from app.core.config import settings
 from tests.content.pack import CONCEPT_FILE, NUMERIC, NUMERIC_FILE, PACK, import_content, query

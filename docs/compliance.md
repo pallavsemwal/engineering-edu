@@ -26,12 +26,15 @@ a PR that breaks one is not merged. When in doubt, ask before building.
 ## Minimising data
 - No PII in logs, traces, error messages or LLM prompts beyond what the task needs.
 - Use opaque IDs in logs. Never log request bodies that may hold student input.
+- LangGraph can send whole conversations to LangSmith, outside India, if an environment variable is set. Code switches this off
+  whatever the environment says, and a test proves it.
+- The tutor's AI gets no name, email or ID. A student can still type personal details, so its model must run in India.
 
 ## Retention
 | Data | Rule |
 |------|------|
 | Rough work | Deleted 90 days after last edit |
-| Tutor messages | Deleted after 90 days |
+| Tutor messages | Deleted after 90 days. The job is **not built yet**: it needs the confirmed period, and must run before real students join |
 | Unfinished problems | Read-only after 30 days of inactivity (`PROVEIT_ATTEMPT_OPEN_DAYS`). Checked on each request, so no job runs |
 
 Retention is enforced by scheduled jobs, not by hand. Periods are settings, and the legal team confirms them before real students join.

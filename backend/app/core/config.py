@@ -72,6 +72,11 @@ class Settings(BaseSettings):
     solution_needs_hints: int = Field(default=4, ge=0, le=4)
     solution_needs_tries: int = Field(default=1, ge=0)
 
+    tutor_turns_remembered: int = Field(default=12, ge=0)  # how many go back to the AI
+    tutor_message_length: int = 2000
+    tutor_messages_per_minute: int = 10  # for each student
+    tutor_reply_seconds: float = 90  # for the whole reply
+
     content_upload_max_mb: float = 20
 
     # Where images are kept. "s3" is any service that speaks Amazon S3's format, in an India region.
