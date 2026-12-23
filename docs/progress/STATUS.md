@@ -27,7 +27,7 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
   still needs writing. `chapter-data/syllabus-map.yaml` holds its Chapter ID for Rotational Motion.
 
 ## In flight
-- #30, first part: streamed replies through the AI gateway. Failing tests are in review, before the code.
+- #30, first part: streamed replies through the AI gateway. Built, in review. The conversation itself needs #25.
 - #16: approve content, choose the live Content Set, and the public catalogue. Built, in review.
 
 ## Next 3

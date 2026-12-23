@@ -4,7 +4,7 @@ To add a provider: write a class here, list it in PROVIDERS, add its name to Mod
 make it pass tests/test_llm_gateway.py.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, Literal, Protocol
 
 from pydantic import BaseModel, Field
@@ -45,8 +45,26 @@ class Answer:
     output_tokens: int
 
 
+@dataclass(frozen=True)
+class Piece:
+    """One event of a streamed answer. Token counts are the totals so far, where they are given."""
+
+    text: str = ""
+    ending: Literal["complete", "cut_short", "refused"] | None = None
+    input_tokens: int | None = None
+    output_tokens: int | None = None
+
+
 class ProviderFormat(Protocol):
     def build(self, model: ModelSettings, key: str, question: Question) -> ProviderRequest: ...
+
+    def build_stream(
+        self, model: ModelSettings, key: str, question: Question
+    ) -> ProviderRequest: ...
+
+    def read_event(self, data: str) -> Piece:
+        """Raises ValueError if the event isn't in this provider's format."""
+        ...
 
     def read(self, content: bytes) -> Answer:
         """Raises ValueError if the content isn't in this provider's format."""
@@ -85,6 +103,17 @@ class _GeminiResponse(BaseModel):
     usage: _GeminiUsage = Field(alias="usageMetadata")
 
 
+class _GeminiFeedback(BaseModel):
+    block_reason: str = Field("", alias="blockReason")
+
+
+class _GeminiEvent(BaseModel):
+    candidates: list[_GeminiCandidate] = []
+    usage: _GeminiUsage | None = Field(None, alias="usageMetadata")
+    feedback: _GeminiFeedback = Field(_GeminiFeedback(), alias="promptFeedback")
+    error: dict[str, Any] | None = None
+
+
 class Gemini:
     def build(self, model: ModelSettings, key: str, question: Question) -> ProviderRequest:
         body: dict[str, Any] = {
@@ -117,6 +146,30 @@ class Gemini:
             output_tokens=response.usage.reply + response.usage.thinking,  # both are charged for
         )
 
+    def build_stream(self, model: ModelSettings, key: str, question: Question) -> ProviderRequest:
+        request = self.build(model, key, question)
+        url = request.url.removesuffix(":generateContent") + ":streamGenerateContent?alt=sse"
+        return replace(request, url=url)
+
+    def read_event(self, data: str) -> Piece:
+        event = _GeminiEvent.model_validate_json(data)
+        if event.error is not None:
+            raise ValueError("the provider reported an error")
+        candidate = event.candidates[0] if event.candidates else _GeminiCandidate()
+        ending: Literal["complete", "cut_short", "refused"] | None = None
+        if candidate.finish_reason == "STOP":
+            ending = "complete"
+        elif candidate.finish_reason == "MAX_TOKENS":
+            ending = "cut_short"
+        elif candidate.finish_reason or event.feedback.block_reason:
+            ending = "refused"
+        return Piece(
+            text="".join(part.text for part in candidate.content.parts if not part.thought),
+            ending=ending,
+            input_tokens=event.usage.prompt if event.usage else None,
+            output_tokens=event.usage.reply + event.usage.thinking if event.usage else None,
+        )
+
 
 # OpenAI and the many services that copy its format, such as Ollama:
 # https://platform.openai.com/docs/api-reference/chat
@@ -139,6 +192,16 @@ class _OpenAIUsage(BaseModel):
 class _OpenAIResponse(BaseModel):
     choices: list[_OpenAIChoice] = []
     usage: _OpenAIUsage
+
+
+class _OpenAIStreamChoice(BaseModel):
+    delta: _OpenAIMessage = _OpenAIMessage()
+    finish_reason: str | None = None
+
+
+class _OpenAIEvent(BaseModel):
+    choices: list[_OpenAIStreamChoice]
+    usage: _OpenAIUsage | None = None
 
 
 class OpenAI:
@@ -164,6 +227,30 @@ class OpenAI:
             cut_short=choice is not None and choice.finish_reason == "length",
             input_tokens=response.usage.prompt_tokens,
             output_tokens=response.usage.completion_tokens,
+        )
+
+    def build_stream(self, model: ModelSettings, key: str, question: Question) -> ProviderRequest:
+        request = self.build(model, key, question)
+        extra = {"stream": True, "stream_options": {"include_usage": True}}
+        return replace(request, body=request.body | extra)
+
+    def read_event(self, data: str) -> Piece:
+        if data == "[DONE]":
+            return Piece()
+        event = _OpenAIEvent.model_validate_json(data)
+        choice = event.choices[0] if event.choices else _OpenAIStreamChoice()
+        ending: Literal["complete", "cut_short", "refused"] | None = None
+        if choice.finish_reason == "content_filter":
+            ending = "refused"
+        elif choice.finish_reason == "length":
+            ending = "cut_short"
+        elif choice.finish_reason:
+            ending = "complete"
+        return Piece(
+            text=choice.delta.content or "",
+            ending=ending,
+            input_tokens=event.usage.prompt_tokens if event.usage else None,
+            output_tokens=event.usage.completion_tokens if event.usage else None,
         )
 
 

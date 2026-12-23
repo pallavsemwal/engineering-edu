@@ -25,6 +25,7 @@ Run everything from `backend/` with uv. Never `pip install`.
 - Jobs: write an async function, then add `job(function)` to `JOBS` in `app/jobs/__main__.py`. Jobs can run up to
   3 times, so running one again must be safe. Pass IDs as arguments, not personal data.
 - AI: `async with open_gateway() as gateway: await gateway.ask("tutor", messages, instructions=...)`. Handle `LLMError`.
+  For text as it is written: `async with gateway.stream(...) as reply: async for piece in reply`, then `reply.finished`.
   Only `app/llm/` may talk to a provider, and a test checks this. Keep PII out of prompts. Tests always get the
   stand-in model. To add a provider, see the top of `app/llm/providers.py`.
 - Tests live in `tests/`, mirroring `app/`. Endpoints get API tests; services get unit tests.
