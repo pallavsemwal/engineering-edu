@@ -25,6 +25,8 @@ The approver screen in `frontend/` does this in a browser. It calls the same sta
 session token only in memory, so reloading the page means signing in again.
 Every Concept needs Premium unless an Approver makes it free. An admin can give a student Premium until a date. One shared check
 (`app/api/plan_access.py`) reads both on every request that uses a Concept, so Premium ends by itself.
+A student's work on a Problem is an Attempt. It keeps the Problem version it started with, and `services/content/marking.py` marks
+answers against the answer key. Every action is added to `session_events`, without the student's working.
 Health endpoints: `GET /health` (the app is running) and `GET /health/ready` (Postgres and Redis answer).
 
 ## Big ideas
@@ -49,6 +51,5 @@ backend/app/
 ```
 
 ## Later (not built yet; each gets an ADR when built)
-- Idempotency keys on retried writes.
 - Rate limits per student and per IP; LLM tokens and cost logged per request.
 - Monthly partitioning of session_events; read replicas.

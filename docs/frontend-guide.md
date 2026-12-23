@@ -12,6 +12,7 @@ The exact fields of every request and response are at `/docs` on a running backe
 - [Getting a student ready: `next_step`](#getting-a-student-ready-next_step)
 - [Guardian screens](#guardian-screens)
 - [The catalogue](#the-catalogue)
+- [Solving Problems](#solving-problems)
 - [Account settings](#account-settings)
 - [Staff screens](#staff-screens)
 
@@ -19,11 +20,12 @@ The exact fields of every request and response are at `/docs` on a running backe
 
 | Ready | Not built yet |
 | --- | --- |
-| Google sign-in and profile | Solving Problems, Hints and solutions |
+| Google sign-in and profile | Hints and solutions |
 | Date of birth and consent | The tutor |
 | Guardian approval and withdrawal | Lessons, progress and revision |
 | Public catalogue of Chapters and Concepts | Payments |
 | Free and Premium plans | |
+| Solving Problems | |
 | Deleting an account | Pictures in Problems, Notebook Photos |
 | Staff roles, content upload and review | The Guardian's Overview |
 
@@ -312,7 +314,7 @@ const chapters = await allPages<Chapter>('/v1/catalogue/chapters')
 - To build a menu, group the Chapters by `subject` and then `unit`.
 - Codes such as `PHY.ROT.TORQUE_LEVER` never change, so they are safe in your addresses. Names can change.
 - `type` is `numeric`, `mcq_single` (one right option) or `mcq_multi` (one or more).
-- Question text isn't here on purpose. Students will get it when they open a Problem, which isn't built yet.
+- Question text isn't here on purpose. Students get it when they open a Problem.
 
 ### Free and Premium
 Every student starts on Free. `GET /v1/student/plan` gives `{ "plan": "free" | "premium", "premium_until": time or null }`.
@@ -320,6 +322,27 @@ Every student starts on Free. `GET /v1/student/plan` gives `{ "plan": "free" | "
 - Show a Concept as locked when its `free` is `false` and the student's plan is `free`.
 - Using a locked Concept gives a 402. This can also happen halfway through, because Premium ends at midnight in India on its last
   day. Read the plan again when you get one.
+
+## Solving Problems
+
+A student's work on one Problem is an Attempt.
+
+| Endpoint | What it does |
+| --- | --- |
+| `POST /v1/student/attempts` with `{ problem }` | Open a Problem by its code. Carries on with their open Attempt if there is one |
+| `GET /v1/student/attempts` | Their Attempts, newest first. Add `status=open` for the ones to carry on with |
+| `GET /v1/student/attempts/{id}` | The question, their working and their answers so far |
+| `PUT /v1/student/attempts/{id}/working` with `{ text }` | Save **all** of their typed working, up to 20,000 characters |
+| `POST /v1/student/attempts/{id}/answers` | Mark an answer. Send `request_id`, and either `number` or `options` such as `["B", "D"]` |
+
+- **`request_id`:** make one with `crypto.randomUUID()` for each new answer. If the network fails, send the same one again: the answer
+  counts once.
+- **`result`** is `correct`, `partly_right` or `wrong`. `partly_right` means at least one right option, but not the exact set. Don't
+  suggest which.
+- **`status`** is `open`, `solved` or `read_only`. An Attempt becomes read-only after 30 days without work. To try again, open the
+  Problem again.
+- Save the working a second or two after they stop typing, not on every key.
+- The question and options can contain maths between `$` signs.
 
 ## Account settings
 

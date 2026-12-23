@@ -17,6 +17,16 @@ from app.core.config import Settings, settings
 from app.jobs.__main__ import JOBS, SCHEDULED
 from app.jobs.deletion import delete_accounts
 from app.jobs.runner import job
+from app.models.attempts import Attempt, AttemptAnswer, Result, SessionEvent
+from app.models.content import (
+    Chapter,
+    Concept,
+    ContentSet,
+    Problem,
+    ProblemVersion,
+    Subject,
+    Unit,
+)
 from app.models.staff import Role
 from app.repositories.plans import PlanRepository
 from app.repositories.staff import StaffRepository
@@ -364,6 +374,50 @@ def test_every_table_says_what_happens_to_it() -> None:
     assert DELETED | KEPT.keys() == SQLModel.metadata.tables.keys()
 
 
+def _work_on_a_problem(session: Session, account_id: uuid.UUID, *, working: str) -> None:
+    """Rows only: what matters here is that they go."""
+    code = uuid.uuid4().hex
+    unit, content_set = Unit(subject_code=code, name=code), ContentSet(name=code)
+    problem = Problem(content_set_id=content_set.id, code=code, concept_code=code)
+    version = ProblemVersion(
+        problem_id=problem.id,
+        version=1,
+        type="numeric",
+        difficulty=1,
+        content={},
+        created_by=uuid.uuid4(),
+        contributors=[],
+    )
+    attempt = Attempt(
+        account_id=account_id,
+        problem_version_id=version.id,
+        problem_code=code,
+        concept_code=code,
+        working=working,
+    )
+    for row in (
+        Subject(code=code, name=code),
+        unit,
+        Chapter(code=code, unit_id=unit.id, name=code),
+        Concept(code=code, chapter_code=code),
+        content_set,
+        problem,
+        version,
+        attempt,
+        AttemptAnswer(
+            account_id=account_id,
+            attempt_id=attempt.id,
+            request_id=uuid.uuid4(),
+            number="5",
+            result=Result.WRONG,
+        ),
+        SessionEvent(account_id=account_id, attempt_id=attempt.id, type="answered"),
+    ):
+        session.add(row)
+        session.flush()
+    session.commit()
+
+
 def test_no_personal_data_is_left_behind(
     person: SignIn, inbox: Inbox, engine: Engine, database: str
 ) -> None:
@@ -381,6 +435,7 @@ def test_no_personal_data_is_left_behind(
             today_in_india(),
             changed_by=uuid.UUID(guardian.id),
         )
+        _work_on_a_problem(session, uuid.UUID(student.id), working=f"By {name}, {email}")
     assert tables_mentioning(database, student.id) >= DELETED, "a table in DELETED wasn't tried"
 
     delete(student)
