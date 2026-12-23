@@ -32,7 +32,7 @@ a PR that breaks one is not merged. When in doubt, ask before building.
 |------|------|
 | Rough work | Deleted 90 days after last edit |
 | Tutor messages | Deleted after 90 days |
-| Unfinished problems | Read-only after 30 days of inactivity |
+| Unfinished problems | Read-only after 30 days of inactivity (`PROVEIT_ATTEMPT_OPEN_DAYS`). Checked on each request, so no job runs |
 
 Retention is enforced by scheduled jobs, not by hand. Periods are settings, and the legal team confirms them before real students join.
 Visitor chats are deleted within 24 hours.

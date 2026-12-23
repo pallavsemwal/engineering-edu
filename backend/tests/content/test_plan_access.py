@@ -41,21 +41,6 @@ def set_free(staff: Person, free: bool, concept: str = CODE) -> Response:
     return staff.call("PUT", f"/v1/staff/concepts/{concept}/free", json={"free": free})
 
 
-@pytest.fixture
-def student(person: SignIn) -> Person:
-    """An adult who has agreed for themselves."""
-    student = person("Asha", age=20)
-    body = {"notice_version": notice_version(student)}
-    assert student.call("POST", "/v1/consent", json=body).status_code == 204
-    return student
-
-
-@pytest.fixture
-def live_concept(author: Person, approver: Person) -> None:
-    import_content(author, PACK)
-    approve_all(approver)
-
-
 def use(student: Person, concept: str = CODE) -> Response:
     """Use a Concept through the shared check that every learning endpoint will take."""
     from app.api.plan_access import get_usable_concept

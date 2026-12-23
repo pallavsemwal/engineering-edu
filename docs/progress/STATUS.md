@@ -27,12 +27,13 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
   still needs writing. `chapter-data/syllabus-map.yaml` holds its Chapter ID for Rotational Motion.
 - #16: approve content, choose the live Content Set, and the public catalogue.
 - #17: the approver screen.
+- #21: free and Premium access.
 
 ## In flight
-- #21: free and Premium access. Built, in review.
+- #24: attempt and mark a Problem. Built, in review.
 
 ## Next 3
-1. #24: attempt and mark a Problem. Needs #21.
+1. #25: Hints, the solution lock and Fresh Problems. Needs #24.
 2. #18: images in Problems. Needs #16.
 3. #41: import the older question bank. Needs #18.
 
@@ -51,6 +52,10 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 - **Problems: start from the existing bank, then replace it** (ADR-0007). The content pack itself has no Problem files.
   The older project's bank has 44,948 live questions, 797 of them on Rotational Motion and the chapter before it.
   They need our four Hints and Likely Mistakes before students see them. Better content will be regenerated later.
+- **What a tolerance means.** Uploads and marking treat 0.01 as 0.01 either side. The first template shared with the content team
+  said "within 1%". Confirm before real numerical Problems are approved. `services/content/marking.py` decides it in one place.
+- **Guessing.** A student can try until they are right. Should a solve after wrong tries count as an Independent Solve? Ask product
+  before #26.
 - **Pilot size.** The pilot is 3 Chapters and 6 Concepts, but this Chapter alone has 39. Which Concepts are in?
 - **No teaching material.** The format has no place for a Concept's main explanation or worked examples. This blocks #34.
 - **Unit.** `_concept.yaml` can now have a `unit:` line, and Rotational Motion is in Mechanics. Tell the content team.

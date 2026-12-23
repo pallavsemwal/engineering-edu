@@ -3,6 +3,9 @@ from collections.abc import Iterator
 import pytest
 
 from app.commands.make_admin import main as make_admin
+from tests.consenting import notice_version
+from tests.content.pack import PACK, import_content
+from tests.content.test_approval import approve_all
 from tests.databases import connect, migrated_database
 from tests.people import Person, SignIn
 
@@ -36,3 +39,18 @@ def approver(person: SignIn, database: str) -> Person:
             "INSERT INTO staff_roles (account_id, role) VALUES (%s, 'approver')", (approver.id,)
         )
     return approver
+
+
+@pytest.fixture
+def student(person: SignIn) -> Person:
+    """An adult who has agreed for themselves."""
+    student = person("Asha", age=20)
+    body = {"notice_version": notice_version(student)}
+    assert student.call("POST", "/v1/consent", json=body).status_code == 204
+    return student
+
+
+@pytest.fixture
+def live_concept(author: Person, approver: Person) -> None:
+    import_content(author, PACK)
+    approve_all(approver)
