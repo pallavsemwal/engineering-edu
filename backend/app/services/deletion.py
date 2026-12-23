@@ -25,6 +25,7 @@ DELETED = {
     "consent_requests",
     "guardian_links",
     "staff_roles",
+    "premium_access",
 }
 
 # Rows that stay, and why that is all right. None may hold a name, address or anything a person
@@ -32,6 +33,8 @@ DELETED = {
 KEPT = {
     "consent_events": "Proof of what was agreed and when. Account IDs only.",
     "staff_role_changes": "The record of who could do what. Account IDs only.",
+    "premium_changes": "Who was given Premium and until when. Account IDs only.",
+    "free_concept_changes": "Which Concepts were free. The approver's account ID only.",
     "llm_requests": "Costs only. Never says who a request was for.",
     "subjects": "Content, not about people.",
     "units": "Content, not about people.",

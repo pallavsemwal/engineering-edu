@@ -25,14 +25,15 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 - #14: account deletion, which also deletes the data after consent is withdrawn.
 - #15: import Concepts and Problems into Content Sets. Pictures wait for #18, and a converter for the older question bank
   still needs writing. `chapter-data/syllabus-map.yaml` holds its Chapter ID for Rotational Motion.
+- #16: approve content, choose the live Content Set, and the public catalogue.
+- #17: the approver screen.
 
 ## In flight
-- #16: approve content, choose the live Content Set, and the public catalogue. Built, in review.
-- #17: the approver screen. Built, in review.
+- #21: free and Premium access. Built, in review.
 
 ## Next 3
-1. #18: images in Problems. Needs #16.
-2. #21: free and Premium access. Needs #16.
+1. #24: attempt and mark a Problem. Needs #21.
+2. #18: images in Problems. Needs #16.
 3. #41: import the older question bank. Needs #18.
 
 ## Build order

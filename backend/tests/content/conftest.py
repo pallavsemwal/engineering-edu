@@ -3,7 +3,7 @@ from collections.abc import Iterator
 import pytest
 
 from app.commands.make_admin import main as make_admin
-from tests.databases import migrated_database
+from tests.databases import connect, migrated_database
 from tests.people import Person, SignIn
 
 
@@ -15,8 +15,24 @@ def database() -> Iterator[str]:
 
 
 @pytest.fixture
-def author(person: SignIn) -> Person:
-    admin, author = person("Meera"), person("Ravi")
+def admin(person: SignIn) -> Person:
+    admin = person("Meera")
     assert make_admin([admin.id]) == 0
+    return admin
+
+
+@pytest.fixture
+def author(admin: Person, person: SignIn) -> Person:
+    author = person("Ravi")
     assert admin.call("PUT", f"/v1/staff/{author.id}/roles/author").status_code == 204
     return author
+
+
+@pytest.fixture
+def approver(person: SignIn, database: str) -> Person:
+    approver = person("Meera Approver")
+    with connect(database) as connection:
+        connection.execute(
+            "INSERT INTO staff_roles (account_id, role) VALUES (%s, 'approver')", (approver.id,)
+        )
+    return approver

@@ -72,6 +72,7 @@ class CatalogueRepository:
                 col(Concept.code).label("code"),
                 col(ConceptVersion.content)["name"].astext.label("name"),
                 problems.label("problems"),
+                col(Concept.is_free).label("free"),
             )
             .join(
                 ConceptVersion,

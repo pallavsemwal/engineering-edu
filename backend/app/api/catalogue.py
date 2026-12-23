@@ -41,6 +41,7 @@ class ConceptSummary(BaseModel):
     code: str
     name: str
     problems: int = Field(description="How many Problems there are to see")
+    free: bool = Field(description="Students on Free can use it. Others need Premium")
 
 
 class ProblemSummary(BaseModel):

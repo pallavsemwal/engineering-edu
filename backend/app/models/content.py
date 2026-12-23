@@ -9,7 +9,7 @@ from datetime import UTC, datetime
 from enum import StrEnum
 from typing import Any
 
-from sqlalchemy import CheckConstraint, DateTime, Index, String, UniqueConstraint, Uuid, text
+from sqlalchemy import CheckConstraint, DateTime, Index, String, UniqueConstraint, Uuid, false, text
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlmodel import Field, SQLModel
 
@@ -67,6 +67,8 @@ class Concept(SQLModel, table=True):
     chapter_code: str = Field(foreign_key="chapters.code", index=True)
     # The Content Set students see. Set only once the Concept is approved in it.
     live_set_id: uuid.UUID | None = Field(default=None, foreign_key="content_sets.id")
+    # Whether students on Free can use it. About the Concept, so it stays when content is replaced.
+    is_free: bool = Field(default=False, sa_column_kwargs={"server_default": false()})
 
 
 class ContentSet(SQLModel, table=True):
