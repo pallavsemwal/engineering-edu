@@ -27,6 +27,8 @@ Every Concept needs Premium unless an Approver makes it free. An admin can give 
 (`app/api/plan_access.py`) reads both on every request that uses a Concept, so Premium ends by itself.
 A student's work on a Problem is an Attempt. It keeps the Problem version it started with, and `services/content/marking.py` marks
 answers against the answer key. Every action is added to `session_events`, without the student's working.
+The rules about help are together in `services/attempt_rules.py`: when the solution opens, what makes a solve assisted, and when a
+Fresh Problem is offered. `AttemptRepository.find_unseen` picks that Problem: same Concept, never opened, closest difficulty.
 Health endpoints: `GET /health` (the app is running) and `GET /health/ready` (Postgres and Redis answer).
 
 ## Big ideas

@@ -150,6 +150,18 @@ def test_both_limits_are_settings(student: Person, monkeypatch: pytest.MonkeyPat
     assert solution(student, attempt).status_code == 200
 
 
+def test_an_extra_hint_does_not_lock_the_solution_again(
+    student: Person, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(settings, "solution_needs_hints", 1)
+    attempt = start(student)
+    unlock(student, attempt, 1)
+    result(student, attempt, 5)
+    unlock(student, attempt, 2)
+
+    assert read(student, attempt)["solution_unlocked"] is True
+
+
 def test_repeating_one_answer_is_not_another_try(
     student: Person, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -353,6 +365,24 @@ def test_a_read_only_attempt_keeps_its_hints_but_unlocks_no_more(
 
     assert unlock(student, attempt, 2).status_code == 409
     assert len(read(student, attempt)["hints"]) == 1
+
+
+def test_a_read_only_attempt_shows_its_solution_only_if_it_was_opened(
+    student: Person, database: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Asking for it must not bring the Attempt back to life either."""
+    monkeypatch.setattr(settings, "solution_needs_hints", 0)
+    never_opened, opened = start(student), start(student, SINGLE_CODE)
+    result(student, never_opened, 5)
+    answer(student, opened, ["C"])
+    assert solution(student, opened).status_code == 200
+    days_pass(database, 31)
+
+    assert read(student, never_opened)["solution_unlocked"] is False
+    assert solution(student, never_opened).status_code == 409
+    assert solution(student, opened).status_code == 200
+    for attempt in (never_opened, opened):
+        assert read(student, attempt)["status"] == "read_only"
 
 
 def test_help_is_recorded_as_events(student: Person, database: str) -> None:
