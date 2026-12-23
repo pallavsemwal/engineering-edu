@@ -5,7 +5,7 @@ import os
 import subprocess
 import sys
 import time
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -19,11 +19,17 @@ TOKEN = "tok-7f3a9c"  # noqa: S105 - made up for this test
 
 
 @contextmanager
-def running_server(port: int, log_path: Path) -> Iterator[httpx.Client]:
-    env = os.environ | {
-        "PROVEIT_DATABASE_URL": settings.database_url,
-        "PROVEIT_REDIS_URL": settings.redis_url,
-    }
+def running_server(
+    port: int, log_path: Path, environment: Mapping[str, str] | None = None
+) -> Iterator[httpx.Client]:
+    env = (
+        os.environ
+        | dict(environment or {})
+        | {
+            "PROVEIT_DATABASE_URL": settings.database_url,
+            "PROVEIT_REDIS_URL": settings.redis_url,
+        }
+    )
     command = [sys.executable, "-m", "uvicorn", "app.main:app", "--port", str(port)]
     with (
         log_path.open("w") as log,

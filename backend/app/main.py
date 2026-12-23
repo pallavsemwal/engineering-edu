@@ -14,6 +14,7 @@ from app.api import (
     plans,
     reviews,
     staff,
+    tutor,
 )
 from app.core.config import settings
 from app.core.errors import ErrorResponse, add_error_handlers
@@ -45,6 +46,7 @@ def create_app() -> FastAPI:
     app.include_router(catalogue.router)
     app.include_router(plans.students)
     app.include_router(attempts.router)
+    app.include_router(tutor.router)
     app.include_router(plans.approvers)
     app.include_router(plans.admins)
     if settings.env == "local":

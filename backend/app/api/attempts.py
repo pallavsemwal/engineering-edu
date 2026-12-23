@@ -220,7 +220,7 @@ def _answer(answer: AttemptAnswer) -> AnswerResponse:
 
 
 @contextmanager
-def _explained() -> Iterator[None]:
+def explained() -> Iterator[None]:
     try:
         with plan_access.explained():
             yield
@@ -255,7 +255,7 @@ def open_problem(
     body: OpenRequest, student: ActiveStudent, attempts: AttemptsDep, plans: PlansDep
 ) -> AttemptResponse:
     """Open a Problem. Carries on with your open Attempt if there is one."""
-    with _explained():
+    with explained():
         return AttemptResponse.of(service.open_problem(attempts, plans, student.id, body.problem))
 
 
@@ -280,7 +280,7 @@ def read_attempt(
     attempt_id: uuid.UUID, student: ActiveStudent, attempts: AttemptsDep, plans: PlansDep
 ) -> AttemptResponse:
     """The question, your working and your answers so far."""
-    with _explained():
+    with explained():
         return AttemptResponse.of(service.read_attempt(attempts, plans, student.id, attempt_id))
 
 
@@ -293,7 +293,7 @@ def save_working(
     plans: PlansDep,
 ) -> None:
     """Save all of your typed working. Replaces what was saved before."""
-    with _explained():
+    with explained():
         service.save_working(attempts, plans, student.id, attempt_id, body.text)
 
 
@@ -306,7 +306,7 @@ def answer(
     plans: PlansDep,
 ) -> MarkedResponse:
     """Send an answer and have it marked. You can try until you are right."""
-    with _explained():
+    with explained():
         given, now = service.answer(
             attempts,
             plans,
@@ -331,7 +331,7 @@ def unlock_hint(
 
     Any Hint makes a later correct answer an Assisted Solve.
     """
-    with _explained():
+    with explained():
         hint = service.unlock_hint(attempts, plans, student.id, attempt_id, number)
     return HintResponse.model_validate(hint, from_attributes=True)
 
@@ -341,7 +341,7 @@ def open_solution(
     attempt_id: uuid.UUID, student: ActiveStudent, attempts: AttemptsDep, plans: PlansDep
 ) -> SolutionResponse:
     """The full solution, once it is unlocked. Opening it before solving counts as help."""
-    with _explained():
+    with explained():
         steps = service.open_solution(attempts, plans, student.id, attempt_id)
     return SolutionResponse(
         steps=[StepResponse.model_validate(step, from_attributes=True) for step in steps]
@@ -353,7 +353,7 @@ def find_fresh_problem(
     attempt_id: uuid.UUID, student: ActiveStudent, attempts: AttemptsDep, plans: PlansDep
 ) -> FreshProblemResponse:
     """A Problem on the same Concept that you have never opened, to try alone."""
-    with _explained():
+    with explained():
         version = service.find_fresh_problem(attempts, plans, student.id, attempt_id)
     if version is None:
         return FreshProblemResponse(problem=None)

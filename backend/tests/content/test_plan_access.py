@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 import pytest
 from fastapi import Depends
 from fastapi.testclient import TestClient
-from httpx import Response
+from httpx2 import Response
 
 from app.main import create_app
 from tests.consenting import notice_version

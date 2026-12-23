@@ -33,6 +33,10 @@ A student's work on a Problem is an Attempt. It keeps the Problem version it sta
 answers against the answer key. Every action is added to `session_events`, without the student's working.
 The rules about help are together in `services/attempt_rules.py`: when the solution opens, what makes a solve assisted, and when a
 Fresh Problem is offered. `AttemptRepository.find_unseen` picks that Problem: same Concept, never opened, closest difficulty.
+Each Attempt can have one tutor conversation, kept in our own tables (ADR-0008). `services/tutor/` holds it, and is the only place
+that uses LangGraph. `briefing.py` decides what the AI is told, `graph.py` writes the reply, and `answer_check.py` stops a sentence
+that gives the answer away. `desk.py` writes in the background, so a reply is finished and saved even if the student leaves. No
+database connection is held while the AI writes.
 Health endpoints: `GET /health` (the app is running) and `GET /health/ready` (Postgres and Redis answer).
 
 ## Big ideas

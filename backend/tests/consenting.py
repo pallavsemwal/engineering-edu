@@ -6,7 +6,7 @@ from collections.abc import Sequence
 
 from arq.worker import Function
 from fastapi.testclient import TestClient
-from httpx import Response
+from httpx2 import Response
 
 from app.jobs.__main__ import JOBS
 from app.jobs.runner import create_worker

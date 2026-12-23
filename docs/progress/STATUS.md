@@ -30,14 +30,15 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 - #21: free and Premium access.
 - #24: attempt and mark a Problem.
 - #25: Hints, the solution lock and Fresh Problems.
+- #18: images in Problems. Not yet tried with a real storage service.
 
 ## In flight
-- #18: images in Problems. Built, in review. Not yet tried with a real storage service.
+- #30: the tutor conversation. Built, in review. Only tried with a stand-in AI: comparing real models is #33.
 
 ## Next 3
-1. #30: the tutor conversation. Needs #25.
+1. #31: the tutor chooses the next step. Needs #30.
 2. #41: import the older question bank. Needs #18.
-3. #31: the tutor chooses the next step. Needs #30.
+3. #32: daily limits on tutor replies. Needs #30.
 
 ## Build order
 1. Foundation: #8 to #10
@@ -47,7 +48,7 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 5. Learning: #24 to #29
 6. Tutor and Lessons: #30 to #35. A small private test with adult students comes after the tutor and progress work.
    The spec for #30 and #31 is approved: `docs/specs/eng-30-tutor-agent.md`.
-   Built so far: streamed replies through the AI gateway. The conversation itself is next.
+   Built so far: the conversation and the check that stops answers getting out. Choosing the next step (#31) comes next.
 7. Notebook Photos and the Visitor sample: #36 and #37
 
 ## Content questions, needed before real Problems are prepared and #34
@@ -66,6 +67,8 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 - **Missing prerequisites.** 12 prerequisite Concepts belong to Chapters with no files yet. The import will warn, not fail.
 
 ## Before any real student joins
+- What the tutor does when a student writes about self-harm or abuse, agreed by product and legal. Nothing handles it yet.
+- The clean-up job for tutor messages and rough work (see compliance.md)
 - AI model chosen by comparing several (ADR-0004), with its cost per student worked out, on a service that runs in India
 - Hosting, file storage and email providers chosen and approved. The storage bucket must be private and in India
 - Legal and compliance sign-off, owned by the legal team. The retention clean-up job has no ticket until periods are confirmed.
