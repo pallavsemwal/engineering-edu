@@ -22,7 +22,8 @@ The exact fields of every request and response are at `/docs` on a running backe
 | Google sign-in and profile | Solving Problems, Hints and solutions |
 | Date of birth and consent | The tutor |
 | Guardian approval and withdrawal | Lessons, progress and revision |
-| Public catalogue of Chapters and Concepts | Free and Premium plans, payments |
+| Public catalogue of Chapters and Concepts | Payments |
+| Free and Premium plans | |
 | Deleting an account | Pictures in Problems, Notebook Photos |
 | Staff roles, content upload and review | The Guardian's Overview |
 
@@ -98,6 +99,7 @@ Authorization: Bearer <session_token>
 | Status | Meaning | What to do |
 | --- | --- | --- |
 | 401 | Not signed in, or the session has ended | Forget the token and show sign-in |
+| 402 | This Concept needs Premium | Show what Premium adds |
 | 403 | Signed in, but not allowed | Show the message. For a student, read `next_step` again |
 | 404 | Not found, or not theirs | Show "not found" |
 | 409 | Can't be done in the current state | Show the message, then reload the data |
@@ -299,7 +301,7 @@ Public, so it needs no sign-in. It shows only approved content.
 | Endpoint | Each item has |
 | --- | --- |
 | `GET /v1/catalogue/chapters` | `code`, `name`, `unit`, `subject`, and `concepts` (how many) |
-| `GET /v1/catalogue/chapters/{code}/concepts` | `code`, `name`, and `problems` (how many) |
+| `GET /v1/catalogue/chapters/{code}/concepts` | `code`, `name`, `problems` (how many), and `free` |
 | `GET /v1/catalogue/concepts/{code}/problems` | `code`, `type`, `difficulty` from 1 to 5, and `estimated_minutes` |
 
 ```ts
@@ -311,6 +313,13 @@ const chapters = await allPages<Chapter>('/v1/catalogue/chapters')
 - Codes such as `PHY.ROT.TORQUE_LEVER` never change, so they are safe in your addresses. Names can change.
 - `type` is `numeric`, `mcq_single` (one right option) or `mcq_multi` (one or more).
 - Question text isn't here on purpose. Students will get it when they open a Problem, which isn't built yet.
+
+### Free and Premium
+Every student starts on Free. `GET /v1/student/plan` gives `{ "plan": "free" | "premium", "premium_until": time or null }`.
+
+- Show a Concept as locked when its `free` is `false` and the student's plan is `free`.
+- Using a locked Concept gives a 402. This can also happen halfway through, because Premium ends at midnight in India on its last
+  day. Read the plan again when you get one.
 
 ## Account settings
 
@@ -328,8 +337,8 @@ role on every request as well.
 | Role | Can do |
 | --- | --- |
 | `author` | Upload content, read it and edit it |
-| `approver` | Read and edit content, approve or reject it, choose the live Content Set |
-| `admin` | Give and remove roles |
+| `approver` | Read and edit content, approve or reject it, choose the live Content Set and the free Concepts |
+| `admin` | Give and remove roles, grant and end Premium |
 
 A person can have several roles. An admin doesn't get the other two automatically.
 
@@ -340,6 +349,18 @@ A person can have several roles. An admin doesn't get the other two automaticall
 | `GET /v1/staff` | Everyone with a role |
 | `PUT` or `DELETE /v1/staff/{account_id}/roles/{role}` | Give or remove a role |
 | `GET /v1/staff/changes` | The record of every change |
+
+### Premium (admin)
+| Endpoint | What it does |
+| --- | --- |
+| `GET /v1/staff/students/{account_id}/premium` | The student's plan, and its last 50 changes |
+| `PUT /v1/staff/students/{account_id}/premium` with `{ ends_on }` | Give Premium until the end of that day in India. Replaces any earlier end |
+| `DELETE /v1/staff/students/{account_id}/premium` | End it now |
+
+Find the student's `account_id` with `POST /v1/staff/find`.
+
+### Free Concepts (approver)
+`GET /v1/staff/concepts/{code}/free` gives the setting and its last 50 changes. `PUT` with `{ "free": true }` or `false` changes it.
 
 ### Uploading content (author)
 Send the zip file itself as the body, not a form:

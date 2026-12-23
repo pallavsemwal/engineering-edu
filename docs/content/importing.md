@@ -43,6 +43,9 @@ An Approver decides what students see, and nobody can approve something they wro
 Each Concept has one live set. The first set it is approved in goes live by itself. After that, an Approver switches with
 `PUT /v1/staff/concepts/{code}/live-set`, and can switch back in the same way. Nothing is deleted.
 
+A Concept needs Premium until an Approver makes it free with `PUT /v1/staff/concepts/{code}/free`. That choice stays when its
+content is replaced.
+
 Anyone can browse what is live at `GET /v1/catalogue/chapters`.
 
 ## Adding another source

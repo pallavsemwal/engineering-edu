@@ -17,6 +17,7 @@ Run everything from `backend/` with uv. Never `pip install`.
 - Signed-in endpoints take `SignedIn` from `app/api/signed_in.py`, and only ever use that account's own data.
 - Personal student endpoints go under `/v1/student/` and take `ActiveStudent` from `app/api/student_access.py`, which
   checks consent. A test finds every endpoint and fails if one has no check.
+- Anything that uses a Concept takes `UsableConcept` from `app/api/plan_access.py`, which also checks Free and Premium.
 - Email: `app/core/email.py`, only from a job. Queue jobs with `QueueDep`. Scheduled jobs go in `SCHEDULED`.
 - Staff endpoints go under `/v1/staff` on a router with `needs_role(...)` from `app/api/staff_access.py`. A test finds
   every one and checks that students are refused.

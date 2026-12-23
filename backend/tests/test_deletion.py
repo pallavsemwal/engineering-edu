@@ -18,8 +18,11 @@ from app.jobs.__main__ import JOBS, SCHEDULED
 from app.jobs.deletion import delete_accounts
 from app.jobs.runner import job
 from app.models.staff import Role
+from app.repositories.plans import PlanRepository
 from app.repositories.staff import StaffRepository
+from app.services.accounts import today_in_india
 from app.services.deletion import DELETED, KEPT, DeletionFailed, delete_due_accounts
+from app.services.plans import grant_premium
 from app.services.staff import AccountNotFound, give_role
 from tests.consenting import (
     approve,
@@ -372,6 +375,12 @@ def test_no_personal_data_is_left_behind(
     approve(guardian, link_for(student, inbox))
     with Session(engine) as session:
         give_role(StaffRepository(session), uuid.UUID(student.id), Role.AUTHOR, changed_by=None)
+        grant_premium(
+            PlanRepository(session),
+            uuid.UUID(student.id),
+            today_in_india(),
+            changed_by=uuid.UUID(guardian.id),
+        )
     assert tables_mentioning(database, student.id) >= DELETED, "a table in DELETED wasn't tried"
 
     delete(student)
@@ -381,5 +390,6 @@ def test_no_personal_data_is_left_behind(
     for personal in (google_id, name, email):
         assert tables_mentioning(database, personal) == set()
     # Only the permanent records are left, and they hold nothing but the account's ID.
-    assert tables_mentioning(database, student.id) == {"consent_events", "staff_role_changes"}
-    assert {"consent_events", "staff_role_changes"} <= KEPT.keys()
+    records = {"consent_events", "staff_role_changes", "premium_changes"}
+    assert tables_mentioning(database, student.id) == records
+    assert records <= KEPT.keys()

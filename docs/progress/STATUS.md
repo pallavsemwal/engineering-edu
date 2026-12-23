@@ -2,7 +2,7 @@
 
 Read this first in every session. Update it last, in the same PR as the work.
 
-_Last updated: 2026-12-18_
+_Last updated: 2026-12-23_
 
 ## Current milestone
 M1: foundation and accounts. The work is split into 31 tickets, the sub-issues of #7.
@@ -26,13 +26,15 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 - #15: import Concepts and Problems into Content Sets. Pictures wait for #18, and a converter for the older question bank
   still needs writing. `chapter-data/syllabus-map.yaml` holds its Chapter ID for Rotational Motion.
 
+- #16: approve content, choose the live Content Set, and the public catalogue.
+
 ## In flight
-- #16: approve content, choose the live Content Set, and the public catalogue. Built, in review.
+- #21: free and Premium access. Built, in review.
 
 ## Next 3
 1. #17: the approver screen. Needs #16.
 2. #18: images in Problems. Needs #16.
-3. #21: free and Premium access. Needs #16.
+3. #24: attempt and mark a Problem. Needs #21.
 
 ## Build order
 1. Foundation: #8 to #10
