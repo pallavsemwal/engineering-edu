@@ -91,6 +91,33 @@ describe('signing in', () => {
     expect(backend.sent('GET', /staff\/content/)).toEqual([])
   })
 
+  it('offers another try when it cannot tell whether they are staff', async () => {
+    const backend = new Backend({ concepts: [concept()] })
+    backend.refuse('GET', /staff\/me$/, 500, 'Something went wrong on our side.')
+    await signIn()
+    expect((await screen.findByRole('alert')).textContent).toContain('Something went wrong on our side.')
+    await click('Try again')
+    expect(await queue()).toBeTruthy()
+  })
+
+  it("loads Google's button from Google", async () => {
+    new Backend({ concepts: [concept()] })
+    vi.stubGlobal('google', undefined)
+    render(<App />)
+    const script = document.querySelector<HTMLScriptElement>('script[src="https://accounts.google.com/gsi/client"]')!
+    fakeGoogle()
+    script.dispatchEvent(new Event('load'))
+    expect(await screen.findByRole('button', { name: 'Sign in with Google' })).toBeTruthy()
+  })
+
+  it("says so when Google's button can't load", async () => {
+    new Backend({})
+    vi.stubGlobal('google', undefined)
+    render(<App />)
+    document.querySelector('script[src="https://accounts.google.com/gsi/client"]')!.dispatchEvent(new Event('error'))
+    expect((await screen.findByRole('alert')).textContent).toMatch(/google sign-in can.t be loaded/i)
+  })
+
   it('goes back to sign-in when the session ends', async () => {
     const backend = new Backend({ concepts: [concept()] })
     await signIn()
@@ -198,6 +225,32 @@ describe('reading a draft', () => {
       true,
     ])
     expect((await region('Likely Mistakes')).textContent).toContain('A, C')
+  })
+
+  it('shows a dash where a Concept has no Unit or prerequisites', async () => {
+    const draft = concept()
+    new Backend({ concepts: [{ ...draft, content: { ...draft.content, unit: null, prerequisites: [] } }] })
+    await signIn()
+    await click(new RegExp(CONCEPT))
+    expect((await region('Concept')).textContent).toMatch(/Unit—.*Prerequisites—/)
+  })
+
+  it('goes back to the queue without deciding', async () => {
+    const backend = await openProblem()
+    await click('Back to the queue')
+    expect(await queue()).toBeTruthy()
+    expect(backend.sent('POST', /content/)).toEqual([])
+  })
+
+  it('offers another try when a draft cannot be opened', async () => {
+    const backend = new Backend({ concepts: [concept()] })
+    await signIn()
+    await queue()
+    backend.refuse('GET', /content\/concepts\/.+/, 500, 'Something went wrong on our side.')
+    await click(new RegExp(CONCEPT))
+    expect((await screen.findByRole('alert')).textContent).toContain('Something went wrong on our side.')
+    await click('Try again')
+    expect(await region('Concept')).toBeTruthy()
   })
 
   it('shows a Concept with its place, prerequisites and Likely Mistakes', async () => {
@@ -347,16 +400,58 @@ describe('editing', () => {
     expect(sent.content.answer).toEqual({ keys: ['A', 'B', 'D'] })
   })
 
+  it('changes every other part of a Problem', async () => {
+    const backend = await openProblem()
+    await click('Edit')
+    await retype('Difficulty, from 1 to 5', '4')
+    await retype('Minutes to solve', '2.5')
+    await retype('Unit', 'N cm')
+    await retype('Tolerance', '0.5')
+    await retype('Step 1 text', 'New step.')
+    await retype('Step 2 maths', '\\tau = 250')
+    await retype('Hint 4', 'New walkthrough.')
+    await retype('Wrong answer for FULL_FORCE', '-7')
+    await retype('Explanation 1', 'New analogy.')
+    await click('Save changes')
+    await region('Question')
+    const { content } = backend.sent('PUT', /content\/problems\//)[0].body as { content: any }
+    expect(content).toMatchObject({
+      difficulty: 4,
+      estimated_minutes: 2.5,
+      answer: { value: 2.5, unit: 'N cm', tolerance: 0.5 },
+      solution_steps: [{ text: 'New step.' }, { latex: '\\tau = 250' }],
+      hints: { walkthrough: 'New walkthrough.' },
+      misconceptions: [{ wrong_answer: -7 }],
+      alternate_explanations: [{ style: 'analogy', text: 'New analogy.' }],
+    })
+  })
+
+  it('changes which wrong options a Likely Mistake is about', async () => {
+    const backend = await openProblem(choiceProblem())
+    await click('Edit')
+    await retype('Wrong answer for SIN_COS_SWAP', 'a, D')
+    await click('Save changes')
+    await region('Question')
+    const { content } = backend.sent('PUT', /content\/problems\//)[0].body as { content: any }
+    expect(content.misconceptions[0].wrong_answer).toEqual(['A', 'D'])
+  })
+
   it('edits a Concept', async () => {
     const backend = new Backend({ concepts: [concept()] })
     await signIn()
     await click(new RegExp(CONCEPT))
     await click('Edit')
     await retype('Name', 'Lever arm and angle')
+    await retype('Label for FULL_FORCE', 'Forgets the angle')
     await click('Save changes')
     await waitFor(async () => expect((await region('Concept')).textContent).toContain('Lever arm and angle'))
     const sent = backend.sent('PUT', /content\/concepts\//)[0].body as { content: object }
-    expect(sent.content).toEqual({ ...concept().content, name: 'Lever arm and angle' })
+    const [first, second] = concept().content.misconceptions as object[]
+    expect(sent.content).toEqual({
+      ...concept().content,
+      name: 'Lever arm and angle',
+      misconceptions: [{ ...first, label: 'Forgets the angle' }, second],
+    })
   })
 
   it('means someone else must approve it', async () => {
@@ -378,12 +473,17 @@ describe('editing', () => {
     expect(screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Question' }).value).toBe('Find $\\frac{1}{2$.')
   })
 
-  it('refuses an answer that is not a number, without sending it', async () => {
+  it.each([
+    ['Answer', 'two'],
+    ['Answer', ' '],
+    ['Tolerance', '1%'],
+    ['Wrong answer for FULL_FORCE', 'x'],
+  ])('refuses %s when it is "%s" instead of a number, without sending it', async (name, value) => {
     const backend = await openProblem()
     await click('Edit')
-    await retype('Answer', 'two')
+    await retype(name, value)
     await click('Save changes')
-    expect((await screen.findByRole('alert')).textContent).toMatch(/number/i)
+    expect((await screen.findByRole('alert')).textContent).toMatch(new RegExp(`${name}.*number`))
     expect(backend.sent('PUT', /./)).toEqual([])
   })
 

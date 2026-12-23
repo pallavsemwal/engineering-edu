@@ -26,7 +26,7 @@ async function signIn(page: Page, person: Person) {
   await page.getByRole('button', { name: 'Sign in with Google' }).click()
 }
 
-test('an Approver approves a Concept, then approves one Problem and rejects another', async ({ page, request }) => {
+test('an Approver approves a Concept, then approves, rejects and edits Problems', async ({ page, request }) => {
   await signIn(page, 'approver')
 
   await page.getByRole('button', { name: /PHY\.TST\.TORQUE_LEVER/ }).click()
@@ -47,6 +47,13 @@ test('an Approver approves a Concept, then approves one Problem and rejects anot
   await page.getByRole('button', { name: 'Reject' }).click()
 
   await expect(page.getByRole('list', { name: 'Waiting for review' }).getByRole('listitem')).toHaveCount(1)
+
+  await page.getByRole('button', { name: /TORQUE_LEVER-0003/ }).click()
+  await page.getByRole('button', { name: 'Edit' }).click()
+  await page.getByRole('textbox', { name: 'Hint 1' }).fill('Try $\\theta = 0$ first.')
+  await page.getByRole('button', { name: 'Save changes' }).click()
+  await expect(page.getByRole('region', { name: 'Hints' })).toContainText('first.')
+  await expect(page.getByText(/someone else must approve it/)).toBeVisible()
 
   // What students can see now: the approved Problem only.
   const catalogue = await request.get('/v1/catalogue/concepts/PHY.TST.TORQUE_LEVER/problems')
