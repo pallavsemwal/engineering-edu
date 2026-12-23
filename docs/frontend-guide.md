@@ -20,12 +20,12 @@ The exact fields of every request and response are at `/docs` on a running backe
 
 | Ready | Not built yet |
 | --- | --- |
-| Google sign-in and profile | Hints and solutions |
-| Date of birth and consent | The tutor |
-| Guardian approval and withdrawal | Lessons, progress and revision |
-| Public catalogue of Chapters and Concepts | Payments |
+| Google sign-in and profile | The tutor |
+| Date of birth and consent | Lessons, progress and revision |
+| Guardian approval and withdrawal | Payments |
+| Public catalogue of Chapters and Concepts | |
 | Free and Premium plans | |
-| Solving Problems | |
+| Solving Problems, with Hints and solutions | |
 | Deleting an account | Pictures in Problems, Notebook Photos |
 | Staff roles, content upload and review | The Guardian's Overview |
 
@@ -331,9 +331,12 @@ A student's work on one Problem is an Attempt.
 | --- | --- |
 | `POST /v1/student/attempts` with `{ problem }` | Open a Problem by its code. Carries on with their open Attempt if there is one |
 | `GET /v1/student/attempts` | Their Attempts, newest first. Add `status=open` for the ones to carry on with |
-| `GET /v1/student/attempts/{id}` | The question, their working and their answers so far |
+| `GET /v1/student/attempts/{id}` | The question, their working, their answers and the unlocked Hints |
 | `PUT /v1/student/attempts/{id}/working` with `{ text }` | Save **all** of their typed working, up to 20,000 characters |
 | `POST /v1/student/attempts/{id}/answers` | Mark an answer. Send `request_id`, and either `number` or `options` such as `["B", "D"]` |
+| `PUT /v1/student/attempts/{id}/hints/{number}` | Unlock Hint 1, 2, 3 or 4, in order. Asking for the same one again shows it again |
+| `POST /v1/student/attempts/{id}/solution` | The full solution, as `{ steps: [{ text, latex }] }` |
+| `GET /v1/student/attempts/{id}/fresh-problem` | A Problem to try alone, as `{ problem }`. It is `null` when none is left |
 
 - **`request_id`:** make one with `crypto.randomUUID()` for each new answer. If the network fails, send the same one again: the answer
   counts once.
@@ -342,7 +345,17 @@ A student's work on one Problem is an Attempt.
 - **`status`** is `open`, `solved` or `read_only`. An Attempt becomes read-only after 30 days without work. To try again, open the
   Problem again.
 - Save the working a second or two after they stop typing, not on every key.
-- The question and options can contain maths between `$` signs.
+- The question, options and Hints can contain maths between `$` signs. A solution step's `latex` is all maths, without `$`, and can
+  be empty.
+- **Hints:** ask for the Hint after the last one in `hints`. `hints_left` says how many are still locked. Students can ask before
+  answering, but not once the Attempt is solved or read-only.
+- **The solution:** show the button when `solution_unlocked` is `true`. That is after every Hint and one more try, or once the
+  Problem is solved. Before that, the endpoint gives a 409.
+- **`solve`** is `null` until the Problem is solved, then `independent` or `assisted`. Any Hint, or opening the solution, before
+  solving makes it `assisted`. Tell the student before their first Hint.
+- **`fresh`** is `true` if they had never opened this Problem before.
+- **Fresh Problem:** offer one after an `assisted` solve. It is ready once the Problem is solved or its solution was opened, and gives
+  a 409 before that. Open it like any other Problem, with its `code`. When `problem` is `null`, say there are no unseen ones left.
 
 ## Account settings
 

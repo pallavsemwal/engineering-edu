@@ -28,14 +28,16 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 - #16: approve content, choose the live Content Set, and the public catalogue.
 - #17: the approver screen.
 - #21: free and Premium access.
+- #24: attempt and mark a Problem.
 
 ## In flight
-- #24: attempt and mark a Problem. Built, in review.
+- #25: Hints, the solution lock and Fresh Problems. Built, in review.
+- #18: images in Problems.
 
 ## Next 3
-1. #25: Hints, the solution lock and Fresh Problems. Needs #24.
-2. #18: images in Problems. Needs #16.
-3. #41: import the older question bank. Needs #18.
+1. #30: the tutor conversation. Needs #25.
+2. #41: import the older question bank. Needs #18.
+3. #31: the tutor chooses the next step. Needs #30.
 
 ## Build order
 1. Foundation: #8 to #10
@@ -45,7 +47,7 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 5. Learning: #24 to #29
 6. Tutor and Lessons: #30 to #35. A small private test with adult students comes after the tutor and progress work.
    The spec for #30 and #31 is approved: `docs/specs/eng-30-tutor-agent.md`.
-   Built so far: streamed replies through the AI gateway. The conversation itself needs #25.
+   Built so far: streamed replies through the AI gateway. The conversation itself is next.
 7. Notebook Photos and the Visitor sample: #36 and #37
 
 ## Content questions, needed before real Problems are prepared and #34
@@ -56,6 +58,7 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
   said "within 1%". Confirm before real numerical Problems are approved. `services/content/marking.py` decides it in one place.
 - **Guessing.** A student can try until they are right. Should a solve after wrong tries count as an Independent Solve? Ask product
   before #26.
+- **Fresh Problems from prerequisite Concepts.** Only the same Concept is offered for now. Ask product before #31.
 - **Pilot size.** The pilot is 3 Chapters and 6 Concepts, but this Chapter alone has 39. Which Concepts are in?
 - **No teaching material.** The format has no place for a Concept's main explanation or worked examples. This blocks #34.
 - **Unit.** `_concept.yaml` can now have a `unit:` line, and Rotational Motion is in Mechanics. Tell the content team.

@@ -13,6 +13,7 @@ from sqlalchemy import (
     Index,
     String,
     UniqueConstraint,
+    false,
     text,
 )
 from sqlalchemy.dialects.postgresql import JSONB
@@ -58,6 +59,13 @@ class Attempt(SQLModel, table=True):
     # Can still say open after too long without work. Ask services/attempts.py for the real one.
     status: AttemptStatus = Field(default=AttemptStatus.OPEN, sa_type=String)
     working: str = ""
+    fresh: bool = True  # the student had never opened this Problem before
+    # Set by any help, and never cleared. A solve with help is an Assisted Solve.
+    assisted: bool = Field(default=False, sa_column_kwargs={"server_default": false()})
+    hints_unlocked: int = Field(default=0, sa_column_kwargs={"server_default": "0"})
+    # Answers after the last Hint that the solution needs.
+    tries_since_hint: int = Field(default=0, sa_column_kwargs={"server_default": "0"})
+    solution_opened: bool = Field(default=False, sa_column_kwargs={"server_default": false()})
     started_at: datetime = Field(default_factory=_now, sa_type=DateTime(timezone=True))
     last_active_at: datetime = Field(default_factory=_now, sa_type=DateTime(timezone=True))
 

@@ -116,6 +116,7 @@ This repo delivers the backend API and one internal screen for approving content
 
 - Code marks answers against the answer key. Numerical answers use the Problem's tolerance, and multiple-correct needs the exact set.
 - Any tutor reply, Hint or solution during an Attempt makes a correct answer an Assisted Solve.
+- Reading the solution after solving changes nothing. Opening a Problem, even without answering, means it is no longer fresh.
 - Every action is recorded as an event. Repeated submissions of the same request have no extra effect.
 
 ### Tutor

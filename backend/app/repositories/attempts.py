@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import tuple_
+from sqlalchemy import func, tuple_
 from sqlmodel import Session, SQLModel, col, select
 
 from app.models.accounts import Account
@@ -82,6 +82,41 @@ class AttemptRepository:
         )
         row = self._session.exec(statement).first()
         return None if row is None else (row[0], row[1])
+
+    def has_opened(self, account_id: uuid.UUID, problem_code: str) -> bool:
+        statement = select(Attempt.id).where(
+            col(Attempt.account_id) == account_id, col(Attempt.problem_code) == problem_code
+        )
+        return self._session.exec(statement.limit(1)).first() is not None
+
+    def find_unseen(
+        self, account_id: uuid.UUID, concept_code: str, *, difficulty: int
+    ) -> ProblemVersion | None:
+        """An approved Problem they never opened, as close in difficulty as possible."""
+        seen = select(Attempt.problem_code).where(col(Attempt.account_id) == account_id)
+        newest = (
+            select(func.max(ProblemVersion.version))
+            .where(
+                col(ProblemVersion.problem_id) == col(Problem.id),
+                col(ProblemVersion.status) == ContentStatus.APPROVED,
+            )
+            .correlate(Problem)
+            .scalar_subquery()
+        )
+        statement = (
+            select(ProblemVersion)
+            .join(Problem, col(Problem.id) == col(ProblemVersion.problem_id))
+            .join(Concept, col(Concept.code) == col(Problem.concept_code))
+            .where(
+                col(Problem.concept_code) == concept_code,
+                col(Problem.content_set_id) == col(Concept.live_set_id),
+                col(ProblemVersion.version) == newest,
+                col(Problem.code).not_in(seen),
+            )
+            .order_by(func.abs(col(ProblemVersion.difficulty) - difficulty), col(Problem.code))
+            .limit(1)
+        )
+        return self._session.exec(statement).first()
 
     def get_version(self, version_id: uuid.UUID) -> ProblemVersion:
         return self._session.exec(
