@@ -68,6 +68,16 @@ class Settings(BaseSettings):
 
     content_upload_max_mb: float = 20
 
+    # Where images are kept. "s3" is any service that speaks Amazon S3's format, in an India region.
+    storage: Literal["folder", "s3"] = "folder"
+    storage_folder: str = "storage"
+    storage_bucket: str = ""
+    storage_endpoint: str = ""  # empty means Amazon's own
+    storage_region: str = "ap-south-1"
+    storage_access_key: str = ""  # leave both keys empty to use the machine's own permission
+    storage_secret_key: SecretStr = SecretStr("")
+    image_link_minutes: int = Field(default=10, ge=1)
+
     cache_prefix: str = "cache"
     job_queue: str = "arq:queue"
 
@@ -98,6 +108,10 @@ class Settings(BaseSettings):
             raise ValueError(f"Set these before starting in {self.env}: {names}")
         if self.env != "local" and self.smtp_security == "none":
             raise ValueError("Set PROVEIT_SMTP_SECURITY to starttls or tls: emails hold names")
+        if self.env != "local" and self.storage == "folder":
+            raise ValueError("Set PROVEIT_STORAGE to s3: a server's own folder isn't kept")
+        if self.storage == "s3" and not self.storage_bucket:
+            raise ValueError("Set PROVEIT_STORAGE_BUCKET")
         return self
 
     @model_validator(mode="after")

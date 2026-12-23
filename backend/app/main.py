@@ -8,6 +8,7 @@ from app.api import (
     dev,
     guardian,
     health,
+    images,
     me,
     plans,
     reviews,
@@ -46,6 +47,7 @@ def create_app() -> FastAPI:
     app.include_router(plans.admins)
     if settings.env == "local":
         app.include_router(dev.router)
+        app.include_router(images.router)
     return app
 
 

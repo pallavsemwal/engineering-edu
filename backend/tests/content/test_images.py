@@ -219,6 +219,8 @@ def test_every_image_needs_alt_text(author: Person, old: str, new: str, field: s
         ("lever.svg", png(), "isn't an SVG"),
         ("lever.svg", b"<html xmlns='http://www.w3.org/1999/xhtml'/>", "isn't an SVG"),
         ("lever.svg", SVG.replace(b"</svg>", b""), "isn't an SVG"),
+        ("lever.svg", b'<?xml version="1.0" encoding="UTF-7"?>' + SVG, "isn't an SVG"),
+        ("lever.svg", b'<?xml version="1.0" encoding="made-up"?>' + SVG, "isn't an SVG"),
         ("lever.png", png()[:20], "damaged"),
         ("lever.jpg", jpg()[:8], "damaged"),
         ("lever.png", b"", "empty"),

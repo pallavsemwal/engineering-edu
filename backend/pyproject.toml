@@ -7,6 +7,7 @@ requires-python = ">=3.12"
 dependencies = [
     "alembic>=1.20.1",
     "arq>=0.26",
+    "boto3>=1.45.7",
     "fastapi>=0.168.1",
     "httpx>=0.29.0",
     "psycopg[binary]>=3.3.10",
@@ -49,7 +50,7 @@ plugins = ["pydantic.mypy"]
 exclude = ["^alembic/versions/"]
 
 [[tool.mypy.overrides]]
-module = "yaml"  # has no type information of its own
+module = ["yaml", "boto3", "botocore.*"]  # have no type information of their own
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

@@ -17,6 +17,9 @@ x-backend: &backend
     PROVEIT_SMTP_HOST: mailpit
     PROVEIT_SMTP_PORT: 1025
     PROVEIT_SMTP_SECURITY: none
+    PROVEIT_STORAGE_FOLDER: /storage
+  volumes:
+    - storage:/storage # the worker saves images here and the api shows them
   depends_on:
     postgres:
       condition: service_healthy
@@ -83,4 +86,5 @@ services:
     depends_on: *after-migrations
 
 volumes:
+  storage:
   pgdata:

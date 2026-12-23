@@ -23,18 +23,19 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 - #12: staff roles, their record of changes, and a command that makes the first admin.
 - #13: guardian consent, with Mailpit as the test inbox.
 - #14: account deletion, which also deletes the data after consent is withdrawn.
-- #15: import Concepts and Problems into Content Sets. Pictures wait for #18, and a converter for the older question bank
+- #15: import Concepts and Problems into Content Sets. A converter for the older question bank
   still needs writing. `chapter-data/syllabus-map.yaml` holds its Chapter ID for Rotational Motion.
 - #16: approve content, choose the live Content Set, and the public catalogue.
 - #17: the approver screen.
+- #21: free and Premium access.
 
 ## In flight
-- #21: free and Premium access. Built, in review.
+- #18: images in Problems. Built, in review. Not yet tried with a real storage service.
 
 ## Next 3
 1. #24: attempt and mark a Problem. Needs #21.
-2. #18: images in Problems. Needs #16.
-3. #41: import the older question bank. Needs #18.
+2. #41: import the older question bank. Needs #18.
+3. #25: Hints. Needs #24.
 
 ## Build order
 1. Foundation: #8 to #10
@@ -59,7 +60,7 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 
 ## Before any real student joins
 - AI model chosen by comparing several (ADR-0004), with its cost per student worked out, on a service that runs in India
-- Hosting and email providers chosen and approved
+- Hosting, file storage and email providers chosen and approved. The storage bucket must be private and in India
 - Legal and compliance sign-off, owned by the legal team. The retention clean-up job has no ticket until periods are confirmed.
 - Verified Razorpay business account, for real payments
 - Guardian consent live, with final wording for the notice and email from the legal team (both are drafts in the code)

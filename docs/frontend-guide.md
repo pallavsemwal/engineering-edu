@@ -24,8 +24,8 @@ The exact fields of every request and response are at `/docs` on a running backe
 | Guardian approval and withdrawal | Lessons, progress and revision |
 | Public catalogue of Chapters and Concepts | Payments |
 | Free and Premium plans | |
-| Deleting an account | Pictures in Problems, Notebook Photos |
-| Staff roles, content upload and review | The Guardian's Overview |
+| Deleting an account | Notebook Photos |
+| Staff roles, content upload and review, with images | The Guardian's Overview |
 
 Please don't guess addresses or fields for the second column. They'll be added here when they exist.
 
@@ -400,6 +400,12 @@ Each entry in `issues` has a `level`, `message`, `file`, `field` and `line`. The
 - People listed in `contributors` can't approve that draft, so hide the button for them.
 - Approve a Concept before its Problems.
 - Text has maths between `$` signs, written in LaTeX. A solution step's `latex` field is all maths, without `$`. Show both with KaTeX.
+- **Images:** `content` names each image and its alt text. `image_links` in the same answer says where to load it, by file name:
+  `<img src={draft.image_links[image.file]} alt={image.alt}>`. Always use `<img>`, and never put an SVG's code in your page.
+  - A link needs no session and stops working after 10 minutes. If an image fails to load, get the draft again.
+  - A link that starts with `/` is on the API's own address. Others are complete addresses.
+  - An image missing from `image_links` was never uploaded.
+- A Hint is plain text, or `{ text, image }` if it has an image.
 - The fields inside `content` are explained in the
   [content format guide](content/physics/rotational-motion-content/content-format-guide.md).
 

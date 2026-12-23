@@ -19,6 +19,9 @@ Deleting an account, or withdrawing consent, stops access at once and marks the 
 Staff have roles (author, Approver, admin), checked on every request, and every change is recorded.
 Authors upload content as a zip. A background job checks every file and saves all of it as drafts, or nothing. Concept codes
 are shared, and what a Concept says and its Problems belong to a Content Set (ADR-0007). See `docs/content/importing.md`.
+Images are checked with the content and kept in private file storage: a folder in development, or any service that speaks Amazon
+S3's format elsewhere (ADR-0009). They are stored under a fingerprint of their contents, so a changed image never replaces the one an
+approved version uses. People open them through links that last a few minutes.
 Approvers approve drafts and choose the live Content Set for each Concept, and both are recorded. The public catalogue shows
 only live, approved content, without questions or answers. It is cached in Redis until the next approval or switch.
 The approver screen in `frontend/` does this in a browser. It calls the same staff endpoints as anyone else, and keeps its

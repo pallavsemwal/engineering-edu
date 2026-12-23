@@ -16,7 +16,9 @@ from app.models.content import (
 from app.repositories.reviews import Found, ReviewRepository, Version
 from app.services.content.checks import check_concept, check_problem
 from app.services.content.format import ConceptContent, to_saved
+from app.services.content.images import images_in
 from app.services.content.sources import Document
+from app.services.content.yaml_files import show
 
 MAX_CHANGES = 50
 
@@ -64,7 +66,7 @@ def approve(
     if approver in version.contributors:
         raise OwnWork
     if isinstance(version, ProblemVersion):
-        _check_problem_can_go_live(reviews, found)
+        _check_problem_can_go_live(reviews, found, version.images)
     else:
         _check_concept_can_go_live(reviews, found)
     _decide(reviews, kind, found, ContentStatus.APPROVED, approver, "")
@@ -106,6 +108,7 @@ def edit(
     if not reviews.is_newest(current):
         raise NotPossible("There is a newer version. Edit that one.")
     saved = _check(kind, content, found.code)
+    images = _stored_images(saved, current.images) if isinstance(current, ProblemVersion) else {}
     now = datetime.now(UTC)
     changed: Version
     if current.status == ContentStatus.DRAFT:
@@ -129,6 +132,7 @@ def edit(
         reviews.add(changed)
     if isinstance(changed, ProblemVersion):
         changed.type, changed.difficulty = saved["type"], saved["difficulty"]
+        changed.images = images
     changed_id = changed.id
     reviews.commit()
     return get_version(reviews, kind, changed_id)
@@ -217,10 +221,13 @@ def _record_live(
     reviews.add(LiveSetChange(concept_code=code, from_set=old, to_set=new, changed_by=changed_by))
 
 
-def _check_problem_can_go_live(reviews: ReviewRepository, found: Found) -> None:
+def _check_problem_can_go_live(
+    reviews: ReviewRepository, found: Found, images: dict[str, str]
+) -> None:
     content = found.version.content
-    if _has_picture(content):
-        raise NotPossible("This Problem has a picture, and pictures can't be shown yet.")
+    missing_images = {name for _, name in images_in(content)} - images.keys()
+    if missing_images:
+        raise NotPossible(f"Upload it again with {', '.join(sorted(missing_images))}.")
     concept = reviews.approved_concept(found.set_id, found.concept_code)
     if concept is None:
         raise NotPossible("Approve the Concept first, in the same Content Set.")
@@ -241,10 +248,14 @@ def _codes(content: dict[str, Any]) -> set[str]:
     return {mistake["code"] for mistake in content["misconceptions"]}
 
 
-def _has_picture(content: dict[str, Any]) -> bool:
-    parts = (*content["solution_steps"], *content["alternate_explanations"])
-    parts += tuple(content.get("options", ()))
-    return bool(content["images"]) or any(part["image"] for part in parts)
+def _stored_images(content: dict[str, Any], images: dict[str, str]) -> dict[str, str]:
+    """The images this content uses. Raises NotValid if one was never uploaded."""
+    used = {}
+    for path, name in images_in(content):
+        if name not in images:
+            raise NotValid(f"{show(path)}: {name} hasn't been uploaded with this Problem.")
+        used[name] = images[name]
+    return used
 
 
 def _check(kind: ContentKind, content: dict[str, Any], code: str) -> dict[str, Any]:
