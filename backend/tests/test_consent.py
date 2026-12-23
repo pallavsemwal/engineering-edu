@@ -443,6 +443,8 @@ WORKS_WITHOUT_CONSENT = {
     "/v1/catalogue/chapters/{chapter}/concepts",
     "/v1/catalogue/concepts/{concept}/problems",
     "/v1/guardian/students/{student_id}/consent",
+    # Images in content, never a person's. Development only, and the signed link is the check.
+    "/v1/images/{name}",
 }
 
 

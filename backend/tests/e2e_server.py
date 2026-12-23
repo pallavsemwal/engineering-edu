@@ -7,6 +7,7 @@ It needs Postgres and Redis. The database is thrown away when it stops.
 import json
 import signal
 import sys
+import tempfile
 import uuid
 from pathlib import Path
 from typing import Any
@@ -17,16 +18,31 @@ from fastapi.testclient import TestClient
 from app.commands.make_admin import main as make_admin
 from app.core.config import settings
 from app.main import create_app
-from tests.content.pack import PACK, import_content
+from tests.content.pack import FOLDER, NUMERIC, NUMERIC_FILE, PACK, import_content
 from tests.databases import migrated_database
 from tests.google import CLIENT_ID, fake_google
 from tests.people import sign_in_person
+from tests.pictures import SVG
 
 PORT = 8011
+IMAGE = """\
+images:
+  - {file: lever.svg, alt: A 10 N force on a lever, placement: stem}
+answer:
+"""
+ILLUSTRATED = PACK | {
+    NUMERIC_FILE: NUMERIC.replace("answer:\n", IMAGE, 1),
+    f"{FOLDER}lever.svg": SVG.decode(),
+}
 
 
 def main(credentials: Path) -> None:
-    with migrated_database() as database, fake_google() as google:
+    with (
+        migrated_database() as database,
+        fake_google() as google,
+        tempfile.TemporaryDirectory() as images,
+    ):
+        settings.storage_folder = images
         settings.database_url = database
         settings.google_client_id = CLIENT_ID
         settings.google_keys_url = google.keys_url
@@ -44,7 +60,7 @@ def main(credentials: Path) -> None:
             for role in ("author", "approver"):
                 path = f"/v1/staff/{staff[role].id}/roles/{role}"
                 staff["admin"].call("PUT", path).raise_for_status()
-            report = import_content(staff["author"], PACK)
+            report = import_content(staff["author"], ILLUSTRATED)
             if report["status"] != "imported":
                 raise RuntimeError(f"The test content was not imported: {report}")
         credentials.parent.mkdir(parents=True, exist_ok=True)

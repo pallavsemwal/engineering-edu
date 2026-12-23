@@ -8,7 +8,15 @@ everything starts here as a draft.
 import re
 from typing import Annotated, Any, Literal
 
-from pydantic import AfterValidator, BaseModel, BeforeValidator, ConfigDict, Field
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    BeforeValidator,
+    ConfigDict,
+    Discriminator,
+    Field,
+    Tag,
+)
 from pydantic import StringConstraints as Text
 
 KEYS = ("A", "B", "C", "D")
@@ -90,8 +98,17 @@ class ConceptContent(Reviewed):
     misconceptions: list[Mistake] = Field(min_length=2)
 
 
+ImageName = Annotated[
+    str,
+    _matches(
+        r"[a-z0-9-]{1,100}\.[a-z0-9]{1,5}",
+        "Use only lowercase letters, digits and dashes in an image's name, such as lever-30.svg.",
+    ),
+]
+
+
 class Image(Part):
-    file: Name
+    file: ImageName
     alt: Prose
 
 
@@ -105,11 +122,24 @@ class Step(Part):
     image: Image | None = None
 
 
+class HintWithImage(Part):
+    text: Prose
+    image: Image
+
+
+# Plain text, or text and an image. Saved as it was written.
+Hint = Annotated[
+    Annotated[str, Text(strip_whitespace=True, min_length=1, max_length=10_000), Tag("text")]
+    | Annotated[HintWithImage, Tag("image")],
+    Discriminator(lambda value: "image" if isinstance(value, dict | HintWithImage) else "text"),
+]
+
+
 class Hints(Part):
-    nudge: Prose
-    principle: Prose
-    guided_step: Prose
-    walkthrough: Prose
+    nudge: Hint
+    principle: Hint
+    guided_step: Hint
+    walkthrough: Hint
 
 
 class Explanation(Part):

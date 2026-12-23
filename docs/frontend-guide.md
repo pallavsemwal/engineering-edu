@@ -25,9 +25,9 @@ The exact fields of every request and response are at `/docs` on a running backe
 | Guardian approval and withdrawal | Payments |
 | Public catalogue of Chapters and Concepts | |
 | Free and Premium plans | |
-| Solving Problems, with Hints and solutions | |
-| Deleting an account | Pictures in Problems, Notebook Photos |
-| Staff roles, content upload and review | The Guardian's Overview |
+| Solving Problems, with images, Hints and solutions | |
+| Deleting an account | Notebook Photos |
+| Staff roles, content upload and review, with images | The Guardian's Overview |
 
 Please don't guess addresses or fields for the second column. They'll be added here when they exist.
 
@@ -335,7 +335,7 @@ A student's work on one Problem is an Attempt.
 | `PUT /v1/student/attempts/{id}/working` with `{ text }` | Save **all** of their typed working, up to 20,000 characters |
 | `POST /v1/student/attempts/{id}/answers` | Mark an answer. Send `request_id`, and either `number` or `options` such as `["B", "D"]` |
 | `PUT /v1/student/attempts/{id}/hints/{number}` | Unlock Hint 1, 2, 3 or 4, in order. Asking for the same one again shows it again |
-| `POST /v1/student/attempts/{id}/solution` | The full solution, as `{ steps: [{ text, latex }] }` |
+| `POST /v1/student/attempts/{id}/solution` | The full solution, as `{ steps: [{ text, latex, image }] }` |
 | `GET /v1/student/attempts/{id}/fresh-problem` | A Problem to try alone, as `{ problem }`. It is `null` when none is left |
 
 - **`request_id`:** make one with `crypto.randomUUID()` for each new answer. If the network fails, send the same one again: the answer
@@ -356,6 +356,9 @@ A student's work on one Problem is an Attempt.
 - **`fresh`** is `true` if they had never opened this Problem before.
 - **Fresh Problem:** offer one after an `assisted` solve. It is ready once the Problem is solved or its solution was opened, and gives
   a 409 before that. Open it like any other Problem, with its `code`. When `problem` is `null`, say there are no unseen ones left.
+- **Images:** `problem.images` go with the question. An option, a Hint and a solution step can each have an `image`, or `null`. Each
+  image has a `link` and an `alt` text. Show it with `<img src={image.link} alt={image.alt}>`. A link works for 10 minutes, so if an
+  image fails to load, read the Attempt or open the solution again.
 
 ## Account settings
 
@@ -436,6 +439,12 @@ Each entry in `issues` has a `level`, `message`, `file`, `field` and `line`. The
 - People listed in `contributors` can't approve that draft, so hide the button for them.
 - Approve a Concept before its Problems.
 - Text has maths between `$` signs, written in LaTeX. A solution step's `latex` field is all maths, without `$`. Show both with KaTeX.
+- **Images:** `content` names each image and its alt text. `image_links` in the same answer says where to load it, by file name:
+  `<img src={draft.image_links[image.file]} alt={image.alt}>`. Always use `<img>`, and never put an SVG's code in your page.
+  - A link needs no session and stops working after 10 minutes. If an image fails to load, get the draft again.
+  - A link that starts with `/` is on the API's own address. Others are complete addresses.
+  - An image missing from `image_links` was never uploaded.
+- A Hint is plain text, or `{ text, image }` if it has an image.
 - The fields inside `content` are explained in the
   [content format guide](content/physics/rotational-motion-content/content-format-guide.md).
 

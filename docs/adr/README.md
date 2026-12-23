@@ -14,3 +14,4 @@ a decision, write a new ADR that supersedes it and mark the old one "Superseded 
 | 0006 | [Put Mastery behind an interface](0006-pluggable-mastery-model.md) | Accepted |
 | 0007 | [Make all content replaceable, in Content Sets](0007-replaceable-content-sets.md) | Accepted |
 | 0008 | [Keep tutor conversations in our own tables](0008-tutor-state-in-our-tables.md) | Accepted |
+| 0009 | [Keep files in S3-format storage, behind a setting](0009-file-storage.md) | Accepted |

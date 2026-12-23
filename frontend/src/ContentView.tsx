@@ -1,6 +1,7 @@
 import { type ReactNode, useId } from 'react'
 import type { Concept, Problem } from './api'
 import { Maths, Prose } from './Maths'
+import { ImageView } from './ImageView'
 
 function Section({ name, children }: { name: string; children: ReactNode }) {
   const id = useId()
@@ -56,6 +57,9 @@ export function ProblemView({ problem }: { problem: Problem }) {
         <p className="question">
           <Prose text={problem.stem} />
         </p>
+        {problem.images.map((image) => (
+          <ImageView key={image.file} image={image} />
+        ))}
       </Section>
       {problem.type === 'numeric' ? (
         <Section name="Answer">
@@ -71,6 +75,7 @@ export function ProblemView({ problem }: { problem: Problem }) {
               return (
                 <li key={option.key} className={right ? 'right' : undefined}>
                   <b>{option.key}</b> <Prose text={option.text} /> {right && <strong>Right answer</strong>}
+                  <ImageView image={option.image} />
                 </li>
               )
             })}
@@ -86,6 +91,7 @@ export function ProblemView({ problem }: { problem: Problem }) {
               </p>
             )}
             {step.latex && <Maths latex={step.latex} block />}
+            <ImageView image={step.image} />
           </div>
         ))}
       </Section>
@@ -93,7 +99,8 @@ export function ProblemView({ problem }: { problem: Problem }) {
         <ol>
           {[hints.nudge, hints.principle, hints.guided_step, hints.walkthrough].map((hint, index) => (
             <li key={index}>
-              <Prose text={hint} />
+              <Prose text={typeof hint === 'string' ? hint : hint.text} />
+              {typeof hint !== 'string' && <ImageView image={hint.image} />}
             </li>
           ))}
         </ol>
@@ -108,9 +115,12 @@ export function ProblemView({ problem }: { problem: Problem }) {
       </Section>
       <Section name="Other explanations">
         {problem.alternate_explanations.map((explanation, index) => (
-          <p key={index}>
-            <Prose text={explanation.text} />
-          </p>
+          <div key={index}>
+            <p>
+              <Prose text={explanation.text} />
+            </p>
+            <ImageView image={explanation.image} />
+          </div>
         ))}
       </Section>
     </>

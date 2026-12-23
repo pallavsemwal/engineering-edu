@@ -1,5 +1,5 @@
 /** What can be edited in a Concept or Problem, and how to put the typed text back into its content. */
-import { type Content, isProblem, type Key } from './api'
+import { type Content, type Hint, type Image, isProblem, type Key } from './api'
 
 export type Field = {
   label: string
@@ -26,25 +26,37 @@ export function fieldsOf(content: Content): Field[] {
   }
 
   const { answer, hints } = content
+  const alt = (image: Image | null, ...path: Field['path']) =>
+    image ? [field(`Alt text for ${image.file}`, 'long', image.alt, ...path, 'alt')] : []
+  const hintFields = (number: number, name: keyof typeof hints) => {
+    const hint: Hint = hints[name]
+    const label = `Hint ${number}`
+    return typeof hint === 'string'
+      ? [field(label, 'long', hint, 'hints', name)]
+      : [field(label, 'long', hint.text, 'hints', name, 'text'), ...alt(hint.image, 'hints', name, 'image')]
+  }
   return [
     field('Question', 'long', content.stem, 'stem'),
+    ...content.images.flatMap((image, n) => alt(image, 'images', n)),
     ...(content.type === 'numeric'
       ? [
           field('Answer', 'number', content.answer.value, 'answer', 'value'),
           field('Unit', 'short', content.answer.unit, 'answer', 'unit'),
           field('Tolerance', 'number', content.answer.tolerance, 'answer', 'tolerance'),
         ]
-      : content.options.map((option, n) =>
+      : content.options.flatMap((option, n) => [
           field(`Option ${option.key}`, 'long', option.text, 'options', n, 'text'),
-        )),
+          ...alt(option.image, 'options', n, 'image'),
+        ])),
     ...content.solution_steps.flatMap((step, n) => [
       field(`Step ${n + 1} text`, 'long', step.text, 'solution_steps', n, 'text'),
       field(`Step ${n + 1} maths`, 'long', step.latex, 'solution_steps', n, 'latex'),
+      ...alt(step.image, 'solution_steps', n, 'image'),
     ]),
-    field('Hint 1', 'long', hints.nudge, 'hints', 'nudge'),
-    field('Hint 2', 'long', hints.principle, 'hints', 'principle'),
-    field('Hint 3', 'long', hints.guided_step, 'hints', 'guided_step'),
-    field('Hint 4', 'long', hints.walkthrough, 'hints', 'walkthrough'),
+    ...hintFields(1, 'nudge'),
+    ...hintFields(2, 'principle'),
+    ...hintFields(3, 'guided_step'),
+    ...hintFields(4, 'walkthrough'),
     ...content.misconceptions.flatMap((mistake, n) => [
       field(
         `Wrong answer for ${mistake.code}`,
@@ -56,9 +68,10 @@ export function fieldsOf(content: Content): Field[] {
       ),
       field(`Feedback for ${mistake.code}`, 'long', mistake.feedback, 'misconceptions', n, 'feedback'),
     ]),
-    ...content.alternate_explanations.map((explanation, n) =>
+    ...content.alternate_explanations.flatMap((explanation, n) => [
       field(`Explanation ${n + 1}`, 'long', explanation.text, 'alternate_explanations', n, 'text'),
-    ),
+      ...alt(explanation.image, 'alternate_explanations', n, 'image'),
+    ]),
     field('Difficulty, from 1 to 5', 'number', content.difficulty, 'difficulty'),
     field('Minutes to solve', 'number', content.estimated_minutes, 'estimated_minutes'),
   ]

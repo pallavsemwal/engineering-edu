@@ -26,6 +26,8 @@ def test_env_vars_override_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("PROVEIT_EMAIL_FROM", "hello@example.com")
     monkeypatch.setenv("PROVEIT_WEB_APP_URL", "https://app.example.com")
     monkeypatch.setenv("PROVEIT_SMTP_SECURITY", "starttls")
+    monkeypatch.setenv("PROVEIT_STORAGE", "s3")
+    monkeypatch.setenv("PROVEIT_STORAGE_BUCKET", "content")
     settings = Settings(_env_file=None)
     assert settings.env == "staging"
     assert settings.database_url == "postgresql+psycopg://u:p@db:5432/x"
@@ -41,6 +43,8 @@ def test_env_vars_override_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
         "PROVEIT_EMAIL_FROM",
         "PROVEIT_WEB_APP_URL",
         "PROVEIT_SMTP_SECURITY",
+        "PROVEIT_STORAGE",
+        "PROVEIT_STORAGE_BUCKET",
     ],
 )
 def test_refuses_to_start_outside_local_when_a_setting_is_missing(
@@ -57,6 +61,8 @@ def test_refuses_to_start_outside_local_when_a_setting_is_missing(
         "PROVEIT_EMAIL_FROM": "hello@example.com",
         "PROVEIT_WEB_APP_URL": "https://app.example.com",
         "PROVEIT_SMTP_SECURITY": "starttls",
+        "PROVEIT_STORAGE": "s3",
+        "PROVEIT_STORAGE_BUCKET": "content",
     }
     del env[missing]
 
@@ -109,6 +115,8 @@ def test_the_stand_in_model_is_refused_in_production(monkeypatch: pytest.MonkeyP
     monkeypatch.setenv("PROVEIT_EMAIL_FROM", "hello@example.com")
     monkeypatch.setenv("PROVEIT_WEB_APP_URL", "https://app.example.com")
     monkeypatch.setenv("PROVEIT_SMTP_SECURITY", "starttls")
+    monkeypatch.setenv("PROVEIT_STORAGE", "s3")
+    monkeypatch.setenv("PROVEIT_STORAGE_BUCKET", "content")
     with pytest.raises(ValueError, match="PROVEIT_LLM_TUTOR"):
         Settings(_env_file=None)
 

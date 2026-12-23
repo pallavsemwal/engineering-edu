@@ -12,6 +12,7 @@ from app.api.signed_in import SignedIn
 from app.api.staff_access import needs_role
 from app.core.cache import CacheDep
 from app.core.database import SessionDep
+from app.core.storage import links_to
 from app.models.content import ContentKind, ContentStatus
 from app.models.staff import Role
 from app.repositories.reviews import Found, ReviewRepository
@@ -74,6 +75,10 @@ class VersionResponse(VersionSummary):
         description="Who wrote or changed this version. They can't approve it"
     )
     content: dict[str, Any] = Field(description="In the format of the content format guide")
+    image_links: dict[str, str] = Field(
+        description="Where to load each image in the content, by file name. Links stop working"
+        " after a few minutes. One that starts with / is on this API's own address"
+    )
     reviews: list[ReviewResponse]
 
     @classmethod
@@ -82,6 +87,7 @@ class VersionResponse(VersionSummary):
             **cls.fields(found),
             contributors=found.version.contributors,
             content=found.version.content,
+            image_links=links_to(getattr(found.version, "images", {})),
             reviews=[
                 ReviewResponse.model_validate(review, from_attributes=True)
                 for review in reviews.list_reviews(kind, found.version.id)

@@ -132,6 +132,10 @@ class ProblemVersion(SQLModel, table=True):
     type: str
     difficulty: int
     content: dict[str, Any] = Field(sa_type=JSONB)  # in the format of services/content/format.py
+    # Where each image in `content` is stored: the author's file name, then ours.
+    images: dict[str, str] = Field(
+        default_factory=dict, sa_type=JSONB, sa_column_kwargs={"server_default": text("'{}'")}
+    )
     created_by: uuid.UUID  # no foreign key, so content outlives its author's account
     contributors: list[uuid.UUID] = Field(sa_type=ARRAY(Uuid))  # none of them may approve it
     created_at: datetime = Field(default_factory=_now, sa_type=DateTime(timezone=True))

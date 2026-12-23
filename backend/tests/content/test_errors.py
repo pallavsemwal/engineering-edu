@@ -206,18 +206,14 @@ def test_a_very_long_list_of_errors_is_cut_short(
 
 
 def test_things_to_check_give_warnings(author: Person) -> None:
-    image = "images:\n  - {file: a.svg, alt: A lever, placement: stem}\nanswer:\n"
-    text = (
-        NUMERIC.replace("also_tests: []", "also_tests: [MATH.VEC.COMPONENTS]")
-        .replace(r"= 2.5\,", r"= \,")
-        .replace("answer:\n", image, 1)
+    text = NUMERIC.replace("also_tests: []", "also_tests: [MATH.VEC.COMPONENTS]").replace(
+        r"= 2.5\,", r"= \,"
     )
     report = import_content(author, PACK | {NUMERIC_FILE: text})
 
-    assert (report["status"], report["errors"], report["warnings"]) == ("imported", 0, 3)
+    assert (report["status"], report["errors"], report["warnings"]) == ("imported", 0, 2)
     assert [(issue["level"], issue["field"]) for issue in report["issues"]] == [
         ("warning", "also_tests[1]"),
-        ("warning", "images"),
         ("warning", "solution_steps[2]"),
     ]
 

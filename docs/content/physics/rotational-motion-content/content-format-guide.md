@@ -179,7 +179,7 @@ images:
   - file: lever-30deg.svg
     alt: |
       A lever 0.5 m long, pivot at the left end. A 10 N force acts at the right end at 30 degrees to the lever.
-    placement: stem          # stem | option | step | hint | explanation
+    placement: stem          # always stem: this list is only for the question
 ```
 
 An image for an option, step, hint or explanation sits inside that item instead:
@@ -194,10 +194,24 @@ solution_steps:
         The 10 N force split into 5 N perpendicular to the lever and 8.66 N along it.
 ```
 
+In a hint, move the words into `text` and put the image beside them. A hint without an image stays as it is.
+
+```yaml
+hints:
+  nudge:
+    text: |
+      If you pushed straight along the lever, would it turn?
+    image:
+      file: push-along.svg
+      alt: |
+        A lever with a force pointing along it, towards the pivot.
+```
+
 | Rule | Detail |
 | --- | --- |
 | Format | SVG for diagrams and graphs; PNG or JPG only for photos or scans |
-| Size | At most 500 KB and 1600 px wide |
+| Size | At most 500 KB. PNG and JPG at most 1600 px wide |
+| Drawing | Plain SVG: shapes, lines and text only. No scripts, animation, embedded pictures, or links to fonts or other files |
 | Alt text | Describe what matters for solving: lengths, angles, directions, labels |
 | Answer safety | The image in the stem must not show the answer or the key step |
 | Rights | Images from past papers or books need the same permission check as their text |

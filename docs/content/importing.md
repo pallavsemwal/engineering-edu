@@ -23,8 +23,10 @@ How an author gets Concept and Problem files into ProveIt. The files follow the
 - **Everything starts as a draft,** whatever `review.status` says. Names under `review` are not saved.
 - **A Chapter keeps its first name and Unit.** A different one gives a warning.
 - **Underscores in codes are fine.** A prerequisite with no file yet gives a warning.
-- **Pictures are not imported yet** (#18). You get a warning, and only the name and alt text are saved.
-- **Limits:** 20 MB for a zip, 1,000 content files, 256 KB for each file.
+- **Put images in the zip,** in the same folder as the Problem that uses them. A missing, unsafe or oversized image, or one without alt
+  text, is an error. The [format guide](physics/rotational-motion-content/content-format-guide.md#images-and-diagrams) has the rules.
+- **A new image under the same name counts as a change,** so an approved Problem needs a higher `version` for it.
+- **Limits:** 20 MB for a zip, 1,000 content files, 256 KB for each content file, 500 KB for each image.
 
 ## Approving
 The easiest way is the approver screen: see `frontend/README.md`. It uses the endpoints below.
@@ -37,7 +39,8 @@ An Approver decides what students see, and nobody can approve something they wro
    since, you are asked to look again.
 
 - Approve a Concept before its Problems.
-- A Problem with a picture can't be approved until pictures work (#18).
+- A Problem imported before images worked can't be approved until it is uploaded again with its images.
+- Editing can change alt text. To change the image itself, upload it.
 - To change something approved, upload it with a higher `version`, or edit it with `PUT`. The approved one stays live until the
   new one is approved.
 

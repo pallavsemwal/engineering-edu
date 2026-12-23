@@ -11,6 +11,7 @@ import zipfile
 import zlib
 from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass, field
+from functools import partial
 from pathlib import PurePosixPath
 from typing import Any, Literal
 
@@ -18,6 +19,7 @@ from app.services.content.yaml_files import NotReadable, Path, read_yaml
 
 MAX_FILES = 1_000
 MAX_FILE_BYTES = 256 * 1024
+MAX_IMAGE_BYTES = 500 * 1024
 CONCEPT_FILE = "_concept.yaml"
 
 
@@ -40,6 +42,8 @@ class Document:
     kind: Literal["concept", "problem"]
     data: Any
     lines: Mapping[Path, int] = field(default_factory=dict)  # if the source has line numbers
+    # Reads an image this names, or gives None if it isn't there.
+    image: Callable[[str], bytes | None] = lambda name: None
 
 
 class DamagedZip(Exception):
@@ -61,17 +65,18 @@ class Upload(Mapping[str, bytes]):
         }
 
     def __getitem__(self, name: str) -> bytes:
+        limit = MAX_FILE_BYTES if name.endswith((".yaml", ".yml")) else MAX_IMAGE_BYTES
         try:
             with self._zip.open(self._entries[name]) as file:
                 # Don't trust the size the zip claims: a tiny zip can unpack into gigabytes.
-                data = file.read(MAX_FILE_BYTES + 1)
+                data = file.read(limit + 1)
         except (
             *(zipfile.BadZipFile, zlib.error, lzma.LZMAError, EOFError, OSError),
             *(RuntimeError, NotImplementedError),  # encrypted, or an unusual compression
         ) as error:
             raise DamagedZip from error
-        if len(data) > MAX_FILE_BYTES:
-            raise NotReadable(f"This file is too large. The limit is {MAX_FILE_BYTES // 1024} KB.")
+        if len(data) > limit:
+            raise NotReadable(f"This file is too large. The limit is {limit // 1024} KB.")
         return data
 
     def __iter__(self) -> Iterator[str]:
@@ -104,7 +109,11 @@ def content_pack(files: Mapping[str, bytes]) -> Iterator[Document | Issue]:
         if isinstance(code, str) and path.name != f"{code}.yaml":
             message = f"The file name and id must match. Expected {code}.yaml."
             yield Issue("error", message, name, "id", lines[("id",)])
-        yield Document(name, "problem", data, lines)
+        yield Document(name, "problem", data, lines, partial(_beside, files, path))
+
+
+def _beside(files: Mapping[str, bytes], path: PurePosixPath, image: str) -> bytes | None:
+    return files.get(str(path.with_name(image)))
 
 
 Converter = Callable[[Mapping[str, bytes]], Iterator[Document | Issue]]

@@ -84,12 +84,19 @@ def check_problem(document: Document) -> tuple[Problem | None, list[Issue]]:
 
 def _explain(document: Document, error: ValidationError) -> list[Issue]:
     return [
-        issue(document, details["loc"], _message(details))
+        issue(document, _place(details["loc"]), _message(details))
         for details in error.errors(include_url=False)
     ]
 
 
+def _place(path: Path) -> Path:
+    """A Hint can be written in two ways, and pydantic adds which one it tried."""
+    return (*path[:2], *path[3:]) if path[0] == "hints" else path
+
+
 def _message(details: ErrorDetails) -> str:
+    if details["loc"][-1] == "alt" and details["type"] in ("missing", "string_too_short"):
+        return "Describe the image here. Screen readers and the AI tutor rely on it."
     context: dict[str, Any] = details.get("ctx", {})
     if details["type"] == "value_error":
         return str(context["error"])
@@ -114,6 +121,12 @@ def _problem_errors(problem: Problem) -> Iterator[Found]:
         yield ("also_tests", place), "This is already the main concept. List only other concepts."
     if problem.source != "original" and not problem.source_ref:
         yield ("source_ref",), "Give the paper, year and question number this comes from."
+    for number, image in enumerate(problem.images):
+        if image.placement != "stem":
+            message = (
+                f"Put this image inside the {image.placement} it belongs to, not in this list."
+            )
+            yield ("images", number, "placement"), message
     for number, step in enumerate(problem.solution_steps):
         if not step.text and not step.latex:
             yield ("solution_steps", number), "This step needs text, latex or both."
@@ -143,19 +156,6 @@ def _choice_errors(problem: ChoiceProblem) -> Iterator[Found]:
 
 
 def _warnings(problem: Problem) -> Iterator[Found]:
-    places: list[tuple[Path, bool]] = [
-        (("images",), bool(problem.images)),
-        *((("solution_steps", n), bool(s.image)) for n, s in enumerate(problem.solution_steps)),
-        *(
-            (("alternate_explanations", n), bool(e.image))
-            for n, e in enumerate(problem.alternate_explanations)
-        ),
-    ]
-    if isinstance(problem, ChoiceProblem):
-        places += [(("options", n), bool(o.image)) for n, o in enumerate(problem.options)]
-    for path, has_image in places:
-        if has_image:
-            yield path, "The picture itself isn't imported yet. Only its name and alt text are."
     if isinstance(problem, NumericProblem):
         last = problem.solution_steps[-1]
         numbers = re.findall(r"-?\d+(?:\.\d+)?", f"{last.text} {last.latex}")
