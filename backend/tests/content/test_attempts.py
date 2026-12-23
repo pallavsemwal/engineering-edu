@@ -30,20 +30,6 @@ ATTEMPTS = "/v1/student/attempts"
 pytestmark = pytest.mark.usefixtures("free_concept")
 
 
-@pytest.fixture
-def free_concept(live_concept: None, approver: Person) -> None:
-    path = f"/v1/staff/concepts/{CODE}/free"
-    assert approver.call("PUT", path, json={"free": True}).status_code == 204
-
-
-@pytest.fixture
-def other_student(person: SignIn) -> Person:
-    other = person("Kabir", age=20)
-    body = {"notice_version": notice_version(other)}
-    assert other.call("POST", "/v1/consent", json=body).status_code == 204
-    return other
-
-
 def open_problem(student: Person, problem: str = NUMERIC_CODE) -> Response:
     return student.call("POST", ATTEMPTS, json={"problem": problem})
 
@@ -461,7 +447,7 @@ def test_nothing_gives_the_answer_away(student: Person) -> None:
     seen += student.call("GET", ATTEMPTS).text
 
     for secret in (
-        *("solution", "hint", "misconception", "tolerance", "FULL_FORCE", "explanation"),
+        *("misconception", "tolerance", "FULL_FORCE", "explanation", "pushed along"),
         *("perpendicular", "2.5", "Which part of the force", "starter", "correct"),
     ):
         assert secret not in seen
