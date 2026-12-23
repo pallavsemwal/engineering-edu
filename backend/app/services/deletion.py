@@ -26,6 +26,9 @@ DELETED = {
     "guardian_links",
     "staff_roles",
     "premium_access",
+    "attempts",
+    "attempt_answers",
+    "session_events",
 }
 
 # Rows that stay, and why that is all right. None may hold a name, address or anything a person

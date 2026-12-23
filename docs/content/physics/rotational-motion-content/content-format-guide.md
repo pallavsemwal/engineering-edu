@@ -79,7 +79,7 @@ A problem file holds the question, the answer, a step-by-step solution, four hin
 | `stem` | Yes | The question text |
 | `images` | No | See Images and diagrams |
 | `options` | For multiple choice | Each with a `key` (A to D) and `text` |
-| `answer` | Yes | Numeric: `value`, `unit`, `tolerance`. Multiple choice: `keys`, for example `[D]` |
+| `answer` | Yes | Numeric: `value`, `unit`, `tolerance` (how far either side is accepted, so 0.01 means ±0.01). Multiple choice: `keys`, for example `[D]` |
 | `solution_steps` | Yes, at least 1 | Each step has `text`, `latex` or both; the last step must reach the answer |
 | `hints` | Yes, all four | `nudge` (a question), `principle` (the idea), `guided_step` (the first move), `walkthrough` (nearly the whole method, without the final number) |
 | `misconceptions` | Yes, at least 1 | A `code` from the concept file, the `wrong_answer` it produces, and `feedback` that asks rather than tells |

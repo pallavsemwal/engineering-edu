@@ -21,13 +21,16 @@ Authors upload content as a zip. A background job checks every file and saves al
 are shared, and what a Concept says and its Problems belong to a Content Set (ADR-0007). See `docs/content/importing.md`.
 Images are checked with the content and kept in private file storage: a folder in development, or any service that speaks Amazon
 S3's format elsewhere (ADR-0009). They are stored under a fingerprint of their contents, so a changed image never replaces the one an
-approved version uses. People open them through links that last a few minutes.
+approved version uses. People open them through links that last a few minutes. A student gets links only to the images in the
+question and options, because the others give something away.
 Approvers approve drafts and choose the live Content Set for each Concept, and both are recorded. The public catalogue shows
 only live, approved content, without questions or answers. It is cached in Redis until the next approval or switch.
 The approver screen in `frontend/` does this in a browser. It calls the same staff endpoints as anyone else, and keeps its
 session token only in memory, so reloading the page means signing in again.
 Every Concept needs Premium unless an Approver makes it free. An admin can give a student Premium until a date. One shared check
 (`app/api/plan_access.py`) reads both on every request that uses a Concept, so Premium ends by itself.
+A student's work on a Problem is an Attempt. It keeps the Problem version it started with, and `services/content/marking.py` marks
+answers against the answer key. Every action is added to `session_events`, without the student's working.
 Health endpoints: `GET /health` (the app is running) and `GET /health/ready` (Postgres and Redis answer).
 
 ## Big ideas
@@ -52,6 +55,5 @@ backend/app/
 ```
 
 ## Later (not built yet; each gets an ADR when built)
-- Idempotency keys on retried writes.
 - Rate limits per student and per IP; LLM tokens and cost logged per request.
 - Monthly partitioning of session_events; read replicas.

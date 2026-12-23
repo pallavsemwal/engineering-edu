@@ -66,6 +66,8 @@ class Settings(BaseSettings):
     smtp_password: SecretStr = SecretStr("")
     email_from: str = "ProveIt <no-reply@localhost>"
 
+    attempt_open_days: float = Field(default=30, gt=0)  # without work, then it is read-only
+
     content_upload_max_mb: float = 20
 
     # Where images are kept. "s3" is any service that speaks Amazon S3's format, in an India region.

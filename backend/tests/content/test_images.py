@@ -54,6 +54,7 @@ answer:
 """
 WITH_IMAGE = NUMERIC.replace("answer:\n", QUESTION, 1)
 IMAGE = f"{FOLDER}lever.svg"
+STAFF = "/v1/staff/content/problems"
 SECOND = "PHY-TST-TORQUE_LEVER-0002"
 
 
@@ -508,6 +509,48 @@ def test_a_draft_from_before_images_worked_needs_them_first(
     # Uploading it all again fills them in, though the YAML is the same.
     assert import_content(author, pack())["problems"]["updated"] == 1
     assert decide(approver, "problems", find(approver, FIRST)).status_code == 204
+
+
+# Students
+
+
+def test_a_student_sees_only_the_images_of_the_question(
+    client: TestClient, author: Person, approver: Person, student: Person
+) -> None:
+    text = (
+        SINGLE.replace("version: 1", "version: 2")
+        .replace("options:\n", QUESTION.replace("answer:", "options:"), 1)
+        .replace("text: No\n", "text: No\n    image: {file: option.png, alt: No push}\n")
+        .replace("  - latex:", "  - image: {file: secret.svg, alt: The answer is 90}\n    latex:")
+    )
+    files: Files = {
+        **PACK,
+        SINGLE_FILE: text,
+        IMAGE: SVG,
+        f"{FOLDER}option.png": png(),
+        f"{FOLDER}secret.svg": svg("<rect/>"),
+    }
+    assert import_content(author, files)["status"] == "imported"
+    approve_all(approver)
+    path = f"/v1/staff/concepts/{CODE}/free"
+    assert approver.call("PUT", path, json={"free": True}).status_code == 204
+
+    opened = student.call("POST", "/v1/student/attempts", json={"problem": SECOND})
+
+    assert opened.status_code == 200, opened.text
+    problem = opened.json()["problem"]
+    [question] = problem["images"]
+    option = problem["options"][1]["image"]
+    assert (question["alt"], option["alt"]) == ("A 10 N force on a lever", "No push")
+    assert client.get(question["link"]).content == SVG
+    assert client.get(option["link"]).content == png()
+    assert [each["image"] for each in problem["options"]].count(None) == 3
+    # Neither the image nor its words, which would give the answer away.
+    problems = author.call("GET", STAFF, params={"status": "approved"}).json()["items"]
+    [approved] = [item for item in problems if item["code"] == SECOND]
+    hidden = read(author, "problems", approved["id"])["image_links"]["secret.svg"]
+    for secret in ("secret", "The answer is 90", urlsplit(hidden).path):
+        assert secret not in opened.text
 
 
 # Another place to keep the files

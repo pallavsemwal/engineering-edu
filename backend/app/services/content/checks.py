@@ -15,6 +15,7 @@ from app.services.content.format import (
     NumericProblem,
     Problem,
 )
+from app.services.content.marking import is_within_tolerance
 from app.services.content.sources import Document, Issue
 from app.services.content.yaml_files import Path, show
 
@@ -164,7 +165,7 @@ def _warnings(problem: Problem) -> Iterator[Found]:
 
 
 def _is_the_answer(problem: NumericProblem, value: float) -> bool:
-    return abs(value - problem.answer.value) <= problem.answer.tolerance
+    return is_within_tolerance(value, problem.answer.value, problem.answer.tolerance)
 
 
 def _maths_errors(value: Any, path: Path = ()) -> Iterator[Found]:
