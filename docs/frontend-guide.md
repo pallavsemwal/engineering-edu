@@ -23,8 +23,8 @@ The exact fields of every request and response are at `/docs` on a running backe
 | --- | --- |
 | Google sign-in and profile | Lessons, progress and revision |
 | Date of birth and consent | Payments |
-| Guardian approval and withdrawal | The tutor choosing the next step |
-| Public catalogue of Chapters and Concepts | The daily limit on tutor replies |
+| Guardian approval and withdrawal | The daily limit on tutor replies |
+| Public catalogue of Chapters and Concepts | |
 | Free and Premium plans | |
 | Solving Problems, with images, Hints and solutions | |
 | Talking to the tutor | |
@@ -375,6 +375,8 @@ The reply arrives as it is written, as server-sent events:
 
 | Event | Data |
 | --- | --- |
+| `hint` | The Hint the tutor just unlocked, in the same shape as in the Attempt's `hints`. Comes before any text |
+| `fresh_problem` | `{ code, concept, type, difficulty, estimated_minutes }`: a Problem the tutor offers. Comes before any text |
 | `text` | `{ text }`: the next sentence. Add it to the end of the reply |
 | `done` | `{ id, assisted }`: the reply is finished. `assisted` says whether the Attempt has had help |
 | `error` | `{ message }`: show the message. Keep any text that already arrived |
@@ -406,6 +408,11 @@ for (;;) {
 
 - **`request_id`:** works as it does for answers. If the connection drops, send the same one again to get the saved reply. A 409 means
   the reply is still being written, so wait a second or two. If nothing arrived before an `error`, the same one tries again.
+- **`hint`:** the tutor can unlock the next Hint itself. Show it in the conversation and in the list of Hints, and lower `hints_left`
+  by one. It counts as help, like a Hint the student opens.
+- **`fresh_problem`:** show a button that opens the Problem with its `code`, as for any other. Its `concept` can be one that comes before
+  this one. Past turns have `hint` and `fresh_problem` too, or `null`. A turn has at most one of them.
+- The first words can take a few seconds, because the tutor decides what to do before it writes. Show that it is thinking.
 - **A turn's `status`** is `writing`, `done` or `failed`. A `failed` turn can have part of a reply, or none.
 - One message at a time: a second gives a 409 until the first reply ends. More than 10 a minute gives a 429 with `Retry-After`.
 - Students can keep talking after solving, but not once the Attempt is read-only. That gives a 409, and the `GET` still works.

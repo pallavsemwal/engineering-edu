@@ -32,11 +32,12 @@ Every Concept needs Premium unless an Approver makes it free. An admin can give 
 A student's work on a Problem is an Attempt. It keeps the Problem version it started with, and `services/content/marking.py` marks
 answers against the answer key. Every action is added to `session_events`, without the student's working.
 The rules about help are together in `services/attempt_rules.py`: when the solution opens, what makes a solve assisted, and when a
-Fresh Problem is offered. `AttemptRepository.find_unseen` picks that Problem: same Concept, never opened, closest difficulty.
+Fresh Problem is offered. `AttemptRepository.list_unseen` finds them: never opened, closest difficulty first.
 Each Attempt can have one tutor conversation, kept in our own tables (ADR-0008). `services/tutor/` holds it, and is the only place
-that uses LangGraph. `briefing.py` decides what the AI is told, `graph.py` writes the reply, and `answer_check.py` stops a sentence
-that gives the answer away. `desk.py` writes in the background, so a reply is finished and saved even if the student leaves. No
-database connection is held while the AI writes.
+that uses LangGraph. For each message, `graph.py` asks one AI what helps next, carries it out, then asks another AI to
+write the reply. `choice.py` holds what the first AI may choose and refuses anything else. `briefing.py` decides what each AI is told,
+and `answer_check.py` stops a sentence that gives the answer away. `desk.py` writes in the background, so a reply is finished and saved even if the student leaves. No
+database connection is held while an AI works. Mistakes that aren't listed yet go to `unlisted_mistakes`, with no link to a student.
 Health endpoints: `GET /health` (the app is running) and `GET /health/ready` (Postgres and Redis answer).
 
 ## Big ideas

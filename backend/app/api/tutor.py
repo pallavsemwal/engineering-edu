@@ -4,6 +4,7 @@ import json
 import uuid
 from collections.abc import AsyncIterator, Iterator
 from contextlib import contextmanager
+from dataclasses import asdict
 from datetime import datetime
 from typing import Annotated
 
@@ -12,7 +13,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import StreamingResponse
 from pydantic import AfterValidator, BaseModel, Field
 
-from app.api.attempts import AttemptsDep, explained
+from app.api.attempts import AttemptsDep, FreshProblem, HintResponse, explained
 from app.api.plan_access import PlansDep
 from app.api.student_access import ActiveStudent
 from app.core.config import settings
@@ -20,9 +21,18 @@ from app.core.database import SessionDep
 from app.core.rate_limit import MINUTE, seconds_to_wait
 from app.models.tutor import TurnStatus, TutorTurn
 from app.repositories.tutor import TutorRepository
+from app.services.attempts import Hint
 from app.services.tutor import conversation as service
 from app.services.tutor.briefing import OPENING
-from app.services.tutor.desk import INTERRUPTED, Event, Failed, Finished, Said, TutorDesk
+from app.services.tutor.desk import INTERRUPTED, TutorDesk
+from app.services.tutor.events import (
+    Event,
+    Failed,
+    Finished,
+    FreshProblemOffered,
+    HintShown,
+    Said,
+)
 
 router = APIRouter(prefix="/v1/student/attempts/{attempt_id}/tutor", tags=["tutor"])
 
@@ -51,19 +61,29 @@ class MessageRequest(BaseModel):
     text: Annotated[str, AfterValidator(_usable)] = Field(description="Up to 2,000 characters")
 
 
+class OfferedProblem(FreshProblem):
+    concept: str = Field(description="Can be a Concept that comes before this one")
+
+
 class TurnResponse(BaseModel):
     id: uuid.UUID
     text: str
     reply: str = Field(description="Can be empty or unfinished unless the status is done")
+    hint: HintResponse | None = Field(description="The Hint that the tutor unlocked")
+    fresh_problem: OfferedProblem | None = Field(description="The Problem that the tutor offered")
     status: TurnStatus
     sent_at: datetime
 
     @classmethod
-    def of(cls, turn: TutorTurn) -> "TurnResponse":
+    def of(cls, turn: TutorTurn, hints: list[Hint]) -> "TurnResponse":
         return cls(
             id=turn.id,
             text=turn.text,
             reply=turn.reply,
+            hint=_hint(hints[turn.hint - 1]) if turn.hint else None,
+            fresh_problem=OfferedProblem.model_validate(turn.fresh_problem)
+            if turn.fresh_problem
+            else None,
             status=service.status_of_turn(turn),
             sent_at=turn.created_at,
         )
@@ -87,10 +107,10 @@ def read_conversation(
 ) -> ConversationPage:
     """The opening line and past turns, newest first."""
     with explained():
-        found = service.read_conversation(
+        found, hints = service.read_conversation(
             tutor, attempts, plans, student.id, attempt_id, after=after, limit=limit + 1
         )
-    page = [TurnResponse.of(turn) for turn in found[:limit]]
+    page = [TurnResponse.of(turn, hints) for turn in found[:limit]]
     return ConversationPage(
         opening=OPENING, items=page, next=page[-1].id if len(found) > limit else None
     )
@@ -112,7 +132,8 @@ async def send_message(
 ) -> StreamingResponse:
     """Send a message and receive the reply as it is written, as server-sent events.
 
-    `text` has the next sentence. `done` or `error` comes last.
+    `hint` or `fresh_problem` comes first if the tutor chose that. `text` has the next sentence.
+    `done` or `error` comes last.
     """
     await _limit(request, student.id)
 
@@ -169,7 +190,10 @@ async def _limit(request: Request, student_id: uuid.UUID) -> None:
 
 
 async def _again(turn: service.SavedTurn) -> AsyncIterator[Event]:
-    yield Said(turn.reply)
+    if turn.shown is not None:
+        yield turn.shown
+    if turn.reply:
+        yield Said(turn.reply)
     yield Failed(INTERRUPTED) if turn.failed else Finished(turn.assisted)
 
 
@@ -178,10 +202,18 @@ async def _as_text(turn_id: uuid.UUID, events: AsyncIterator[Event]) -> AsyncIte
         match event:
             case Said(text):
                 yield _event("text", {"text": text})
+            case HintShown(hint):
+                yield _event("hint", _hint(hint).model_dump())
+            case FreshProblemOffered(problem):
+                yield _event("fresh_problem", asdict(problem))
             case Finished(assisted):
                 yield _event("done", {"id": str(turn_id), "assisted": assisted})
             case Failed(message):
                 yield _event("error", {"message": message})
+
+
+def _hint(hint: Hint) -> HintResponse:
+    return HintResponse.model_validate(hint, from_attributes=True)
 
 
 def _event(name: str, data: dict[str, object]) -> str:

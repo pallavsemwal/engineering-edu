@@ -28,6 +28,9 @@ a PR that breaks one is not merged. When in doubt, ask before building.
 - Use opaque IDs in logs. Never log request bodies that may hold student input.
 - LangGraph can send whole conversations to LangSmith, outside India, if an environment variable is set. Code switches this off
   whatever the environment says, and a test proves it.
+- A mistake the content team hasn't listed is kept as the AI's short description, with the Problem, Concept and day, and nothing
+  that says whose it was. It stays after an account is deleted. A description that repeats the student's words, or has their name,
+  an email address or a phone number, is dropped. This can't catch everything, such as a friend's name.
 - The tutor's AI gets no name, email or ID. A student can still type personal details, so its model must run in India.
 
 ## Retention

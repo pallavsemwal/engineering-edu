@@ -1,4 +1,5 @@
 import uuid
+from collections.abc import Sequence
 from datetime import datetime
 
 from sqlalchemy import func, tuple_
@@ -89,10 +90,16 @@ class AttemptRepository:
         )
         return self._session.exec(statement.limit(1)).first() is not None
 
-    def find_unseen(
-        self, account_id: uuid.UUID, concept_code: str, *, difficulty: int
-    ) -> ProblemVersion | None:
-        """An approved Problem they never opened, as close in difficulty as possible."""
+    def list_unseen(
+        self,
+        account_id: uuid.UUID,
+        concept_codes: Sequence[str],
+        *,
+        difficulty: int,
+        only_free: bool,
+        limit: int,
+    ) -> list[tuple[ProblemVersion, str]]:
+        """Approved Problems they never opened, with their Concepts. Closest in difficulty first."""
         seen = select(Attempt.problem_code).where(col(Attempt.account_id) == account_id)
         newest = (
             select(func.max(ProblemVersion.version))
@@ -104,19 +111,21 @@ class AttemptRepository:
             .scalar_subquery()
         )
         statement = (
-            select(ProblemVersion)
+            select(ProblemVersion, Problem.concept_code)
             .join(Problem, col(Problem.id) == col(ProblemVersion.problem_id))
             .join(Concept, col(Concept.code) == col(Problem.concept_code))
             .where(
-                col(Problem.concept_code) == concept_code,
+                col(Problem.concept_code).in_(concept_codes),
                 col(Problem.content_set_id) == col(Concept.live_set_id),
                 col(ProblemVersion.version) == newest,
                 col(Problem.code).not_in(seen),
             )
             .order_by(func.abs(col(ProblemVersion.difficulty) - difficulty), col(Problem.code))
-            .limit(1)
+            .limit(limit)
         )
-        return self._session.exec(statement).first()
+        if only_free:
+            statement = statement.where(col(Concept.is_free))
+        return [(version, concept) for version, concept in self._session.exec(statement)]
 
     def get_version(self, version_id: uuid.UUID) -> ProblemVersion:
         return self._session.exec(

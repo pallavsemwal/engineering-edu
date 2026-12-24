@@ -3,17 +3,24 @@
 import asyncio
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-from dataclasses import dataclass
 
 import structlog
 from sqlalchemy import Engine
 from sqlmodel import Session
 
 from app.core.config import settings
-from app.llm.gateway import LLMError, open_gateway
+from app.llm.gateway import LLMError, LLMGateway, open_gateway
 from app.repositories.attempts import AttemptRepository
 from app.repositories.tutor import TutorRepository
-from app.services.tutor.conversation import NewTurn, finish_turn, record_help
+from app.services.tutor.choice import Choice
+from app.services.tutor.conversation import (
+    NewTurn,
+    NextStep,
+    finish_turn,
+    record_help,
+    take_step,
+)
+from app.services.tutor.events import Event, Failed, Finished, Said
 from app.services.tutor.graph import TutorGraph
 
 UNAVAILABLE = "The tutor can't reply right now. Try again soon, or open a Hint."
@@ -23,28 +30,10 @@ INTERRUPTED = "The reply stopped early. Send another message, or open a Hint."
 logger = structlog.get_logger(__name__)
 
 
-@dataclass(frozen=True)
-class Said:
-    text: str
-
-
-@dataclass(frozen=True)
-class Finished:
-    assisted: bool
-
-
-@dataclass(frozen=True)
-class Failed:
-    message: str
-
-
-Event = Said | Finished | Failed
-
-
 class TutorDesk:
-    def __init__(self, engine: Engine, graph: TutorGraph) -> None:
+    def __init__(self, engine: Engine, gateway: LLMGateway) -> None:
         self._engine = engine
-        self._graph = graph
+        self._graph = TutorGraph(gateway, self._take_step)
         self._tasks: set[asyncio.Task[None]] = set()
 
     async def reply(self, turn: NewTurn) -> AsyncIterator[Event]:
@@ -56,7 +45,7 @@ class TutorDesk:
         while True:
             event = await events.get()
             yield event
-            if not isinstance(event, Said):
+            if isinstance(event, Finished | Failed):
                 return
 
     async def close(self) -> None:
@@ -67,14 +56,17 @@ class TutorDesk:
 
     async def _write(self, turn: NewTurn, events: asyncio.Queue[Event]) -> None:
         sent = ""
+        shown = False
         ending: Event = Failed(UNAVAILABLE)
         try:
             async with asyncio.timeout(settings.tutor_reply_seconds):
-                async for sentence in self._graph.reply(turn):
-                    if not sent:
-                        await asyncio.to_thread(self._record_help, turn)
-                    sent += sentence
-                    events.put_nowait(Said(sentence))
+                async for event in self._graph.reply(turn):
+                    if isinstance(event, Said):
+                        if not sent:
+                            await asyncio.to_thread(self._record_help, turn)
+                        sent += event.text
+                    shown = True
+                    events.put_nowait(event)
             ending = Finished(assisted=False)
         except LLMError as error:
             ending = Failed(NO_REPLY if error.reason == "no_reply" else UNAVAILABLE)
@@ -90,12 +82,19 @@ class TutorDesk:
                 )
                 if not failed:
                     ending = Finished(assisted)
-                elif sent:
+                elif shown:
                     ending = Failed(INTERRUPTED)
             except Exception:
                 logger.exception("tutor reply not saved")
                 ending = Failed(UNAVAILABLE)
             events.put_nowait(ending)
+
+    async def _take_step(self, turn: NewTurn, choice: Choice) -> NextStep:
+        def take() -> NextStep:
+            with Session(self._engine) as session:
+                return take_step(TutorRepository(session), AttemptRepository(session), turn, choice)
+
+        return await asyncio.to_thread(take)
 
     def _record_help(self, turn: NewTurn) -> None:
         with Session(self._engine) as session:
@@ -111,7 +110,7 @@ class TutorDesk:
 @asynccontextmanager
 async def open_desk(engine: Engine) -> AsyncIterator[TutorDesk]:
     async with open_gateway() as gateway:
-        desk = TutorDesk(engine, TutorGraph(gateway))
+        desk = TutorDesk(engine, gateway)
         try:
             yield desk
         finally:

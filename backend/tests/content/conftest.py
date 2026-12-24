@@ -82,3 +82,15 @@ def ai(request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch) -> Itera
         model = ModelSettings(provider=provider.name, model="small", base_url=provider.base_url)
         monkeypatch.setattr(settings, "llm_tutor", model)
         yield provider
+
+
+@pytest.fixture
+def chooser(ai: FakeProvider, monkeypatch: pytest.MonkeyPatch) -> Iterator[FakeProvider]:
+    """A second stand-in AI, which only decides what the tutor does next.
+
+    Without it, that job has no model, and the tutor falls back to asking a question.
+    """
+    with fake_provider("openai") as provider:
+        model = ModelSettings(provider="openai", model="tiny", base_url=provider.base_url)
+        monkeypatch.setattr(settings, "llm_tutor_decide", model)
+        yield provider

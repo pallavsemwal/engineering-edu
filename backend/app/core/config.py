@@ -14,7 +14,7 @@ REQUIRED_OUTSIDE_LOCAL = (
     "web_app_url",
 )
 
-LLM_JOBS = ("tutor", "draft", "check")
+LLM_JOBS = ("tutor", "tutor_decide", "draft", "check")
 
 
 class ModelSettings(BaseModel):
@@ -93,6 +93,7 @@ class Settings(BaseSettings):
     job_queue: str = "arq:queue"
 
     llm_tutor: ModelSettings = ModelSettings()  # talking with students
+    llm_tutor_decide: ModelSettings = ModelSettings()  # choosing what helps next
     llm_draft: ModelSettings = ModelSettings()  # drafting Problems
     llm_check: ModelSettings = ModelSettings()  # checking answers in drafts
     gemini_api_key: SecretStr = SecretStr("")
@@ -100,8 +101,9 @@ class Settings(BaseSettings):
     llm_timeout_seconds: float = 30  # for each try
     llm_retry_seconds: float = 1  # before the second try, then doubles
 
-    def model_for(self, job: Literal["tutor", "draft", "check"]) -> ModelSettings:
-        return {"tutor": self.llm_tutor, "draft": self.llm_draft, "check": self.llm_check}[job]
+    def model_for(self, job: Literal["tutor", "tutor_decide", "draft", "check"]) -> ModelSettings:
+        model: ModelSettings = getattr(self, f"llm_{job}")
+        return model
 
     def key_for(self, model: ModelSettings) -> str:
         shared = self.gemini_api_key if model.provider == "gemini" else self.openai_api_key
