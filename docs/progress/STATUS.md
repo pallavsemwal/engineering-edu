@@ -31,14 +31,15 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 - #24: attempt and mark a Problem.
 - #25: Hints, the solution lock and Fresh Problems.
 - #18: images in Problems. Not yet tried with a real storage service.
+- #30: the tutor conversation. Only tried with a stand-in AI: comparing real models is #33.
 
 ## In flight
-- #30: the tutor conversation. Built, in review. Only tried with a stand-in AI: comparing real models is #33.
+- #31: the tutor chooses the next step. Built, in review. Only tried with a stand-in AI.
 
 ## Next 3
-1. #31: the tutor chooses the next step. Needs #30.
+1. #32: daily limits on tutor replies. Needs #30.
 2. #41: import the older question bank. Needs #18.
-3. #32: daily limits on tutor replies. Needs #30.
+3. #33: compare AI models for the tutor. Needs #31.
 
 ## Build order
 1. Foundation: #8 to #10
@@ -48,7 +49,7 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 5. Learning: #24 to #29
 6. Tutor and Lessons: #30 to #35. A small private test with adult students comes after the tutor and progress work.
    The spec for #30 and #31 is approved: `docs/specs/eng-30-tutor-agent.md`.
-   Built so far: the conversation and the check that stops answers getting out. Choosing the next step (#31) comes next.
+   Built so far: the conversation, the check that stops answers getting out, and choosing the next step.
 7. Notebook Photos and the Visitor sample: #36 and #37
 
 ## Content questions, needed before real Problems are prepared and #34
@@ -59,7 +60,7 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
   said "within 1%". Confirm before real numerical Problems are approved. `services/content/marking.py` decides it in one place.
 - **Guessing.** A student can try until they are right. Should a solve after wrong tries count as an Independent Solve? Ask product
   before #26.
-- **Fresh Problems from prerequisite Concepts.** Only the same Concept is offered for now. Ask product before #31.
+- **Mistakes the tutor notices that aren't listed** are saved in `unlisted_mistakes`. The content team has no screen to read them yet.
 - **Pilot size.** The pilot is 3 Chapters and 6 Concepts, but this Chapter alone has 39. Which Concepts are in?
 - **No teaching material.** The format has no place for a Concept's main explanation or worked examples. This blocks #34.
 - **Unit.** `_concept.yaml` can now have a `unit:` line, and Rotational Motion is in Mechanics. Tell the content team.

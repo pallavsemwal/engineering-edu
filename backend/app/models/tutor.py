@@ -1,10 +1,12 @@
 """Conversations with the tutor. All of it goes when the account is deleted."""
 
 import uuid
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from enum import StrEnum
+from typing import Any
 
 from sqlalchemy import CheckConstraint, DateTime, Index, String, UniqueConstraint, text
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlmodel import Field, SQLModel
 
 
@@ -52,5 +54,21 @@ class TutorTurn(SQLModel, table=True):
     reply: str = ""
     # Can still say writing after a crash. Ask services/tutor/conversation.py for the real one.
     status: TurnStatus = Field(default=TurnStatus.WRITING, sa_type=String)
+    action: str | None = None  # what the AI chose to do, once it has chosen
+    mistake: str | None = None  # the code of the Likely Mistake it suspected
+    hint: int | None = None  # the number of the Hint it unlocked
+    fresh_problem: dict[str, Any] | None = Field(default=None, sa_type=JSONB(none_as_null=True))
     # Indexed for deleting old messages.
     created_at: datetime = Field(default_factory=_now, sa_type=DateTime(timezone=True), index=True)
+
+
+class UnlistedMistake(SQLModel, table=True):
+    """A mistake the content team hasn't listed. Never says whose it was, or when exactly."""
+
+    __tablename__ = "unlisted_mistakes"
+
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+    problem_version_id: uuid.UUID = Field(foreign_key="problem_versions.id")
+    concept_code: str = Field(foreign_key="concepts.code", index=True)
+    description: str
+    noticed_on: date

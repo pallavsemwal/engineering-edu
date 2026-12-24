@@ -35,7 +35,7 @@ from app.repositories.llm_requests import LLMRequestRepository
 
 __all__ = ["LLMError", "LLMGateway", "Message", "Reply", "StreamedReply", "open_gateway"]
 
-Job = Literal["tutor", "draft", "check"]
+Job = Literal["tutor", "tutor_decide", "draft", "check"]
 Reason = Literal["unavailable", "rejected", "no_reply"]
 
 MAX_TRIES = 3

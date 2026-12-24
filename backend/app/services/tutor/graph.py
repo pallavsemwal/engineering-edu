@@ -1,19 +1,22 @@
 """How the tutor works on one message, as a LangGraph graph (ADR-0002).
 
-It has one step so far: write the reply. Choosing the next teaching step comes with ticket #31.
+The AI decides what helps next, code does it, and the AI writes about it.
 """
 
 import re
 from collections.abc import AsyncGenerator, AsyncIterable, AsyncIterator
 from contextlib import aclosing
-from typing import TypedDict
+from typing import Protocol, TypedDict, cast
 
 from langgraph.config import get_stream_writer
 from langgraph.graph import END, START, StateGraph
 from langsmith import tracing_context
 
 from app.llm.gateway import LLMGateway
-from app.services.tutor.conversation import NewTurn
+from app.services.tutor.briefing import ONCE_MORE
+from app.services.tutor.choice import SAFE_CHOICE, Choice, read_choice
+from app.services.tutor.conversation import NewTurn, NextStep
+from app.services.tutor.events import Said, Shown
 
 SENTENCE_END = re.compile(r"[.!?][\"')\]*_$]*\s+|(?<=\S)\s*\n\s*")
 
@@ -21,40 +24,70 @@ STOPPED = "I can't say what the answer is, or whether one is right. Submit yours
 STOPPED_WITH_HINTS = f"{STOPPED} If you're stuck, open the next Hint."
 
 
-class State(TypedDict):
+class State(TypedDict, total=False):
     turn: NewTurn
+    choice: Choice
+    step: NextStep
+
+
+class Hands(Protocol):
+    """Carries out a choice in the database."""
+
+    async def __call__(self, turn: NewTurn, choice: Choice) -> NextStep: ...
 
 
 class TutorGraph:
-    def __init__(self, gateway: LLMGateway) -> None:
+    def __init__(self, gateway: LLMGateway, hands: Hands) -> None:
         self._gateway = gateway
+        self._hands = hands
         graph = StateGraph(State)
+        graph.add_node("decide", self._decide)
+        graph.add_node("act", self._act)
         graph.add_node("write", self._write)
-        graph.add_edge(START, "write")
+        graph.add_edge(START, "decide")
+        graph.add_edge("decide", "act")
+        graph.add_edge("act", "write")
         graph.add_edge("write", END)
         self._graph = graph.compile()
 
-    async def reply(self, turn: NewTurn) -> AsyncIterator[str]:
-        """The checked reply, sentence by sentence. Raises LLMError, perhaps after some text."""
+    async def reply(self, turn: NewTurn) -> AsyncIterator[Said | Shown]:
+        """What was shown, then the checked reply. Raises LLMError, perhaps after some of it."""
         # LangGraph would otherwise send conversations to LangSmith, outside India, if someone
         # sets an environment variable.
         with tracing_context(enabled=False):
-            async for sentence in self._graph.astream({"turn": turn}, stream_mode="custom"):
-                yield str(sentence)
+            async for event in self._graph.astream({"turn": turn}, stream_mode="custom"):
+                yield cast(Said | Shown, event)
+
+    async def _decide(self, state: State) -> State:
+        turn = state["turn"]
+        for instructions in (turn.instructions, f"{turn.instructions}\n\n{ONCE_MORE}"):
+            answer = await self._gateway.ask(
+                "tutor_decide", turn.messages, instructions=instructions
+            )
+            choice = read_choice(answer.text, turn.options)
+            if choice is not None:
+                return {"choice": choice}
+        return {"choice": SAFE_CHOICE}
+
+    async def _act(self, state: State) -> State:
+        step = await self._hands(state["turn"], state["choice"])
+        if step.shown is not None:
+            get_stream_writer()(step.shown)
+        return {"step": step}
 
     async def _write(self, state: State) -> None:
-        turn, send = state["turn"], get_stream_writer()
+        turn, step, send = state["turn"], state["step"], get_stream_writer()
         before = ""
         async with (
-            self._gateway.stream("tutor", turn.messages, instructions=turn.instructions) as reply,
+            self._gateway.stream("tutor", turn.messages, instructions=step.instructions) as reply,
             aclosing(_sentences(reply)) as sentences,
         ):
             async for sentence in sentences:
-                if turn.check and not turn.check.allows(sentence, before=before):
+                if step.check and not step.check.allows(sentence, before=before):
                     # What follows would build on it, so stop here.
-                    send(STOPPED_WITH_HINTS if turn.hints_left else STOPPED)
+                    send(Said(STOPPED_WITH_HINTS if step.hints_left else STOPPED))
                     return
-                send(sentence)
+                send(Said(sentence))
                 before = sentence
 
 

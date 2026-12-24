@@ -196,14 +196,24 @@ def unlock_hint(
         _check_open(attempt)
         if number != attempt.hints_unlocked + 1:
             raise OutOfOrder
-        attempt.hints_unlocked = number
-        if restarts_tries(number):
-            attempt.tries_since_hint = 0
-        attempt.assisted = True
-        _record(attempts, attempt, "hint_unlocked", number=number)
+        unlock_next_hint(attempts, attempt)
         attempts.commit()
     version = attempts.get_version(attempt.problem_version_id)
     return hints_of(attempt, version)[number - 1]
+
+
+def unlock_next_hint(attempts: AttemptRepository, attempt: Attempt) -> None:
+    """The Attempt must be open, locked and have a Hint left. The caller commits."""
+    attempt.hints_unlocked += 1
+    if restarts_tries(attempt.hints_unlocked):
+        attempt.tries_since_hint = 0
+    attempt.assisted = True
+    _record(attempts, attempt, "hint_unlocked", number=attempt.hints_unlocked)
+
+
+def record_offer(attempts: AttemptRepository, attempt: Attempt, problem_code: str) -> None:
+    """The caller commits."""
+    _record(attempts, attempt, "fresh_problem_offered", problem=problem_code)
 
 
 def open_solution(
@@ -235,7 +245,10 @@ def find_fresh_problem(
     if not offers_fresh_problem(attempt):
         raise NotFinished
     difficulty = attempts.get_version(attempt.problem_version_id).difficulty
-    return attempts.find_unseen(student_id, attempt.concept_code, difficulty=difficulty)
+    found = attempts.list_unseen(
+        student_id, [attempt.concept_code], difficulty=difficulty, only_free=False, limit=1
+    )
+    return found[0][0] if found else None
 
 
 def hints_of(attempt: Attempt, version: ProblemVersion) -> list[Hint]:

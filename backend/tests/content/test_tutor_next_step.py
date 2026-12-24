@@ -30,6 +30,7 @@ from tests.content.test_attempts import (
 )
 from tests.content.test_hints import solution, unlock, unlock_all
 from tests.content.test_tutor import real_server
+from tests.databases import connect
 from tests.people import Person
 from tests.tutoring import (
     allowed,
@@ -170,6 +171,22 @@ def test_a_hint_counts_as_help_even_if_the_reply_fails(
 
     result(student, attempt, 2.5)
     assert read(student, attempt)["solve"] == "assisted"
+
+
+def test_a_crash_after_a_hint_does_not_open_a_second_one(
+    student: Person, chooser: FakeProvider, database: str
+) -> None:
+    will_choose(chooser, "unlock_hint")
+    attempt, request_id = start(student), str(uuid.uuid4())
+    say(student, attempt, STUCK, request_id)
+    with connect(database) as connection:  # what a crash leaves behind
+        connection.execute(
+            "UPDATE tutor_turns SET status = 'writing', reply = '', "
+            "created_at = created_at - interval '1 hour'"
+        )
+
+    assert names(say(student, attempt, STUCK, request_id).events) == ["hint", "error"]
+    assert read(student, attempt)["hints_left"] == 3
 
 
 def test_the_numbers_in_a_new_hint_can_be_repeated(

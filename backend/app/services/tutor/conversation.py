@@ -2,23 +2,37 @@
 
 import uuid
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from datetime import UTC, datetime, timedelta
 
 from app.core.config import settings
 from app.llm.gateway import Message
-from app.models.attempts import AttemptStatus
-from app.models.tutor import TurnStatus, TutorConversation, TutorTurn
+from app.models.attempts import Attempt, AttemptStatus
+from app.models.tutor import TurnStatus, TutorConversation, TutorTurn, UnlistedMistake
 from app.repositories.attempts import AttemptRepository
 from app.repositories.plans import PlanRepository
 from app.repositories.tutor import TutorRepository
 from app.services import attempts as attempt_service
-from app.services.attempt_rules import HINT_KINDS, is_solution_unlocked, status_of
+from app.services.accounts import today_in_india
+from app.services.attempt_rules import (
+    HINT_KINDS,
+    is_solution_unlocked,
+    offers_fresh_problem,
+    solve_of,
+    status_of,
+)
+from app.services.attempts import Hint, OpenedAttempt
+from app.services.plans import premium_until
 from app.services.tutor.answer_check import AnswerCheck
-from app.services.tutor.briefing import write_briefing
+from app.services.tutor.briefing import Before, decide_briefing, write_briefing
+from app.services.tutor.choice import Choice, Options, is_impersonal, options_for
+from app.services.tutor.events import FreshProblemOffered, HintShown, Offer, Shown
 
 # A crash can't mark its turn as failed, so it counts as failed this long after its time limit.
 CRASH_MARGIN_SECONDS = 15
+
+PROBLEMS_LISTED = 5  # that the AI can offer
+EARLIER_LISTED = 2  # of those, from Concepts that come first
 
 
 class StillWriting(Exception):
@@ -31,12 +45,21 @@ class RequestReused(Exception):
 
 @dataclass(frozen=True)
 class NewTurn:
-    """Everything needed to write a reply without the database."""
+    """Everything needed to decide without the database."""
 
     id: uuid.UUID
     attempt_id: uuid.UUID
-    instructions: str
     messages: list[Message]
+    instructions: str  # for the AI that decides
+    options: Options
+
+
+@dataclass(frozen=True)
+class NextStep:
+    """What was done, and everything needed to write about it without the database."""
+
+    shown: Shown | None
+    instructions: str  # for the AI that writes
     check: AnswerCheck | None  # none once the solution is unlocked
     hints_left: bool
 
@@ -46,6 +69,7 @@ class SavedTurn:
     """This message was sent before."""
 
     id: uuid.UUID
+    shown: Shown | None
     reply: str
     failed: bool
     assisted: bool
@@ -60,13 +84,15 @@ def read_conversation(
     *,
     after: uuid.UUID | None,
     limit: int,
-) -> list[TutorTurn]:
-    """Newest first. Empty until the student has said something."""
-    attempt_service.find_own(attempts, plans, student_id, attempt_id)
+) -> tuple[list[TutorTurn], list[Hint]]:
+    """Newest first, and the unlocked Hints. Empty until the student has said something."""
+    attempt = attempt_service.find_own(attempts, plans, student_id, attempt_id)
     conversation = tutor.find_conversation(attempt_id)
     if conversation is None:
-        return []
-    return tutor.list_newest(conversation.id, after=after, limit=limit)
+        return [], []
+    turns = tutor.list_newest(conversation.id, after=after, limit=limit)
+    version = attempts.get_version(attempt.problem_version_id)
+    return turns, attempt_service.hints_of(attempt, version)
 
 
 def begin_turn(
@@ -91,9 +117,15 @@ def begin_turn(
     if turn is not None:
         if turn.text != text:
             raise RequestReused
-        if turn.reply:
-            failed = turn.status == TurnStatus.FAILED
-            return SavedTurn(turn.id, turn.reply, failed=failed, assisted=attempt.assisted)
+        state = status_of_turn(turn)
+        if state != TurnStatus.WRITING and (turn.reply or turn.hint or turn.fresh_problem):
+            return SavedTurn(
+                turn.id,
+                shown=_shown(turn, attempt_service.open_for(attempts, attempt)),
+                reply=turn.reply,
+                failed=state == TurnStatus.FAILED,
+                assisted=attempt.assisted,
+            )
     if status_of(attempt) == AttemptStatus.READ_ONLY:
         raise attempt_service.NotOpen
     writing = tutor.find_writing(conversation.id)
@@ -117,19 +149,57 @@ def begin_turn(
     )
     past.reverse()
     opened = attempt_service.open_for(attempts, attempt)
-    concept = tutor.get_concept(opened.version, attempt.concept_code)
-    unlocked = is_solution_unlocked(attempt)
-    own_words = [attempt.working, *(each.text for each in past), text]
+    concept = tutor.get_concept(opened.version, attempt.concept_code).content
+    mistakes = {each["code"]: each["label"] for each in concept["misconceptions"]}
+    unseen = []
+    if offers_fresh_problem(attempt):
+        unseen = _unseen(attempts, plans, opened, concept["prerequisites"])
+    options = options_for(attempt, mistakes, unseen)
     new = NewTurn(
         id=turn.id,
         attempt_id=attempt_id,
-        instructions=write_briefing(opened, concept.content, solution_unlocked=unlocked),
         messages=_messages(past, text),
+        instructions=decide_briefing(opened, concept, options, _before(tutor, attempts, attempt)),
+        options=options,
+    )
+    tutor.commit()
+    return new
+
+
+def take_step(
+    tutor: TutorRepository, attempts: AttemptRepository, turn: NewTurn, choice: Choice
+) -> NextStep:
+    """Carry out what the AI chose, unless the student has made it impossible meanwhile."""
+    attempt = attempts.get(turn.attempt_id, lock=True)
+    saved = tutor.get_turn(turn.id)
+    if attempt is None or saved is None:
+        raise attempt_service.AttemptNotFound  # deleted with the account
+    if choice.action == "unlock_hint":
+        if status_of(attempt) == AttemptStatus.OPEN and attempt.hints_unlocked < len(HINT_KINDS):
+            attempt_service.unlock_next_hint(attempts, attempt)
+            saved.hint = attempt.hints_unlocked
+        else:
+            choice = choice.model_copy(update={"action": "ask"})
+    elif choice.action == "offer_fresh_problem":
+        [offer] = [each for each in turn.options.fresh_problems if each.code == choice.problem]
+        attempt_service.record_offer(attempts, attempt, offer.code)
+        saved.fresh_problem = asdict(offer)
+    saved.action, saved.mistake = choice.action, choice.mistake
+
+    opened = attempt_service.open_for(attempts, attempt)
+    own_words = [attempt.working, *(each.text for each in turn.messages if each.role == "user")]
+    if choice.unlisted_mistake:
+        _keep_unlisted(tutor, opened, choice.unlisted_mistake, own_words)
+    concept = tutor.get_concept(opened.version, attempt.concept_code).content
+    unlocked = is_solution_unlocked(attempt)
+    step = NextStep(
+        shown=_shown(saved, opened),
+        instructions=write_briefing(opened, concept, choice, solution_unlocked=unlocked),
         check=None if unlocked else AnswerCheck(opened, own_words),
         hints_left=attempt.hints_unlocked < len(HINT_KINDS),
     )
     tutor.commit()
-    return new
+    return step
 
 
 def record_help(attempts: AttemptRepository, attempt_id: uuid.UUID) -> None:
@@ -161,3 +231,72 @@ def _messages(past: Sequence[TutorTurn], text: str) -> list[Message]:
     for turn in past:
         messages += [Message("user", turn.text), Message("assistant", turn.reply)]
     return [*messages, Message("user", text)]
+
+
+def _shown(turn: TutorTurn, opened: OpenedAttempt) -> Shown | None:
+    if turn.hint:
+        return HintShown(attempt_service.hints_of(opened.attempt, opened.version)[turn.hint - 1])
+    if turn.fresh_problem:
+        return FreshProblemOffered(Offer(**turn.fresh_problem))
+    return None
+
+
+def _unseen(
+    attempts: AttemptRepository,
+    plans: PlanRepository,
+    opened: OpenedAttempt,
+    prerequisites: list[str],
+) -> list[Offer]:
+    """A short list for the AI, with room for the Concepts that come first."""
+    student_id = opened.attempt.account_id
+    only_free = premium_until(plans, student_id) is None
+    difficulty = opened.version.difficulty
+
+    def find(concepts: list[str], limit: int) -> list[Offer]:
+        found = attempts.list_unseen(
+            student_id, concepts, difficulty=difficulty, only_free=only_free, limit=limit
+        )
+        return [
+            Offer(
+                code=version.content["id"],
+                concept=concept,
+                type=version.content["type"],
+                difficulty=version.difficulty,
+                estimated_minutes=version.content["estimated_minutes"],
+            )
+            for version, concept in found
+        ]
+
+    earlier = find(prerequisites, EARLIER_LISTED) if prerequisites else []
+    return [*find([opened.attempt.concept_code], PROBLEMS_LISTED - len(earlier)), *earlier]
+
+
+def _before(tutor: TutorRepository, attempts: AttemptRepository, attempt: Attempt) -> Before | None:
+    earlier = tutor.find_before(attempt)
+    if earlier is None:
+        return None
+    version = attempts.get_version(earlier.problem_version_id)
+    concept = tutor.get_concept(version, earlier.concept_code).content
+    names = {each["code"]: each["label"] for each in concept["misconceptions"]}
+    codes = tutor.list_mistakes(earlier.id)
+    return Before(
+        concept=concept["name"],
+        solve=solve_of(earlier),
+        mistakes=[names[code] for code in codes if code in names],
+    )
+
+
+def _keep_unlisted(
+    tutor: TutorRepository, opened: OpenedAttempt, description: str, own_words: list[str]
+) -> None:
+    """For the content team. Anything that could be personal is dropped."""
+    name = tutor.get_name(opened.attempt.account_id)
+    if is_impersonal(description, own_words, name):
+        tutor.add(
+            UnlistedMistake(
+                problem_version_id=opened.version.id,
+                concept_code=opened.attempt.concept_code,
+                description=description,
+                noticed_on=today_in_india(),
+            )
+        )

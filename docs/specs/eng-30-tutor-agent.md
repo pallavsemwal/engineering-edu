@@ -50,7 +50,7 @@ more reliable than asking the AI.
 | Offer a Fresh Problem | The Attempt is solved, or its solution was opened | Shows the Problem the AI picked |
 
 - For a Fresh Problem, code first lists up to 5 approved, unseen Problems the student can access: the same Concept, or
-  one of its prerequisites. The AI picks from that list, and any other choice is refused.
+  up to 2 from its prerequisites. The AI picks from that list, and any other choice is refused.
 - After a failed Fresh Problem, the same actions apply to the new Attempt, and the AI is told what happened before.
 - If the AI's decision is unreadable or not allowed, code asks once more, then falls back to asking the student a question.
 - An unlisted mistake is put to the student as a question and saved for the content team.
@@ -102,7 +102,7 @@ server-sent events:
 ## Data
 - `tutor_conversations`: account, Attempt (one conversation each), when it started.
 - `tutor_turns`: conversation, account, `request_id`, the student's text, the reply, status (writing, done or failed),
-  action, Likely Mistake code, times. One row a turn, unique on conversation and `request_id`. The database allows only
+  action, Likely Mistake code, the Hint or Fresh Problem shown, times. One row a turn, unique on conversation and `request_id`. The database allows only
   one turn being written per conversation. Indexed by creation time for clean-up.
 - `unlisted_mistakes` (#31): Problem version, Concept code, a short description, the day. No account, Attempt or
   conversation.
@@ -122,7 +122,7 @@ LangGraph's own saving feature is not used. See ADR-0008.
   I confirmed this with a stand-in server. Code turns it off whatever the environment says, and a test proves it.
 - Message text never reaches logs or error messages.
 - An unlisted mistake's description is refused if it repeats a run of the student's words, or holds an email address or
-  phone number.
+  phone number, or the student's name. It stays after the account is deleted, because nothing links it to the student.
 - Guardians and staff can't read conversations. No endpoint offers it.
 
 ## Scale
@@ -146,6 +146,8 @@ LangGraph's own saving feature is not used. See ADR-0008.
 - The AI fails before writing anything: the turn is failed, and the Attempt stays unassisted.
 - The AI fails halfway: the student keeps what was sent, and the Attempt is assisted. Code records "assisted" before the
   first sentence goes out, so it can't be missed.
+- The student solves the Problem while the AI is deciding: no Hint is unlocked, and the tutor asks a question instead.
+- The reply fails after a Hint was unlocked: the Hint stays open and counts as help. Sending the message again shows the same Hint.
 - The student submits an answer while a reply is being written: whichever the database records first decides.
 - The model's safety filter blocks the message: the student gets a clear message and approved Hints.
 - No unseen Problems are left: the tutor isn't offered that action, and the app says so (#25).
@@ -179,4 +181,4 @@ For the product team. The suggested answer is what we'd build if nobody objects,
    helpline details, written by people and not by the AI. Product and legal need to agree the wording and whether anyone
    is told. This must be settled before real students join.
 2. **Does the opening line count as help?** We suggest no: a solve becomes assisted from the first AI reply.
-3. **Can the tutor offer a Problem from a prerequisite Concept,** or only the same one? We suggest both.
+3. **Can the tutor offer a Problem from a prerequisite Concept,** or only the same one? Both. Agreed 2026-12-24.
