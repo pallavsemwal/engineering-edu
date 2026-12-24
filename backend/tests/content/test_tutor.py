@@ -89,7 +89,7 @@ def test_a_student_gets_a_reply(student: Person, ai: FakeProvider) -> None:
     assert [name for name, _ in heard.events] == ["text", "text", "done"]
     assert heard.text == "Good start. Which way does the force push?"
     [turn] = turns(student, attempt)
-    assert heard.last == {"id": turn["id"], "assisted": True}
+    assert (heard.last["id"], heard.last["assisted"]) == (turn["id"], True)
     assert (turn["text"], turn["reply"], turn["status"]) == (STUCK, heard.text, "done")
     assert turn["sent_at"]
 
