@@ -16,7 +16,7 @@ This repo is backend only, plus one internal screen for approving content. Stude
 
 ## Stack
 - backend/: Python 3.12, uv, FastAPI, SQLModel, Alembic, Arq + Redis, pytest
-- frontend/: the internal approver screen only. React + TypeScript + Vite, KaTeX for maths
+- frontend/: the internal approver screen, and a tutor playground for developers. React + TypeScript + Vite, KaTeX for maths
 - pipelines/: offline jobs (nightly IRT calibration, content import)
 - infra/: docker-compose (Postgres 16 + pgvector, Redis); prod in an India region
 - Tutor: LangGraph (ADR-0002). Its model calls go through the LLM gateway.

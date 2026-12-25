@@ -1,0 +1,47 @@
+id: PHY-PLAYGROUND-TORQUE-0002
+version: 1
+concept: PHY.PLAYGROUND.TORQUE
+also_tests: []
+difficulty: 2
+type: mcq_single
+source: original
+source_ref: ""
+estimated_minutes: 2
+stem: |
+  A force of fixed size pulls on the end of a rod that is hinged at its other end. At which angle between the force and the rod is
+  the torque about the hinge largest?
+options:
+  - key: A
+    text: $0^\circ$
+  - key: B
+    text: $45^\circ$
+  - key: C
+    text: $90^\circ$
+  - key: D
+    text: $180^\circ$
+answer:
+  keys: [C]
+solution_steps:
+  - text: |
+      The size of the torque follows the sine of the angle, which is largest at a right angle.
+    latex: |
+      \tau = rF\sin\theta
+hints:
+  nudge: |
+    How would you push a heavy door to open it most easily?
+  principle: |
+    The torque depends on the part of the force that is perpendicular to the rod.
+  guided_step: |
+    Write the torque with $r$, $F$ and $\sin\theta$. Which of these can change here?
+  walkthrough: |
+    Compare $\sin\theta$ for the four angles.
+misconceptions:
+  - code: SIN_COS_SWAP
+    wrong_answer: A
+    feedback: |
+      What happens if you pull straight along the rod?
+alternate_explanations:
+  - style: analogy
+    text: |
+      You push a door square to its face, not along it.
+review: {status: draft, author: "", reviewer: "", notes: ""}

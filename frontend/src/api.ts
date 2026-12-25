@@ -86,7 +86,7 @@ export function connect(token: string | null, onSessionEnd: () => void = () => {
   }
 }
 
-function messageIn(text: string): string {
+export function messageIn(text: string): string {
   try {
     return JSON.parse(text).message ?? UNKNOWN
   } catch {

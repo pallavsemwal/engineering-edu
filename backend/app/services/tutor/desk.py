@@ -114,9 +114,9 @@ class TutorDesk:
 
 
 @asynccontextmanager
-async def open_desk(engine: Engine) -> AsyncIterator[TutorDesk]:
+async def open_desk(engine: Engine, kind: type[TutorDesk] = TutorDesk) -> AsyncIterator[TutorDesk]:
     async with open_gateway() as gateway:
-        desk = TutorDesk(engine, gateway)
+        desk = kind(engine, gateway)
         try:
             yield desk
         finally:

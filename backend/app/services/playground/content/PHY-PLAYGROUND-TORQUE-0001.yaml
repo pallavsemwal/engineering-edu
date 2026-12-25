@@ -1,0 +1,48 @@
+id: PHY-PLAYGROUND-TORQUE-0001
+version: 1
+concept: PHY.PLAYGROUND.TORQUE
+also_tests: []
+difficulty: 2
+type: numeric
+source: original
+source_ref: ""
+estimated_minutes: 3
+stem: |
+  A $0.4\,\text{m}$ spanner is pulled at its end with a force of $30\,\text{N}$, at $30^\circ$ to its length. Find the size
+  of the torque about the nut.
+answer:
+  value: 6
+  unit: N m
+  tolerance: 0.01
+solution_steps:
+  - text: |
+      Only the part of the force that is perpendicular to the spanner turns it.
+    latex: |
+      F_\perp = 30\sin 30^\circ = 15\,\text{N}
+  - text: |
+      Multiply it by the distance from the nut.
+    latex: |
+      \tau = 0.4 \times 15 = 6\,\text{N m}
+hints:
+  nudge: |
+    If you pulled straight along the spanner, would the nut turn?
+  principle: |
+    Only the part of the force perpendicular to the spanner makes a torque.
+  guided_step: |
+    Split the force into two parts, along and perpendicular to the spanner. Which one uses $\sin 30^\circ$?
+  walkthrough: |
+    Work out $30\sin 30^\circ$, then multiply it by the length of the spanner.
+misconceptions:
+  - code: FULL_FORCE
+    wrong_answer: 12
+    feedback: |
+      Does all of the force turn the spanner?
+  - code: SIN_COS_SWAP
+    wrong_answer: 10.39
+    feedback: |
+      Which part of the force is perpendicular to the spanner?
+alternate_explanations:
+  - style: analogy
+    text: |
+      Push a door along its face and it will not swing.
+review: {status: draft, author: "", reviewer: "", notes: ""}

@@ -65,3 +65,7 @@ backend/app/
 ## Later (not built yet; each gets an ADR when built)
 - Rate limits per student and per IP; LLM tokens and cost logged per request.
 - Monthly partitioning of session_events; read replicas.
+
+## Trying the tutor by hand
+On a developer's machine the tutor's desk also records how it makes each reply, in memory only. The tutor playground in the staff app
+shows the records. Elsewhere, neither the recording nor its endpoints exist. See [the spec](specs/tutor-playground.md).

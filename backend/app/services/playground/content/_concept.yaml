@@ -1,0 +1,14 @@
+concept: PHY.PLAYGROUND.TORQUE
+name: Torque of a force (sample)
+subject: Physics
+unit: Mechanics
+chapter: Tutor playground (sample)
+prerequisites: []
+misconceptions:
+  - code: FULL_FORCE
+    label: Uses the full force, whatever its angle
+  - code: SIN_COS_SWAP
+    label: Uses cos where sin is needed
+  - code: WRONG_ARM
+    label: Measures the lever arm from the wrong point
+review: {status: draft, author: "", reviewer: ""}

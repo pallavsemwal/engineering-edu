@@ -1,0 +1,44 @@
+id: PHY-PLAYGROUND-TORQUE-0003
+version: 1
+concept: PHY.PLAYGROUND.TORQUE
+also_tests: []
+difficulty: 3
+type: numeric
+source: original
+source_ref: ""
+estimated_minutes: 4
+stem: |
+  A uniform $2\,\text{m}$ rod of weight $50\,\text{N}$ is hinged at one end and held horizontal. Find the size of the torque of its
+  weight about the hinge.
+answer:
+  value: 50
+  unit: N m
+  tolerance: 0.1
+solution_steps:
+  - text: |
+      The weight of a uniform rod acts at its middle.
+    latex: |
+      r = \frac{2}{2} = 1\,\text{m}
+  - text: |
+      The weight is perpendicular to the horizontal rod.
+    latex: |
+      \tau = 1 \times 50 = 50\,\text{N m}
+hints:
+  nudge: |
+    Where on the rod does its weight act?
+  principle: |
+    The weight of a uniform body acts at its centre.
+  guided_step: |
+    Find the distance from the hinge to the middle of the rod.
+  walkthrough: |
+    Multiply the weight by the distance from the hinge to the middle of the rod.
+misconceptions:
+  - code: WRONG_ARM
+    wrong_answer: 100
+    feedback: |
+      Does the weight act at the far end of the rod?
+alternate_explanations:
+  - style: analogy
+    text: |
+      A ruler balances on one finger only when the finger is under its middle.
+review: {status: draft, author: "", reviewer: "", notes: ""}

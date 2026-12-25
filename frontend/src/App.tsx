@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react'
+import { lazy, Suspense, useCallback, useMemo, useState } from 'react'
 import { type Api, ApiError, connect, type Kind, type Role } from './api'
 import { Queue } from './Queue'
 import { Review } from './Review'
@@ -6,13 +6,26 @@ import { SignIn } from './SignIn'
 import { TryAgain } from './TryAgain'
 import { useLoaded } from './useLoaded'
 
+// The backend offers the playground only on a developer's machine. Written this way, other builds don't contain it.
+const Playground = import.meta.env.DEV ? lazy(() => import('./Playground')) : null
+
 export default function App() {
   // Only in memory, so a shared computer keeps nothing. Reloading the page means signing in again.
   const [token, setToken] = useState<string | null>(null)
   const signOut = useCallback(() => setToken(null), [])
   const api = useMemo(() => connect(token, signOut), [token, signOut])
 
-  if (token) return <Staff api={api} onSignedOut={signOut} />
+  const [playing, setPlaying] = useState(false)
+  const play = import.meta.env.DEV ? () => setPlaying(true) : undefined
+
+  if (playing && Playground) {
+    return (
+      <Suspense>
+        <Playground onClose={() => setPlaying(false)} />
+      </Suspense>
+    )
+  }
+  if (token) return <Staff api={api} onSignedOut={signOut} onPlay={play} />
   return (
     <>
       <header>
@@ -20,6 +33,15 @@ export default function App() {
       </header>
       <main>
         <SignIn onSignedIn={setToken} />
+        {play && (
+          <section className="narrow">
+            <h2>Try the tutor</h2>
+            <p>Talk to the tutor as a made-up student, and see why it does what it does. Needs no sign-in.</p>
+            <button type="button" onClick={play}>
+              Open the tutor playground
+            </button>
+          </section>
+        )}
       </main>
     </>
   )
@@ -43,7 +65,9 @@ const TABS: [Kind, string][] = [
   ['problems', 'Problems'],
 ]
 
-function Staff({ api, onSignedOut }: { api: Api; onSignedOut: () => void }) {
+type StaffProps = { api: Api; onSignedOut: () => void; onPlay?: () => void }
+
+function Staff({ api, onSignedOut, onPlay }: StaffProps) {
   const reviewer = useLoaded(useCallback(() => findReviewer(api), [api]))
   const [kind, setKind] = useState<Kind>('concepts')
   const [openId, setOpenId] = useState<string | null>(null)
@@ -73,6 +97,11 @@ function Staff({ api, onSignedOut }: { api: Api; onSignedOut: () => void }) {
                 {name}
               </button>
             ))}
+            {onPlay && (
+              <button type="button" onClick={onPlay}>
+                Tutor
+              </button>
+            )}
           </nav>
         )}
         <button type="button" className="quiet" onClick={signOut}>
