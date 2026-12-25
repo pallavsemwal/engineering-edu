@@ -70,3 +70,22 @@ test('someone without a staff role is turned away', async ({ page }) => {
   await expect(page.getByText(/you don.t have access/i)).toBeVisible()
   await expect(page.getByRole('button', { name: 'Problems' })).toHaveCount(0)
 })
+
+// In this file, so that it never runs at the same time as the review: loading samples adds drafts for a moment.
+test('a developer tries the tutor on a sample Problem and sees how it replied', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Open the tutor playground' }).click()
+  await page.getByRole('button', { name: 'Load sample Problems' }).click()
+  await page.getByRole('combobox', { name: 'Chapter' }).selectOption('PHY.PLAYGROUND')
+  await expect(page.getByRole('option', { name: /PLAYGROUND-TORQUE-0001/ })).toHaveCount(1)
+  await page.getByRole('button', { name: 'Open', exact: true }).click()
+
+  await page.getByRole('textbox', { name: 'Message as the student' }).fill('I got 12.')
+  await page.getByRole('button', { name: 'Send' }).click()
+
+  await expect(page.getByRole('article', { name: 'Turn 1' })).toContainText('This is a stand-in reply.')
+  const why = page.getByRole('region', { name: 'Why this reply' })
+  await expect(why).toContainText('fell back to asking a question') // no AI is set up for this test
+  await why.getByText('What the AI was told').first().click()
+  await expect(why).toContainText('Student: I got 12.')
+})

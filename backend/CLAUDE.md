@@ -33,4 +33,5 @@ Run everything from `backend/` with uv. Never `pip install`.
   For text as it is written: `async with gateway.stream(...) as reply: async for piece in reply`, then `reply.finished`.
   Only `app/llm/` may talk to a provider, and a test checks this. Keep PII out of prompts. Tests always get the
   stand-in model. To add a provider, see the top of `app/llm/providers.py`.
+- To see why the tutor replied as it did: the tutor playground, in `frontend/README.md`. `app/services/playground/` records it, only in local.
 - Tests live in `tests/`, mirroring `app/`. Endpoints get API tests; services get unit tests.

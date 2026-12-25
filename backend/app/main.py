@@ -12,6 +12,7 @@ from app.api import (
     images,
     me,
     plans,
+    playground,
     reviews,
     staff,
     tutor,
@@ -52,6 +53,7 @@ def create_app() -> FastAPI:
     if settings.env == "local":
         app.include_router(dev.router)
         app.include_router(images.router)
+        app.include_router(playground.router)
     return app
 
 

@@ -7,7 +7,8 @@ from sqlalchemy import create_engine
 
 from app.core.config import settings
 from app.core.database import CONNECT_TIMEOUT_SECONDS
-from app.services.tutor.desk import open_desk
+from app.services.playground.recorder import RecordingDesk
+from app.services.tutor.desk import TutorDesk, open_desk
 
 
 @asynccontextmanager
@@ -24,7 +25,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.redis = ArqRedis.from_url(
         settings.redis_url, socket_connect_timeout=CONNECT_TIMEOUT_SECONDS
     )
-    async with open_desk(app.state.engine) as app.state.tutor:
+    desk = RecordingDesk if settings.env == "local" else TutorDesk
+    async with open_desk(app.state.engine, desk) as app.state.tutor:
         yield
     await app.state.redis.aclose()
     app.state.engine.dispose()

@@ -91,3 +91,38 @@ aside textarea { min-height: 96px; }
   .columns aside { position: static; }
   nav { order: 3; flex: 1 0 100%; }
 }
+
+main.playground { max-width: 1500px; }
+.playground h2 { font-size: 19px; }
+.note { margin: 0 0 16px; padding: 10px 14px; border-radius: 8px; background: var(--right); }
+.toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-bottom: 20px; }
+.toolbar p { margin: 0; align-self: center; }
+select {
+  display: block; min-height: 44px; max-width: 320px; margin-top: 6px; padding: 8px; font: inherit; font-weight: 400;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--page); color: var(--ink);
+}
+.desk { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 4fr); gap: 28px; align-items: start; }
+.desk form { display: grid; gap: 12px; }
+.desk .option { display: flex; align-items: center; gap: 10px; min-height: 40px; font-weight: 400; }
+.desk img { max-width: 100%; background: #fff; }
+.desk ol { margin-top: 16px; }
+.chat { display: grid; gap: 14px; }
+.chat article { display: grid; gap: 8px; justify-items: start; }
+.chat p { margin: 0; }
+.chat .tutor, .chat .student, .chat .given { max-width: 88%; padding: 10px 14px; border-radius: 12px; overflow-wrap: anywhere; }
+.chat .tutor { background: var(--panel); }
+.chat .student { justify-self: end; background: var(--accent); color: var(--on-accent); }
+.chat .given { border: 1px solid var(--line); }
+.chat .quiet { min-height: 32px; padding: 2px 6px; font-size: 14px; }
+.chat .quiet[aria-pressed='true'] { background: var(--panel); font-weight: 600; }
+.why { padding: 18px; border-radius: 12px; background: var(--panel); }
+.why h3 { margin-top: 18px; }
+.why .decision { margin: 0 0 8px; font-size: 19px; font-weight: 600; }
+.why .call { margin-top: 10px; }
+.why .call p { margin: 0 0 4px; }
+.why summary { min-height: 32px; cursor: pointer; color: var(--accent); }
+.why pre {
+  max-height: 340px; margin: 0 0 8px; padding: 10px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere;
+  border-radius: 8px; background: var(--page); font: 13px/1.5 ui-monospace, monospace;
+}
+@media (max-width: 1100px) { .desk { grid-template-columns: minmax(0, 1fr); } }

@@ -33,12 +33,16 @@ def today_in_india() -> date:
 
 def sign_in_with_google(accounts: AccountRepository, google_token: str) -> NewSession:
     person = verify_google_token(google_token)
-    now = datetime.now(UTC)
     account_id = accounts.save_google_account(
         google_id=person.google_id, email=person.email, name=person.name
     )
     if account_id is None:
         raise AccountBeingDeleted
+    return start_session(accounts, account_id)
+
+
+def start_session(accounts: AccountRepository, account_id: uuid.UUID) -> NewSession:
+    now = datetime.now(UTC)
     accounts.delete_expired_sessions(account_id, now=now)
     session = NewSession(token=new_token(), expires_at=now + timedelta(days=settings.session_days))
     accounts.add_session(
