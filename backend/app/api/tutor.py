@@ -5,7 +5,8 @@ import uuid
 from collections.abc import AsyncIterator, Iterator
 from contextlib import contextmanager
 from dataclasses import asdict
-from datetime import datetime
+from datetime import UTC, datetime
+from math import ceil
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
@@ -18,11 +19,13 @@ from app.api.plan_access import PlansDep
 from app.api.student_access import ActiveStudent
 from app.core.config import settings
 from app.core.database import SessionDep
+from app.core.errors import CodedError
 from app.core.rate_limit import MINUTE, seconds_to_wait
 from app.models.tutor import TurnStatus, TutorTurn
 from app.repositories.tutor import TutorRepository
 from app.services.attempts import Hint
 from app.services.tutor import conversation as service
+from app.services.tutor.allowance import Allowance
 from app.services.tutor.briefing import OPENING
 from app.services.tutor.desk import INTERRUPTED, TutorDesk
 from app.services.tutor.events import (
@@ -89,8 +92,18 @@ class TurnResponse(BaseModel):
         )
 
 
+class RepliesToday(BaseModel):
+    """On the student's plan, over all their Attempts."""
+
+    limit: int
+    left: int
+    resets_at: datetime = Field(description="Midnight in India")
+    notice: str | None = Field(description="Show it if there is one: few replies are left")
+
+
 class ConversationPage(BaseModel):
     opening: str = Field(description="Show it first, above every turn")
+    replies: RepliesToday
     items: list[TurnResponse]
     next: uuid.UUID | None = Field(description="Send as 'after' to get older turns")
 
@@ -107,12 +120,15 @@ def read_conversation(
 ) -> ConversationPage:
     """The opening line and past turns, newest first."""
     with explained():
-        found, hints = service.read_conversation(
+        found = service.read_conversation(
             tutor, attempts, plans, student.id, attempt_id, after=after, limit=limit + 1
         )
-    page = [TurnResponse.of(turn, hints) for turn in found[:limit]]
+    page = [TurnResponse.of(turn, found.hints) for turn in found.turns[:limit]]
     return ConversationPage(
-        opening=OPENING, items=page, next=page[-1].id if len(found) > limit else None
+        opening=OPENING,
+        replies=_replies(found.replies),
+        items=page,
+        next=page[-1].id if len(found.turns) > limit else None,
     )
 
 
@@ -172,6 +188,15 @@ def _explained() -> Iterator[None]:
         raise HTTPException(
             status.HTTP_409_CONFLICT, "This request ID was used for a different message."
         ) from error
+    except service.NoRepliesLeft as error:
+        wait = error.allowance.resets_at - datetime.now(UTC)
+        raise CodedError(
+            status.HTTP_429_TOO_MANY_REQUESTS,
+            "daily_limit_reached",
+            f"You've used today's {error.allowance.limit} tutor replies. You get more at midnight. "
+            "Until then you can keep solving Problems and opening Hints.",
+            headers={"Retry-After": str(ceil(wait.total_seconds()))},
+        ) from error
 
 
 async def _limit(request: Request, student_id: uuid.UUID) -> None:
@@ -194,7 +219,7 @@ async def _again(turn: service.SavedTurn) -> AsyncIterator[Event]:
         yield turn.shown
     if turn.reply:
         yield Said(turn.reply)
-    yield Failed(INTERRUPTED) if turn.failed else Finished(turn.assisted)
+    yield Failed(INTERRUPTED) if turn.failed else Finished(turn.assisted, turn.replies)
 
 
 async def _as_text(turn_id: uuid.UUID, events: AsyncIterator[Event]) -> AsyncIterator[str]:
@@ -206,10 +231,15 @@ async def _as_text(turn_id: uuid.UUID, events: AsyncIterator[Event]) -> AsyncIte
                 yield _event("hint", _hint(hint).model_dump())
             case FreshProblemOffered(problem):
                 yield _event("fresh_problem", asdict(problem))
-            case Finished(assisted):
-                yield _event("done", {"id": str(turn_id), "assisted": assisted})
+            case Finished(assisted, replies):
+                left = _replies(replies).model_dump(mode="json")
+                yield _event("done", {"id": str(turn_id), "assisted": assisted, "replies": left})
             case Failed(message):
                 yield _event("error", {"message": message})
+
+
+def _replies(allowance: Allowance) -> RepliesToday:
+    return RepliesToday.model_validate(allowance, from_attributes=True)
 
 
 def _hint(hint: Hint) -> HintResponse:

@@ -139,6 +139,29 @@ def test_a_real_provider_needs_a_model_name(monkeypatch: pytest.MonkeyPatch) -> 
         Settings(_env_file=None)
 
 
+def test_the_tutors_daily_rules_come_from_the_environment(monkeypatch: pytest.MonkeyPatch) -> None:
+    for name, value in {
+        "REPLIES_FREE": "20",
+        "REPLIES_PREMIUM": "80",
+        "NOTICE_FREE": "15",
+        "NOTICE_PREMIUM": "null",
+        "RESET_TIMEZONE": "Asia/Dubai",
+        "COUNT_PARTIAL_REPLIES": "true",
+    }.items():
+        monkeypatch.setenv(f"PROVEIT_TUTOR_{name}", value)
+
+    settings = Settings(_env_file=None)
+
+    assert (settings.tutor_replies_free, settings.tutor_replies_premium) == (20, 80)
+    assert (settings.tutor_notice_free, settings.tutor_notice_premium) == (15, None)
+    assert settings.tutor_reset_timezone.key == "Asia/Dubai"
+    assert settings.tutor_count_partial_replies
+
+    monkeypatch.setenv("PROVEIT_TUTOR_RESET_TIMEZONE", "India")
+    with pytest.raises(ValueError, match="tutor_reset_timezone"):
+        Settings(_env_file=None)
+
+
 def test_a_job_can_have_its_own_key(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("PROVEIT_GEMINI_API_KEY", "shared")
     for job in ("TUTOR", "DRAFT"):

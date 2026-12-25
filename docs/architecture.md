@@ -38,6 +38,7 @@ that uses LangGraph. For each message, `graph.py` asks one AI what helps next, c
 write the reply. `choice.py` holds what the first AI may choose and refuses anything else. `briefing.py` decides what each AI is told,
 and `answer_check.py` stops a sentence that gives the answer away. `desk.py` writes in the background, so a reply is finished and saved even if the student leaves. No
 database connection is held while an AI works. Mistakes that aren't listed yet go to `unlisted_mistakes`, with no link to a student.
+`allowance.py` works out how many replies a student has left today from their saved turns (ADR-0010). Its rules are settings.
 Health endpoints: `GET /health` (the app is running) and `GET /health/ready` (Postgres and Redis answer).
 
 ## Big ideas

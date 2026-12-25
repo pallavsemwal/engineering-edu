@@ -15,7 +15,10 @@ class Heard:
 
     status: int
     events: list[tuple[str, dict[str, Any]]] = field(default_factory=list)
-    message: str = ""  # when the request was refused
+    # When the request was refused.
+    message: str = ""
+    code: str = ""
+    retry_after: int = 0
 
     @property
     def text(self) -> str:
@@ -44,7 +47,9 @@ def say(student: Person, attempt: str, text: str, request_id: str | None = None)
     body = {"request_id": request_id or str(uuid.uuid4()), "text": text}
     response = student.call("POST", f"{attempt}/tutor/messages", json=body)
     if response.status_code != 200:
-        return Heard(response.status_code, message=response.json()["message"])
+        refusal = response.json()
+        wait = int(response.headers.get("Retry-After", 0))
+        return Heard(response.status_code, [], refusal["message"], refusal["code"], wait)
     return Heard(200, read_events(response.text))
 
 

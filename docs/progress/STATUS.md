@@ -2,7 +2,7 @@
 
 Read this first in every session. Update it last, in the same PR as the work.
 
-_Last updated: 2026-12-23_
+_Last updated: 2026-12-25_
 
 ## Current milestone
 M1: foundation and accounts. The work is split into 31 tickets, the sub-issues of #7.
@@ -32,14 +32,15 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 - #25: Hints, the solution lock and Fresh Problems.
 - #18: images in Problems. Not yet tried with a real storage service.
 - #30: the tutor conversation. Only tried with a stand-in AI: comparing real models is #33.
+- #31: the tutor chooses the next step. Only tried with a stand-in AI.
 
 ## In flight
-- #31: the tutor chooses the next step. Built, in review. Only tried with a stand-in AI.
+- #32: daily limits on tutor replies. Built, in review.
 
 ## Next 3
-1. #32: daily limits on tutor replies. Needs #30.
+1. #33: compare AI models for the tutor. Needs #31.
 2. #41: import the older question bank. Needs #18.
-3. #33: compare AI models for the tutor. Needs #31.
+3. #26: progress on each Concept. Needs #25.
 
 ## Build order
 1. Foundation: #8 to #10
@@ -49,7 +50,7 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 5. Learning: #24 to #29
 6. Tutor and Lessons: #30 to #35. A small private test with adult students comes after the tutor and progress work.
    The spec for #30 and #31 is approved: `docs/specs/eng-30-tutor-agent.md`.
-   Built so far: the conversation, the check that stops answers getting out, and choosing the next step.
+   Built so far: the conversation, the check that stops answers getting out, choosing the next step and daily limits.
 7. Notebook Photos and the Visitor sample: #36 and #37
 
 ## Content questions, needed before real Problems are prepared and #34

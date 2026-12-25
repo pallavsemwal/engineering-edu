@@ -1,5 +1,6 @@
 from decimal import Decimal
 from typing import Literal, Self
+from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel, Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -37,6 +38,7 @@ class Settings(BaseSettings):
         env_prefix="PROVEIT_",
         env_file=".env",
         env_nested_delimiter="__",
+        env_parse_none_str="null",
         extra="ignore",
         hide_input_in_errors=True,  # settings hold passwords
     )
@@ -76,6 +78,15 @@ class Settings(BaseSettings):
     tutor_message_length: int = 2000
     tutor_messages_per_minute: int = 10  # for each student
     tutor_reply_seconds: float = 90  # for the whole reply
+
+    # Tutor replies a day. A student is told how many are left once they have had this many, or
+    # never if the notice is null.
+    tutor_replies_free: int = Field(default=15, ge=0)
+    tutor_replies_premium: int = Field(default=60, ge=0)
+    tutor_notice_free: int | None = Field(default=None, ge=0)
+    tutor_notice_premium: int | None = Field(default=50, ge=0)
+    tutor_reset_timezone: ZoneInfo = ZoneInfo("Asia/Kolkata")  # a day starts at midnight here
+    tutor_count_partial_replies: bool = False  # ones that failed after something was shown
 
     content_upload_max_mb: float = 20
 

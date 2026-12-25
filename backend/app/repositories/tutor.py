@@ -1,6 +1,7 @@
 import uuid
+from datetime import datetime
 
-from sqlalchemy import or_, tuple_, update
+from sqlalchemy import and_, func, or_, tuple_, update
 from sqlmodel import Session, SQLModel, col, select
 
 from app.models.accounts import Account
@@ -110,6 +111,42 @@ class TutorRepository:
             .distinct()
         )
         return [code for code in self._session.exec(statement) if code]
+
+    def lock_replies(self, account_id: uuid.UUID) -> None:
+        """Messages from one student wait for each other here, until this transaction ends.
+
+        Locking the account's row instead could deadlock with deleting the account.
+        """
+        key = func.hashtextextended(f"tutor-replies:{account_id}", 0)
+        self._session.exec(select(func.pg_advisory_xact_lock(key)))
+
+    def count_replies(
+        self, account_id: uuid.UUID, *, since: datetime, writing_since: datetime, partial: bool
+    ) -> int:
+        """Finished ones and those still being written. Partial ones failed after a start."""
+        counted = [
+            col(TutorTurn.status) == TurnStatus.DONE,
+            and_(
+                col(TutorTurn.status) == TurnStatus.WRITING,
+                col(TutorTurn.created_at) > writing_since,
+            ),
+        ]
+        if partial:
+            shown = or_(
+                col(TutorTurn.reply) != "",
+                col(TutorTurn.hint).is_not(None),
+                col(TutorTurn.fresh_problem).is_not(None),
+            )
+            counted.append(and_(col(TutorTurn.status) == TurnStatus.FAILED, shown))
+        return self._session.exec(
+            select(func.count())
+            .select_from(TutorTurn)
+            .where(
+                col(TutorTurn.account_id) == account_id,
+                col(TutorTurn.created_at) >= since,
+                or_(*counted),
+            )
+        ).one()
 
     def get_name(self, account_id: uuid.UUID) -> str:
         return self._session.exec(select(Account.name).where(col(Account.id) == account_id)).one()
