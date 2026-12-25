@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 
 from app.services.attempts import Hint
+from app.services.tutor.allowance import Allowance
 
 
 @dataclass(frozen=True)
@@ -34,6 +35,7 @@ class FreshProblemOffered:
 @dataclass(frozen=True)
 class Finished:
     assisted: bool
+    replies: Allowance
 
 
 @dataclass(frozen=True)

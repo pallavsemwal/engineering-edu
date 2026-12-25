@@ -15,6 +15,16 @@ class ErrorResponse(BaseModel):
     request_id: str
 
 
+class CodedError(HTTPException):
+    """An error that apps must tell apart from others with the same status."""
+
+    def __init__(
+        self, status_code: int, code: str, message: str, headers: dict[str, str] | None = None
+    ) -> None:
+        super().__init__(status_code, message, headers)
+        self.code = code
+
+
 def add_error_handlers(app: FastAPI) -> None:
     app.add_exception_handler(HTTPException, _http_error)
     app.add_exception_handler(RequestValidationError, _invalid_request)
@@ -36,7 +46,9 @@ def _http_error(request: Request, error: Exception) -> JSONResponse:
     assert isinstance(error, HTTPException)  # noqa: S101 - narrows the type for mypy
     return error_response(
         error.status_code,
-        code=HTTPStatus(error.status_code).name.lower(),
+        code=error.code
+        if isinstance(error, CodedError)
+        else HTTPStatus(error.status_code).name.lower(),
         message=error.detail,
         request_id=request.state.request_id,
         headers=dict(error.headers) if error.headers else None,

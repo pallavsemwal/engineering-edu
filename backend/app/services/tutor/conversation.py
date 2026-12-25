@@ -3,7 +3,7 @@
 import uuid
 from collections.abc import Sequence
 from dataclasses import asdict, dataclass
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 
 from app.core.config import settings
 from app.llm.gateway import Message
@@ -23,13 +23,11 @@ from app.services.attempt_rules import (
 )
 from app.services.attempts import Hint, OpenedAttempt
 from app.services.plans import premium_until
+from app.services.tutor.allowance import Allowance, allowance_of, given_up_before
 from app.services.tutor.answer_check import AnswerCheck
 from app.services.tutor.briefing import Before, decide_briefing, write_briefing
 from app.services.tutor.choice import Choice, Options, is_impersonal, options_for
-from app.services.tutor.events import FreshProblemOffered, HintShown, Offer, Shown
-
-# A crash can't mark its turn as failed, so it counts as failed this long after its time limit.
-CRASH_MARGIN_SECONDS = 15
+from app.services.tutor.events import Finished, FreshProblemOffered, HintShown, Offer, Shown
 
 PROBLEMS_LISTED = 5  # that the AI can offer
 EARLIER_LISTED = 2  # of those, from Concepts that come first
@@ -43,11 +41,18 @@ class RequestReused(Exception):
     """The same request ID came with a different message."""
 
 
+class NoRepliesLeft(Exception):
+    def __init__(self, allowance: Allowance) -> None:
+        super().__init__()
+        self.allowance = allowance
+
+
 @dataclass(frozen=True)
 class NewTurn:
     """Everything needed to decide without the database."""
 
     id: uuid.UUID
+    student_id: uuid.UUID
     attempt_id: uuid.UUID
     messages: list[Message]
     instructions: str  # for the AI that decides
@@ -73,6 +78,14 @@ class SavedTurn:
     reply: str
     failed: bool
     assisted: bool
+    replies: Allowance
+
+
+@dataclass(frozen=True)
+class Conversation:
+    turns: list[TutorTurn]  # newest first, and none until the student has said something
+    hints: list[Hint]  # the unlocked ones, for the turns that unlocked them
+    replies: Allowance
 
 
 def read_conversation(
@@ -84,15 +97,15 @@ def read_conversation(
     *,
     after: uuid.UUID | None,
     limit: int,
-) -> tuple[list[TutorTurn], list[Hint]]:
-    """Newest first, and the unlocked Hints. Empty until the student has said something."""
+) -> Conversation:
     attempt = attempt_service.find_own(attempts, plans, student_id, attempt_id)
+    replies = allowance_of(tutor, plans, student_id)
     conversation = tutor.find_conversation(attempt_id)
     if conversation is None:
-        return [], []
+        return Conversation([], [], replies)
     turns = tutor.list_newest(conversation.id, after=after, limit=limit)
     version = attempts.get_version(attempt.problem_version_id)
-    return turns, attempt_service.hints_of(attempt, version)
+    return Conversation(turns, attempt_service.hints_of(attempt, version), replies)
 
 
 def begin_turn(
@@ -125,6 +138,7 @@ def begin_turn(
                 reply=turn.reply,
                 failed=state == TurnStatus.FAILED,
                 assisted=attempt.assisted,
+                replies=allowance_of(tutor, plans, student_id),
             )
     if status_of(attempt) == AttemptStatus.READ_ONLY:
         raise attempt_service.NotOpen
@@ -134,6 +148,10 @@ def begin_turn(
             raise StillWriting
         writing.status = TurnStatus.FAILED
         tutor.flush()  # before the new one, because only one can be writing
+    tutor.lock_replies(student_id)
+    allowance = allowance_of(tutor, plans, student_id)
+    if not allowance.left:
+        raise NoRepliesLeft(allowance)
     if turn is None:
         turn = TutorTurn(
             account_id=student_id,
@@ -157,6 +175,7 @@ def begin_turn(
     options = options_for(attempt, mistakes, unseen)
     new = NewTurn(
         id=turn.id,
+        student_id=student_id,
         attempt_id=attempt_id,
         messages=_messages(past, text),
         instructions=decide_briefing(opened, concept, options, _before(tutor, attempts, attempt)),
@@ -209,19 +228,27 @@ def record_help(attempts: AttemptRepository, attempt_id: uuid.UUID) -> None:
 
 
 def finish_turn(
-    tutor: TutorRepository, attempts: AttemptRepository, turn: NewTurn, reply: str, *, failed: bool
-) -> bool:
-    """Save the reply. Says whether the Attempt has now had help."""
+    tutor: TutorRepository,
+    attempts: AttemptRepository,
+    plans: PlanRepository,
+    turn: NewTurn,
+    reply: str,
+    *,
+    failed: bool,
+) -> Finished:
+    """Save the reply."""
     tutor.finish(turn.id, TurnStatus.FAILED if failed else TurnStatus.DONE, reply)
     attempt = attempts.get(turn.attempt_id)
-    assisted = attempt is not None and attempt.assisted
+    finished = Finished(
+        assisted=attempt is not None and attempt.assisted,
+        replies=allowance_of(tutor, plans, turn.student_id),
+    )
     tutor.commit()
-    return assisted
+    return finished
 
 
 def status_of_turn(turn: TutorTurn) -> TurnStatus:
-    limit = timedelta(seconds=settings.tutor_reply_seconds + CRASH_MARGIN_SECONDS)
-    if turn.status == TurnStatus.WRITING and turn.created_at <= datetime.now(UTC) - limit:
+    if turn.status == TurnStatus.WRITING and turn.created_at <= given_up_before():
         return TurnStatus.FAILED
     return TurnStatus(turn.status)
 

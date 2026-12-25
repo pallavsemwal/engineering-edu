@@ -44,10 +44,11 @@ class TutorTurn(SQLModel, table=True):
             postgresql_where=text("status = 'writing'"),
         ),
         Index("ix_tutor_turns_newest", "conversation_id", "created_at", "id"),
+        Index("ix_tutor_turns_by_day", "account_id", "created_at"),
     )
 
     id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
-    account_id: uuid.UUID = Field(foreign_key="accounts.id", ondelete="CASCADE", index=True)
+    account_id: uuid.UUID = Field(foreign_key="accounts.id", ondelete="CASCADE")
     conversation_id: uuid.UUID = Field(foreign_key="tutor_conversations.id", ondelete="CASCADE")
     request_id: uuid.UUID  # chosen by the app, so sending a message again changes nothing
     text: str

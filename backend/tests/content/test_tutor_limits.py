@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from datetime import time as clock
 from typing import Any
+from zoneinfo import ZoneInfo
 
 import pytest
 
@@ -25,7 +26,7 @@ from tests.content.test_hints import solution, unlock, unlock_all
 from tests.content.test_plan_access import grant, premium, today
 from tests.databases import connect
 from tests.people import Person
-from tests.tutoring import conversation, say, turns
+from tests.tutoring import conversation, say, turns, will_choose
 
 pytestmark = pytest.mark.usefixtures("free_concept")
 
@@ -143,6 +144,19 @@ def test_free_students_get_no_notice(
     assert allowance(student, attempt) == replies
 
 
+def test_each_plan_has_its_own_notice_setting(
+    student: Person, admin: Person, database: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(settings, "tutor_notice_free", 10)
+    monkeypatch.setattr(settings, "tutor_notice_premium", None)
+    attempt = start(student)
+    use_up(database, student, attempt, 10)
+
+    assert "5" in allowance(student, attempt)["notice"]
+    grant(admin, student, today())
+    assert allowance(student, attempt)["notice"] is None
+
+
 def test_changing_plan_keeps_todays_count(student: Person, admin: Person, database: str) -> None:
     attempt = start(student)
     use_up(database, student, attempt, 20)
@@ -195,6 +209,16 @@ def test_the_limit_resets_at_midnight_in_india(
     assert say(student, attempt, STUCK).status == 200
 
 
+def test_the_time_zone_is_a_setting(student: Person, monkeypatch: pytest.MonkeyPatch) -> None:
+    dubai = ZoneInfo("Asia/Dubai")
+    monkeypatch.setattr(settings, "tutor_reset_timezone", dubai)
+
+    resets_at = datetime.fromisoformat(allowance(student, start(student))["resets_at"])
+
+    assert resets_at.astimezone(dubai).time() == clock.min
+    assert resets_at > datetime.now(dubai)
+
+
 @pytest.mark.parametrize("sent", [(), ("One thing. ", "Then")])
 def test_a_failed_reply_does_not_use_one_up(
     student: Person, ai: FakeProvider, monkeypatch: pytest.MonkeyPatch, sent: tuple[str, ...]
@@ -210,6 +234,35 @@ def test_a_failed_reply_does_not_use_one_up(
     assert left(student, attempt) == 1
     assert say(student, attempt, STUCK).ending == "done"
     assert say(student, attempt, STUCK).status == 429
+
+
+def test_a_reply_that_stops_partway_can_be_set_to_count(
+    student: Person, ai: FakeProvider, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(settings, "tutor_count_partial_replies", True)
+    ai.plan.clear()
+    ai.will_stream(ending="refused")
+    ai.will_stream("One thing. ", "Then", ending="refused")
+    attempt = start(student)
+
+    say(student, attempt, STUCK)
+    assert left(student, attempt) == 15  # nothing arrived
+    say(student, attempt, STUCK)
+    assert left(student, attempt) == 14
+
+
+def test_a_hint_without_a_reply_counts_as_a_partial_one(
+    student: Person, ai: FakeProvider, chooser: FakeProvider, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    ai.plan.clear()
+    ai.will_stream(ending="refused")
+    will_choose(chooser, "unlock_hint")
+    attempt = start(student)
+
+    assert say(student, attempt, STUCK).ending == "error"
+    assert left(student, attempt) == 15
+    monkeypatch.setattr(settings, "tutor_count_partial_replies", True)
+    assert left(student, attempt) == 14
 
 
 def test_a_reply_lost_in_a_crash_does_not_use_one_up(

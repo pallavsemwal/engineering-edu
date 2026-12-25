@@ -23,7 +23,7 @@ The exact fields of every request and response are at `/docs` on a running backe
 | --- | --- |
 | Google sign-in and profile | Lessons, progress and revision |
 | Date of birth and consent | Payments |
-| Guardian approval and withdrawal | The daily limit on tutor replies |
+| Guardian approval and withdrawal | |
 | Public catalogue of Chapters and Concepts | |
 | Free and Premium plans | |
 | Solving Problems, with images, Hints and solutions | |
@@ -98,6 +98,7 @@ Authorization: Bearer <session_token>
 
 - Decide what to do from the **HTTP status**. `message` is safe to show to the person.
 - The exception is a 422 with the code `invalid_request`. Its message lists field names, so show your own wording.
+- A 429 with the code `daily_limit_reached` is the tutor's daily limit, not sending too fast. See [the tutor](#the-tutor).
 - Show or log `request_id`, so the backend team can find the request. It's also in the `X-Request-ID` header.
 
 | Status | Meaning | What to do |
@@ -368,7 +369,7 @@ A student can talk to the tutor about an Attempt.
 
 | Endpoint | What it does |
 | --- | --- |
-| `GET /v1/student/attempts/{id}/tutor/messages` | `opening`, a line to show first, and past turns, newest first |
+| `GET /v1/student/attempts/{id}/tutor/messages` | `opening`, a line to show first, `replies`, today's limit, and past turns, newest first |
 | `POST /v1/student/attempts/{id}/tutor/messages` with `{ request_id, text }` | Send a message, up to 2,000 characters, and receive the reply |
 
 The reply arrives as it is written, as server-sent events:
@@ -378,7 +379,7 @@ The reply arrives as it is written, as server-sent events:
 | `hint` | The Hint the tutor just unlocked, in the same shape as in the Attempt's `hints`. Comes before any text |
 | `fresh_problem` | `{ code, concept, type, difficulty, estimated_minutes }`: a Problem the tutor offers. Comes before any text |
 | `text` | `{ text }`: the next sentence. Add it to the end of the reply |
-| `done` | `{ id, assisted }`: the reply is finished. `assisted` says whether the Attempt has had help |
+| `done` | `{ id, assisted, replies }`: the reply is finished. `assisted` says whether the Attempt has had help |
 | `error` | `{ message }`: show the message. Keep any text that already arrived |
 
 `EventSource` can't send a `POST`, so read the stream with `fetch`:
@@ -414,6 +415,10 @@ for (;;) {
   this one. Past turns have `hint` and `fresh_problem` too, or `null`. A turn has at most one of them.
 - The first words can take a few seconds, because the tutor decides what to do before it writes. Show that it is thinking.
 - **A turn's `status`** is `writing`, `done` or `failed`. A `failed` turn can have part of a reply, or none.
+- **`replies`** is `{ limit, left, resets_at, notice }`, over all of the student's Attempts. Show `notice` when it isn't `null`. Read
+  the numbers from here, because they are settings and can change.
+- **At the limit,** a new message gives a 429 with the code `daily_limit_reached`. Turn off the message box until `resets_at`, and keep
+  Hints and the answer box working. Getting a saved reply again still works. A reply that fails doesn't use one up.
 - One message at a time: a second gives a 409 until the first reply ends. More than 10 a minute gives a 429 with `Retry-After`.
 - Students can keep talking after solving, but not once the Attempt is read-only. That gives a 409, and the `GET` still works.
 - The tutor never says whether an answer is right. Keep the answer box in view, so that they can submit it.

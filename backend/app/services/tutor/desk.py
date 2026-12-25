@@ -11,6 +11,7 @@ from sqlmodel import Session
 from app.core.config import settings
 from app.llm.gateway import LLMError, LLMGateway, open_gateway
 from app.repositories.attempts import AttemptRepository
+from app.repositories.plans import PlanRepository
 from app.repositories.tutor import TutorRepository
 from app.services.tutor.choice import Choice
 from app.services.tutor.conversation import (
@@ -57,6 +58,7 @@ class TutorDesk:
     async def _write(self, turn: NewTurn, events: asyncio.Queue[Event]) -> None:
         sent = ""
         shown = False
+        failed = True
         ending: Event = Failed(UNAVAILABLE)
         try:
             async with asyncio.timeout(settings.tutor_reply_seconds):
@@ -67,7 +69,7 @@ class TutorDesk:
                         sent += event.text
                     shown = True
                     events.put_nowait(event)
-            ending = Finished(assisted=False)
+            failed = False
         except LLMError as error:
             ending = Failed(NO_REPLY if error.reason == "no_reply" else UNAVAILABLE)
         except TimeoutError:
@@ -75,13 +77,12 @@ class TutorDesk:
         except Exception:
             logger.exception("tutor reply crashed")
         finally:
-            failed = isinstance(ending, Failed)
             try:
-                assisted = await asyncio.shield(
+                finished = await asyncio.shield(
                     asyncio.to_thread(self._finish, turn, sent, failed=failed)
                 )
                 if not failed:
-                    ending = Finished(assisted)
+                    ending = finished
                 elif shown:
                     ending = Failed(INTERRUPTED)
             except Exception:
@@ -100,10 +101,15 @@ class TutorDesk:
         with Session(self._engine) as session:
             record_help(AttemptRepository(session), turn.attempt_id)
 
-    def _finish(self, turn: NewTurn, reply: str, *, failed: bool) -> bool:
+    def _finish(self, turn: NewTurn, reply: str, *, failed: bool) -> Finished:
         with Session(self._engine) as session:
             return finish_turn(
-                TutorRepository(session), AttemptRepository(session), turn, reply, failed=failed
+                TutorRepository(session),
+                AttemptRepository(session),
+                PlanRepository(session),
+                turn,
+                reply,
+                failed=failed,
             )
 
 
