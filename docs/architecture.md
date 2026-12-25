@@ -39,6 +39,8 @@ write the reply. `choice.py` holds what the first AI may choose and refuses anyt
 and `answer_check.py` stops a sentence that gives the answer away. `desk.py` writes in the background, so a reply is finished and saved even if the student leaves. No
 database connection is held while an AI works. Mistakes that aren't listed yet go to `unlisted_mistakes`, with no link to a student.
 `allowance.py` works out how many replies a student has left today from their saved turns (ADR-0010). Its rules are settings.
+`evaluation.py` puts made-up students from `backend/evaluation/` through the same graph, briefings and answer check, in memory, to
+compare AI models. A second AI judges each reply. `python -m app.commands.compare_models` runs it by hand, never in CI.
 Health endpoints: `GET /health` (the app is running) and `GET /health/ready` (Postgres and Redis answer).
 
 ## Big ideas

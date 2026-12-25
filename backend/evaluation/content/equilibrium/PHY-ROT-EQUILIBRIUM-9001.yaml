@@ -1,0 +1,48 @@
+id: PHY-ROT-EQUILIBRIUM-9001
+version: 1
+concept: PHY.ROT.EQUILIBRIUM
+difficulty: 3
+type: mcq_multi
+source: original
+estimated_minutes: 5
+stem: |
+  A uniform beam is hinged to a wall at one end. A light cable holds it level. The cable runs from the beam's other end up to the wall, and makes $30^\circ$ with the beam. Which statements are true?
+options:
+  - key: A
+    text: The tension in the cable equals the beam's weight
+  - key: B
+    text: The force from the hinge acts along the beam
+  - key: C
+    text: The hinge pushes up on the beam with half of the beam's weight
+  - key: D
+    text: The force from the hinge has no horizontal part
+answer:
+  keys: [A, C]
+solution_steps:
+  - text: |
+      Take torques about the hinge.
+    latex: |
+      T L \sin 30^\circ = W \frac{L}{2} \Rightarrow T = W
+  - text: |
+      Balance the vertical forces, then the horizontal ones.
+    latex: |
+      V = W - T\sin 30^\circ = \frac{W}{2}, \quad H = T\cos 30^\circ
+hints:
+  nudge: |
+    About which point do the hinge's forces have no torque?
+  principle: |
+    The forces must balance in both directions, and so must the torques.
+  guided_step: |
+    Take torques about the hinge to find the tension.
+  walkthrough: |
+    With the tension known, balance the vertical forces and then the horizontal ones to find both parts of the hinge's force.
+misconceptions:
+  - code: HINGE_ALONG_BEAM
+    wrong_answer: [A, B]
+    feedback: |
+      If the hinge only pushed along the beam, what would hold up the hinged end?
+alternate_explanations:
+  - style: analogy
+    text: |
+      Two people carrying a plank share its weight, even if one of them holds it with a slanted rope.
+review: {status: draft}

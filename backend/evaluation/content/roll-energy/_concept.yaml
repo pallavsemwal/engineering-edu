@@ -1,0 +1,19 @@
+# Rolling · Main + Adv
+# A student can: KE = ½Mv²(1 + k²/R²); heights on ramps and curves; rough and smooth sections
+concept: PHY.ROT.ROLL_ENERGY
+name: Energy in rolling
+subject: Physics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
+prerequisites:
+- PHY.ROT.ROLL_KINEMATICS
+- PHY.ROT.ROT_WORK_ENERGY
+misconceptions:
+- code: ROLL_FORGET_ROT_KE
+  label: Leaves out rotational kinetic energy in rolling
+- code: SMOOTH_SPIN_CONVERTED
+  label: Turns spin energy into height on a smooth surface
+review:
+  status: draft
+  author: ''
+  reviewer: ''

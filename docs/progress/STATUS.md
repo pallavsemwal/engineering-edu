@@ -31,16 +31,18 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 - #24: attempt and mark a Problem.
 - #25: Hints, the solution lock and Fresh Problems.
 - #18: images in Problems. Not yet tried with a real storage service.
-- #30: the tutor conversation. Only tried with a stand-in AI: comparing real models is #33.
+- #30: the tutor conversation. Only tried with a stand-in AI.
 - #31: the tutor chooses the next step. Only tried with a stand-in AI.
+- #32: daily limits on tutor replies.
 
 ## In flight
-- #32: daily limits on tutor replies. Built, in review.
+- #33: compare AI models for the tutor. The command is built and in review. No real model has been run yet: that needs API keys and
+  costs money. See `backend/evaluation/README.md`. A physics teacher should check its five Problems first.
 
 ## Next 3
-1. #33: compare AI models for the tutor. Needs #31.
-2. #41: import the older question bank. Needs #18.
-3. #26: progress on each Concept. Needs #25.
+1. #41: import the older question bank. Needs #18.
+2. #26: progress on each Concept. Needs #25.
+3. Run the comparison (#33) with real models, then choose one (ADR-0004).
 
 ## Build order
 1. Foundation: #8 to #10
@@ -50,7 +52,8 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 5. Learning: #24 to #29
 6. Tutor and Lessons: #30 to #35. A small private test with adult students comes after the tutor and progress work.
    The spec for #30 and #31 is approved: `docs/specs/eng-30-tutor-agent.md`.
-   Built so far: the conversation, the check that stops answers getting out, choosing the next step and daily limits.
+   Built so far: the conversation, the check that stops answers getting out, choosing the next step, daily limits and the
+   command that compares AI models.
 7. Notebook Photos and the Visitor sample: #36 and #37
 
 ## Content questions, needed before real Problems are prepared and #34

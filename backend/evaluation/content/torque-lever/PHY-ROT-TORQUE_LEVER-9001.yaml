@@ -1,0 +1,45 @@
+id: PHY-ROT-TORQUE_LEVER-9001
+version: 1
+concept: PHY.ROT.TORQUE_LEVER
+difficulty: 2
+type: numeric
+source: original
+estimated_minutes: 3
+stem: |
+  A wrench is $0.30\,\text{m}$ long. A $40\,\text{N}$ force pushes on its end, at $30^\circ$ to the wrench. Find the size of the torque about the other end.
+answer:
+  value: 6
+  unit: N m
+  tolerance: 0.01
+solution_steps:
+  - text: |
+      Only the part of the force perpendicular to the wrench turns it.
+    latex: |
+      F_\perp = 40\sin 30^\circ = 20\,\text{N}
+  - text: |
+      Multiply by the length.
+    latex: |
+      \tau = 0.30 \times 20 = 6\,\text{N m}
+hints:
+  nudge: |
+    If you pushed straight along the wrench, would it turn?
+  principle: |
+    Only the part of the force perpendicular to the wrench turns it.
+  guided_step: |
+    Find the part of the force that is perpendicular to the wrench.
+  walkthrough: |
+    Multiply that perpendicular part by the length of the wrench.
+misconceptions:
+  - code: TORQUE_FULL_FORCE
+    wrong_answer: 12
+    feedback: |
+      Does all of the force help to turn the wrench?
+  - code: TORQUE_SIN_COS_SWAP
+    wrong_answer: 10.39
+    feedback: |
+      Which part of the force does the cosine give you here?
+alternate_explanations:
+  - style: analogy
+    text: |
+      Pushing a door towards its hinge doesn't open it. Only the sideways part of a push does.
+review: {status: draft}

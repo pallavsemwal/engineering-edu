@@ -1,0 +1,22 @@
+# Torque and equilibrium · Main
+# A student can: τ = rF sin θ = F × perpendicular distance; torque about different points
+concept: PHY.ROT.TORQUE_LEVER
+name: Lever arm and line of action
+subject: Physics
+unit: Mechanics
+chapter: System of Particles and Rotational Motion
+prerequisites:
+- PHY.ROT.TORQUE_VECTOR
+misconceptions:
+- code: TORQUE_FULL_FORCE
+  label: Uses the full force instead of its perpendicular component
+- code: TORQUE_SIN_COS_SWAP
+  label: Uses cos of the angle where sin is needed
+- code: TORQUE_WRONG_ARM
+  label: Uses the wrong distance as the lever arm
+- code: TORQUE_IS_FORCE
+  label: Treats torque like force, so forces that cancel are taken to give zero torque
+review:
+  status: draft
+  author: ''
+  reviewer: ''

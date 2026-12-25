@@ -1,0 +1,45 @@
+id: PHY-ROT-MOI_PARALLEL-9001
+version: 1
+concept: PHY.ROT.MOI_PARALLEL
+difficulty: 3
+type: numeric
+source: original
+estimated_minutes: 4
+stem: |
+  A uniform rod has a mass of $3\,\text{kg}$ and a length of $2\,\text{m}$. Its moment of inertia about an axis through one end, perpendicular to the rod, is $4\,\text{kg m}^2$. Find its moment of inertia about a parallel axis $0.5\,\text{m}$ from that end.
+answer:
+  value: 1.75
+  unit: kg m^2
+  tolerance: 0.01
+solution_steps:
+  - text: |
+      Go to the centre of mass first. It is 1 m from the end.
+    latex: |
+      I_{cm} = 4 - 3 \times 1^2 = 1\,\text{kg m}^2
+  - text: |
+      The new axis is 0.5 m from the centre of mass.
+    latex: |
+      I = 1 + 3 \times 0.5^2 = 1.75\,\text{kg m}^2
+hints:
+  nudge: |
+    Which point of the rod does the parallel axis theorem start from?
+  principle: |
+    The theorem only links an axis through the centre of mass with one parallel to it.
+  guided_step: |
+    Find the moment of inertia about the centre of mass first.
+  walkthrough: |
+    From the centre of mass, move to the new axis. Measure the distance between those two axes.
+misconceptions:
+  - code: MOI_PARALLEL_NON_CM
+    wrong_answer: 4.75
+    feedback: |
+      Does the axis you started from pass through the centre of mass?
+  - code: PARALLEL_SIGN_WRONG
+    wrong_answer: 7.75
+    feedback: |
+      About which axis is the moment of inertia smallest?
+alternate_explanations:
+  - style: analogy
+    text: |
+      Think of the centre of mass as the only station where you can change trains.
+review: {status: draft}

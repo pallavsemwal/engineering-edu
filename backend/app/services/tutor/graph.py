@@ -4,15 +4,15 @@ The AI decides what helps next, code does it, and the AI writes about it.
 """
 
 import re
-from collections.abc import AsyncGenerator, AsyncIterable, AsyncIterator
-from contextlib import aclosing
+from collections.abc import AsyncGenerator, AsyncIterable, AsyncIterator, Sequence
+from contextlib import AbstractAsyncContextManager, aclosing
 from typing import Protocol, TypedDict, cast
 
 from langgraph.config import get_stream_writer
 from langgraph.graph import END, START, StateGraph
 from langsmith import tracing_context
 
-from app.llm.gateway import LLMGateway
+from app.llm.gateway import Job, Message, Reply
 from app.services.tutor.briefing import ONCE_MORE
 from app.services.tutor.choice import SAFE_CHOICE, Choice, read_choice
 from app.services.tutor.conversation import NewTurn, NextStep
@@ -36,8 +36,20 @@ class Hands(Protocol):
     async def __call__(self, turn: NewTurn, choice: Choice) -> NextStep: ...
 
 
+class Models(Protocol):
+    """The part of the AI gateway that the tutor uses."""
+
+    async def ask(
+        self, job: Job, messages: Sequence[Message], *, instructions: str = ""
+    ) -> Reply: ...
+
+    def stream(
+        self, job: Job, messages: Sequence[Message], *, instructions: str = ""
+    ) -> AbstractAsyncContextManager[AsyncIterable[str]]: ...
+
+
 class TutorGraph:
-    def __init__(self, gateway: LLMGateway, hands: Hands) -> None:
+    def __init__(self, gateway: Models, hands: Hands) -> None:
         self._gateway = gateway
         self._hands = hands
         graph = StateGraph(State)

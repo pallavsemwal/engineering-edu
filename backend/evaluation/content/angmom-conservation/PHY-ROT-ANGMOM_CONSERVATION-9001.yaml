@@ -1,0 +1,48 @@
+id: PHY-ROT-ANGMOM_CONSERVATION-9001
+version: 1
+concept: PHY.ROT.ANGMOM_CONSERVATION
+difficulty: 2
+type: mcq_single
+source: original
+estimated_minutes: 2
+stem: |
+  A student stands on a spinning turntable that has no friction, and pulls in their arms. The total moment of inertia becomes half of what it was. What happens to the rotational kinetic energy?
+options:
+  - key: A
+    text: It stays the same
+  - key: B
+    text: It becomes half
+  - key: C
+    text: It doubles
+  - key: D
+    text: It becomes four times as large
+answer:
+  keys: [C]
+solution_steps:
+  - text: |
+      No external torque acts, so the angular momentum stays the same.
+    latex: |
+      L = I\omega
+  - text: |
+      Write the energy with the angular momentum.
+    latex: |
+      K = \frac{L^2}{2I}
+hints:
+  nudge: |
+    Do the student's muscles do any work?
+  principle: |
+    With no external torque, the angular momentum stays the same. The energy doesn't have to.
+  guided_step: |
+    Write the kinetic energy using the angular momentum and the moment of inertia.
+  walkthrough: |
+    Keep the angular momentum fixed in that formula, and halve the moment of inertia.
+misconceptions:
+  - code: ANGMOM_KE_CONSERVED
+    wrong_answer: A
+    feedback: |
+      The student pulls their arms in against something. Where does that work go?
+alternate_explanations:
+  - style: analogy
+    text: |
+      Pulling a whirling ball inwards on a string takes effort, and the effort ends up as motion.
+review: {status: draft}
