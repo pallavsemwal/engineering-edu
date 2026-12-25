@@ -172,7 +172,7 @@ def answer(
         request_id=request_id,
         number=written,
         options=chosen,
-        result=_mark(content, number, chosen),
+        result=mark(content, number, chosen),
     )
     attempts.add(given)
     attempt.tries_since_hint += 1
@@ -300,7 +300,7 @@ def open_for(attempts: AttemptRepository, attempt: Attempt) -> OpenedAttempt:
     )
 
 
-def _mark(content: dict[str, Any], number: Decimal | None, options: list[str] | None) -> Result:
+def mark(content: dict[str, Any], number: Decimal | None, options: list[str] | None) -> Result:
     key = content["answer"]
     if content["type"] == "numeric":
         if number is None:

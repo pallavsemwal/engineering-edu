@@ -2,6 +2,9 @@
 
 import builtins
 import json
+import os
+import subprocess
+import sys
 from collections.abc import Iterator
 from decimal import Decimal
 from pathlib import Path
@@ -442,6 +445,29 @@ def test_runs_that_cannot_be_compared_say_so(
     monkeypatch.setattr(settings, "llm_check", model)
     comparison.run("third")
     assert "different judges" in comparison.command("show", "second", "third")
+
+
+def test_windows_line_endings_do_not_change_the_set(comparison: Comparison) -> None:
+    """Git on Windows rewrites them, and its runs must still compare with everyone else's."""
+    comparison.run("linux")
+    for file in comparison.folder.rglob("*.yaml"):
+        file.write_bytes(file.read_bytes().replace(b"\n", b"\r\n"))
+    comparison.run("windows")
+    assert comparison.saved("windows")["fingerprint"] == comparison.saved("linux")["fingerprint"]
+
+
+def test_the_table_can_go_to_a_file_on_windows(comparison: Comparison) -> None:
+    """Windows writes files in an old encoding, which has no rupee sign."""
+    comparison.run()
+    command = [sys.executable, "-m", "app.commands.compare_models"]
+    shown = subprocess.run(  # noqa: S603
+        [*command, "--folder", str(comparison.folder), "show"],
+        env=os.environ | {"PYTHONIOENCODING": "cp1252"},
+        capture_output=True,
+        check=False,
+    )
+    assert shown.returncode == 0, shown.stderr.decode()
+    assert "₹" in shown.stdout.decode("utf-8")
 
 
 def test_a_run_is_never_replaced(comparison: Comparison, ai: FakeProvider) -> None:
