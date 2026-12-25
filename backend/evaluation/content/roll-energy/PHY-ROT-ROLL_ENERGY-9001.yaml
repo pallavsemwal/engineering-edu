@@ -1,0 +1,41 @@
+id: PHY-ROT-ROLL_ENERGY-9001
+version: 1
+concept: PHY.ROT.ROLL_ENERGY
+difficulty: 3
+type: numeric
+source: original
+estimated_minutes: 4
+stem: |
+  A uniform solid cylinder rolls without slipping along level ground at $6\,\text{m/s}$, then rolls up a ramp without slipping. How high does it rise? Take $g = 10\,\text{m/s}^2$ and ignore air resistance and rolling friction.
+answer:
+  value: 2.7
+  unit: m
+  tolerance: 0.01
+solution_steps:
+  - text: |
+      Add the energy of moving and of spinning.
+    latex: |
+      K = \frac{1}{2}Mv^2 + \frac{1}{4}Mv^2 = \frac{3}{4}Mv^2
+  - text: |
+      All of it becomes height.
+    latex: |
+      h = \frac{3v^2}{4g} = \frac{3 \times 36}{40} = 2.7\,\text{m}
+hints:
+  nudge: |
+    What is the cylinder doing besides moving forward?
+  principle: |
+    A rolling body has energy from moving forward and energy from spinning.
+  guided_step: |
+    Write both kinds of energy using the speed. For a solid cylinder, the moment of inertia is half of M R squared.
+  walkthrough: |
+    Set the total of both energies equal to the gain in potential energy. The mass cancels.
+misconceptions:
+  - code: ROLL_FORGET_ROT_KE
+    wrong_answer: 1.8
+    feedback: |
+      Is moving forward the only motion the cylinder has?
+alternate_explanations:
+  - style: analogy
+    text: |
+      A rolling cylinder carries energy in two pockets, and the ramp empties both.
+review: {status: draft}
