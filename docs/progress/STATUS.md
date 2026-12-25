@@ -33,9 +33,10 @@ M1: foundation and accounts. The work is split into 31 tickets, the sub-issues o
 - #18: images in Problems. Not yet tried with a real storage service.
 - #30: the tutor conversation. Only tried with a stand-in AI: comparing real models is #33.
 - #31: the tutor chooses the next step. Only tried with a stand-in AI.
+- #32: daily limits on tutor replies.
 
 ## In flight
-- #32: daily limits on tutor replies. Built, in review.
+- Tutor playground: a page for developers to talk to the tutor and see how each reply was made. `docs/specs/tutor-playground.md`.
 
 ## Next 3
 1. #33: compare AI models for the tutor. Needs #31.
